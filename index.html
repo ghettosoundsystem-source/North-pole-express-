@@ -153,7 +153,7 @@
       color: var(--ink);
       border: 3px solid var(--gold);
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 6px rgba(139, 0, 0, 0.75);
       text-align: center;
       transition: transform 0.55s ease, opacity 0.45s ease;
@@ -187,17 +187,17 @@
     }
 
     .grotto-subtitle {
-      margin: 0 0 16px;
-      font-size: 0.94rem;
+      margin: 0 0 14px;
+      font-size: 0.92rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     .grotto-features {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
@@ -205,8 +205,8 @@
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid rgba(158, 123, 22, 0.35);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
+      padding: 7px 10px;
+      font-size: 0.8rem;
       font-weight: bold;
       color: var(--evergreen-dark);
     }
@@ -214,17 +214,17 @@
     .btn-stripe {
       display: block;
       width: 100%;
-      padding: 15px 16px;
+      padding: 14px 16px;
       background: linear-gradient(135deg, #B81D24 0%, #7A0C14 100%);
       color: #FFFDF7;
       border: 2px solid var(--gold);
       border-radius: 12px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: bold;
       text-decoration: none;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(139, 0, 0, 0.35);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .btn-stripe:active {
@@ -232,19 +232,19 @@
     }
 
     .trial-note {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--evergreen);
       font-weight: bold;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .grotto-divider {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 12px 0;
+      margin: 10px 0;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
@@ -261,7 +261,7 @@
       background: #FFF;
       border: 1.5px solid rgba(158, 123, 22, 0.45);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       text-align: left;
     }
 
@@ -274,10 +274,10 @@
 
     .login-box input {
       width: 100%;
-      padding: 10px;
+      padding: 9px 10px;
       border: 1.5px solid #D8C7A8;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #FFFDF9;
       color: var(--ink);
     }
@@ -290,13 +290,42 @@
       border: none;
       border-radius: 8px;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
     }
 
-    .grotto-msg {
+    .sync-restore-row {
+      display: flex;
+      gap: 6px;
       margin-top: 8px;
-      font-size: 0.83rem;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(158, 123, 22, 0.45);
+    }
+
+    .sync-restore-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1.5px solid #C9B288;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: #FFFDF9;
+    }
+
+    .btn-sync-restore {
+      padding: 8px 12px;
+      background: var(--evergreen);
+      color: #FFF;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .grotto-msg {
+      margin-top: 7px;
+      font-size: 0.82rem;
       min-height: 18px;
       color: var(--crimson);
       font-weight: bold;
@@ -372,7 +401,7 @@
       transform: scale(0.97);
     }
 
-    /* Customer Account Setup / Password Manager Drawer */
+    /* Customer Account Setup & Family Sync Drawer */
     #accountPanel {
       display: none;
       background: linear-gradient(135deg, #FFFDF7, #F6E6BD);
@@ -402,6 +431,30 @@
       border: 1.5px solid #C9B288;
       border-radius: 8px;
       font-size: 0.9rem;
+      background: #FFF;
+      color: var(--ink);
+    }
+
+    .family-sync-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px solid rgba(158, 123, 22, 0.35);
+    }
+
+    .sync-flex {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .sync-flex input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid #C9B288;
+      border-radius: 8px;
+      font-size: 0.85rem;
       background: #FFF;
       color: var(--ink);
     }
@@ -771,7 +824,8 @@
       .login-row {
         grid-template-columns: 1fr;
       }
-      .account-grid {
+      .account-grid,
+      .sync-flex {
         grid-template-columns: 1fr;
       }
     }
@@ -854,6 +908,14 @@
         <button type="button" id="memberLoginBtn" class="btn-login">
           Open the Grotto Doors
         </button>
+
+        <div class="sync-restore-row">
+          <input type="text" id="grottoSyncCodeInput" placeholder="Paste Family Sync Code (NPE-SYNC-...)" />
+          <button type="button" id="grottoSyncRestoreBtn" class="btn-sync-restore">
+            Restore Family
+          </button>
+        </div>
+
         <div id="grottoStatusMsg" class="grotto-msg" role="status"></div>
       </div>
     </div>
@@ -876,8 +938,8 @@
       </div>
     </header>
 
-    <!-- PAID CUSTOMER ACCOUNT USERNAME & PASSWORD PANEL -->
-    <div id="accountPanel" role="region" aria-label="Customer Account Credentials">
+    <!-- PAID CUSTOMER ACCOUNT & FAMILY SYNC PANEL -->
+    <div id="accountPanel" role="region" aria-label="Customer Account Credentials and Family Sync">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
           <strong style="color:#8B0000; font-size:1rem;">🔑 Your North Pole Express Account Login</strong>
@@ -893,6 +955,24 @@
         </button>
       </div>
       <div id="accountSaveMsg" style="font-size:0.82rem; color:#164A32; font-weight:bold; margin-top:6px;"></div>
+
+      <!-- FAMILY SYNC / BACKUP & RESTORE CODE -->
+      <div class="family-sync-box">
+        <strong style="color:#0D2E1E; font-size:0.94rem;">📲 Family Sync Code (Transfer Stars &amp; Wishlist to Partner's Phone)</strong>
+        <div style="font-size:0.82rem; color:#5A4B42; margin-top:2px;">
+          Copy your code and send it via WhatsApp or text to unlock and sync your family's stars, wishlist, and Santa letter on a second phone.
+        </div>
+        <div class="sync-flex">
+          <button type="button" id="copyFamilySyncBtn" class="btn-mini" style="background:#8B0000; color:#FFF; font-weight:bold; padding:9px 13px;">
+            📋 Copy Sync Code
+          </button>
+          <input type="text" id="familySyncCodeField" placeholder="Tap Copy Sync Code to generate, or paste partner's code here..." />
+          <button type="button" id="applyFamilySyncBtn" class="btn-mini" style="background:#164A32; color:#FFF; font-weight:bold; padding:9px 13px;">
+            Restore Code
+          </button>
+        </div>
+        <div id="familySyncMsg" style="font-size:0.82rem; color:#164A32; font-weight:bold; margin-top:6px;"></div>
+      </div>
     </div>
 
     <nav class="nav-tabs" aria-label="North Pole Express Sections">
@@ -1081,6 +1161,72 @@
           window.localStorage.setItem(key, JSON.stringify(val));
         } catch (err) {
           /* Ignore storage errors */
+        }
+      }
+
+      /* =========================================================
+         FAMILY BACKUP & RESTORE CODE ENGINE (UTF-8 SAFE BASE64)
+         ========================================================= */
+      function encodeFamilySyncCode() {
+        drawSantaLetter();
+        const acct = safeGet(STORAGE_KEYS.paidAccount, null);
+        const payload = {
+          v: 1,
+          a: acct && acct.isPaid ? { u: acct.username, p: acct.password } : { u: "FamilyMember", p: generateInitialCustomerPassword() },
+          d: safeGet(STORAGE_KEYS.advent, []),
+          w: safeGet(STORAGE_KEYS.wishlist, []),
+          s: safeGet(STORAGE_KEYS.stars, {}),
+          l: safeGet(STORAGE_KEYS.letter, null)
+        };
+        const jsonStr = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return "NPE-SYNC-" + btoa(bin);
+      }
+
+      function restoreFamilySyncCode(rawCode) {
+        const cleaned = (rawCode || "").trim();
+        if (!cleaned.startsWith("NPE-SYNC-")) {
+          return { ok: false, msg: "Invalid code. A Family Sync Code starts with NPE-SYNC-." };
+        }
+        try {
+          const b64 = cleaned.slice("NPE-SYNC-".length).replace(/\s+/g, "");
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          const parsed = JSON.parse(new TextDecoder().decode(bytes));
+          if (!parsed || typeof parsed !== "object") {
+            return { ok: false, msg: "Sync code data could not be read." };
+          }
+
+          const newAcct = {
+            isPaid: true,
+            username: (parsed.a && parsed.a.u) || "FamilyMember",
+            password: (parsed.a && parsed.a.p) || generateInitialCustomerPassword(),
+            createdAt: Date.now()
+          };
+          safeSet(STORAGE_KEYS.paidAccount, newAcct);
+
+          if (Array.isArray(parsed.d)) safeSet(STORAGE_KEYS.advent, parsed.d);
+          if (Array.isArray(parsed.w)) safeSet(STORAGE_KEYS.wishlist, parsed.w);
+          if (parsed.s && typeof parsed.s === "object") safeSet(STORAGE_KEYS.stars, parsed.s);
+          if (parsed.l && typeof parsed.l === "object") safeSet(STORAGE_KEYS.letter, parsed.l);
+
+          /* Re-render all views with restored family state */
+          initAdvent();
+          initToyLibrary();
+          initBehaviourChart();
+          initSantaLetter();
+          unlockGrotto("CUSTOMER", false, false);
+
+          return { ok: true, msg: "Family stars, wishlist, and Santa letter restored!" };
+        } catch (err) {
+          return { ok: false, msg: "Sync code appears incomplete. Make sure the full NPE-SYNC-... code was copied." };
         }
       }
 
@@ -1328,6 +1474,14 @@
         const userIn = document.getElementById("memberUserInput");
         const passIn = document.getElementById("memberPassInput");
 
+        /* Family Sync Code controls */
+        const grottoSyncInput = document.getElementById("grottoSyncCodeInput");
+        const grottoSyncBtn = document.getElementById("grottoSyncRestoreBtn");
+        const copySyncBtn = document.getElementById("copyFamilySyncBtn");
+        const applySyncBtn = document.getElementById("applyFamilySyncBtn");
+        const syncCodeField = document.getElementById("familySyncCodeField");
+        const syncMsg = document.getElementById("familySyncMsg");
+
         /* Pre-fill saved username on locked screen for returning paid members */
         const existingAcct = safeGet(STORAGE_KEYS.paidAccount, null);
         if (existingAcct && existingAcct.isPaid && userIn && !userIn.value) {
@@ -1345,6 +1499,53 @@
             });
           }
         });
+
+        if (grottoSyncBtn && grottoSyncInput) {
+          grottoSyncBtn.addEventListener("click", () => {
+            const msg = document.getElementById("grottoStatusMsg");
+            const res = restoreFamilySyncCode(grottoSyncInput.value);
+            if (msg) {
+              msg.style.color = res.ok ? "#164A32" : "#8B0000";
+              msg.textContent = res.msg;
+            }
+          });
+        }
+
+        if (copySyncBtn && syncCodeField) {
+          copySyncBtn.addEventListener("click", async () => {
+            const code = encodeFamilySyncCode();
+            syncCodeField.value = code;
+            syncCodeField.focus();
+            syncCodeField.select();
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(code);
+              } else {
+                document.execCommand("copy");
+              }
+              if (syncMsg) {
+                syncMsg.style.color = "#164A32";
+                syncMsg.textContent = "Copied! Paste and send this code to your partner's phone.";
+              }
+            } catch (err) {
+              if (syncMsg) {
+                syncMsg.style.color = "#164A32";
+                syncMsg.textContent = "Code generated above — tap and hold to copy and send to your partner.";
+              }
+            }
+            playSleighBells();
+          });
+        }
+
+        if (applySyncBtn && syncCodeField) {
+          applySyncBtn.addEventListener("click", () => {
+            const res = restoreFamilySyncCode(syncCodeField.value);
+            if (syncMsg) {
+              syncMsg.style.color = res.ok ? "#164A32" : "#8B0000";
+              syncMsg.textContent = res.msg;
+            }
+          });
+        }
 
         if (bellBtn) {
           bellBtn.textContent = bellsEnabled ? "🔔 Sleigh Bells: On" : "🔕 Sleigh Bells: Off";
@@ -1384,6 +1585,7 @@
             }
 
             if (msg) {
+              msg.style.color = "#8B0000";
               msg.textContent =
                 "Invalid username or password. Please check your account login or unlock via Stripe above.";
             }
@@ -1515,7 +1717,7 @@
             btn.innerHTML =
               '<span class="day-num">' + item.day + "</span>" +
               '<span class="day-tag">' + (isOpen ? "★ Opened" : "Tap to Open") + "</span>";
-            btn.addEventListener("click", () => {
+            btn.onclick = () => {
               if (!openedDays.includes(item.day)) {
                 openedDays.push(item.day);
                 safeSet(STORAGE_KEYS.advent, openedDays);
@@ -1526,18 +1728,18 @@
               reveal.classList.add("visible");
               playSleighBells();
               render();
-            });
+            };
             grid.appendChild(btn);
           });
         }
 
         if (resetBtn) {
-          resetBtn.addEventListener("click", () => {
+          resetBtn.onclick = () => {
             openedDays = [];
             safeSet(STORAGE_KEYS.advent, openedDays);
             reveal.classList.remove("visible");
             render();
-          });
+          };
         }
 
         render();
@@ -1664,7 +1866,7 @@
             chip.type = "button";
             chip.className = "wish-chip";
             chip.textContent = w + " ✕";
-            chip.addEventListener("click", () => toggleWish(w));
+            chip.onclick = () => toggleWish(w);
             chips.appendChild(chip);
           });
         }
@@ -1695,27 +1897,27 @@
             btn.type = "button";
             btn.className = "btn-wish-toggle";
             btn.textContent = selected ? "✓ On My Wishlist" : "+ Add to Wishlist";
-            btn.addEventListener("click", () => toggleWish(toy.name));
+            btn.onclick = () => toggleWish(toy.name);
 
             card.appendChild(btn);
             grid.appendChild(card);
           });
         }
 
-        if (searchInput) searchInput.addEventListener("input", renderToys);
-        if (catSelect) catSelect.addEventListener("change", renderToys);
+        if (searchInput) searchInput.oninput = renderToys;
+        if (catSelect) catSelect.onchange = renderToys;
 
         if (addCustomBtn && customInput) {
-          addCustomBtn.addEventListener("click", () => {
+          addCustomBtn.onclick = () => {
             const val = customInput.value.trim();
             if (!val) return;
             toggleWish(val);
             customInput.value = "";
-          });
+          };
         }
 
         if (sendBtn) {
-          sendBtn.addEventListener("click", () => {
+          sendBtn.onclick = () => {
             const wishesArea = document.getElementById("childWishesInput");
             if (wishesArea && wishlist.length > 0) {
               wishesArea.value = wishlist.join(", ");
@@ -1723,7 +1925,7 @@
             const letterTabBtn = document.querySelector('.tab-btn[data-tab="letterTab"]');
             if (letterTabBtn) letterTabBtn.click();
             drawSantaLetter();
-          });
+          };
         }
 
         renderWishlist();
@@ -1789,13 +1991,13 @@
               '<div style="font-size:0.76rem; color:#241914; font-weight:bold;">' + BEDTIME_GOALS[d - 1] + "</div>" +
               '<div style="font-size:0.72rem; color:#6B5B53; margin-top:3px;">' + label + "</div>";
 
-            card.addEventListener("click", () => {
+            card.onclick = () => {
               const next = (state + 1) % 3;
               starMap[String(d)] = next;
               safeSet(STORAGE_KEYS.stars, starMap);
               if (next > 0) playSleighBells();
               render();
-            });
+            };
 
             grid.appendChild(card);
           }
@@ -1813,19 +2015,19 @@
         }
 
         if (resetBtn) {
-          resetBtn.addEventListener("click", () => {
+          resetBtn.onclick = () => {
             starMap = {};
             safeSet(STORAGE_KEYS.stars, starMap);
             render();
-          });
+          };
         }
 
         if (syncBtn) {
-          syncBtn.addEventListener("click", () => {
+          syncBtn.onclick = () => {
             const letterTabBtn = document.querySelector('.tab-btn[data-tab="letterTab"]');
             if (letterTabBtn) letterTabBtn.click();
             drawSantaLetter();
-          });
+          };
         }
 
         render();
@@ -2054,9 +2256,9 @@
         letterFieldIds.forEach((id) => {
           const el = document.getElementById(id);
           if (el) {
-            el.addEventListener("input", () => {
+            el.oninput = () => {
               drawSantaLetter();
-            });
+            };
           }
         });
 
@@ -2065,14 +2267,14 @@
         const printBtn = document.getElementById("printA4Btn");
 
         if (genBtn) {
-          genBtn.addEventListener("click", () => {
+          genBtn.onclick = () => {
             drawSantaLetter();
             playSleighBells();
-          });
+          };
         }
 
         if (dlBtn) {
-          dlBtn.addEventListener("click", () => {
+          dlBtn.onclick = () => {
             drawSantaLetter();
             const canvas = document.getElementById("santaLetterCanvas");
             const name = (document.getElementById("childNameInput").value || "Santa").trim().replace(/\s+/g, "_");
@@ -2082,14 +2284,14 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-          });
+          };
         }
 
         if (printBtn) {
-          printBtn.addEventListener("click", () => {
+          printBtn.onclick = () => {
             drawSantaLetter();
             window.print();
-          });
+          };
         }
 
         drawSantaLetter();
