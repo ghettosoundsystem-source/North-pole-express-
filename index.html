@@ -1056,6 +1056,7 @@
       const STORAGE_KEYS = {
         paidAccount: "npe_paid_account_v3",
         activeRole: "npe_active_role_v3",
+        activeTab: "npe_active_tab_v3",
         advent: "npe_advent_opened_v2",
         wishlist: "npe_toy_wishlist_v2",
         stars: "npe_bedtime_stars_v2",
@@ -1237,7 +1238,7 @@
         }
       }
 
-      function unlockGrotto(role, openAccountSetup) {
+      function unlockGrotto(role, openAccountSetup, silent) {
         safeSet(STORAGE_KEYS.activeRole, role);
         refreshAccountPanelUI(role);
 
@@ -1255,12 +1256,21 @@
             overlay.style.display = "none";
           }, 1300);
         }
-        playSleighBells();
+        if (!silent) playSleighBells();
       }
 
       function lockGrotto() {
         safeSet(STORAGE_KEYS.activeRole, null);
         const overlay = document.getElementById("grottoOverlay");
+        const userIn = document.getElementById("memberUserInput");
+        const passIn = document.getElementById("memberPassInput");
+        const existingAcct = safeGet(STORAGE_KEYS.paidAccount, null);
+
+        if (existingAcct && existingAcct.isPaid && userIn) {
+          userIn.value = existingAcct.username;
+        }
+        if (passIn) passIn.value = "";
+
         if (!overlay) return;
         overlay.style.display = "flex";
         requestAnimationFrame(() => {
@@ -1292,19 +1302,19 @@
           } catch (err) {
             /* Ignore history replace error */
           }
-          unlockGrotto("CUSTOMER", true);
+          unlockGrotto("CUSTOMER", true, false);
           return;
         }
 
         const activeRole = safeGet(STORAGE_KEYS.activeRole, null);
         if (activeRole === "DEV") {
-          unlockGrotto("DEV", false);
+          unlockGrotto("DEV", false, true);
           return;
         }
 
         const acct = safeGet(STORAGE_KEYS.paidAccount, null);
         if (activeRole === "CUSTOMER" && acct && acct.isPaid) {
-          unlockGrotto("CUSTOMER", false);
+          unlockGrotto("CUSTOMER", false, true);
         }
       }
 
@@ -1315,6 +1325,26 @@
         const accountBtn = document.getElementById("accountBtn");
         const closeAccountBtn = document.getElementById("closeAccountPanelBtn");
         const saveCredsBtn = document.getElementById("saveAccountCredsBtn");
+        const userIn = document.getElementById("memberUserInput");
+        const passIn = document.getElementById("memberPassInput");
+
+        /* Pre-fill saved username on locked screen for returning paid members */
+        const existingAcct = safeGet(STORAGE_KEYS.paidAccount, null);
+        if (existingAcct && existingAcct.isPaid && userIn && !userIn.value) {
+          userIn.value = existingAcct.username;
+        }
+
+        /* Allow mobile "Go" / "Enter" key to submit login */
+        [userIn, passIn].forEach((inp) => {
+          if (inp) {
+            inp.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                if (loginBtn) loginBtn.click();
+              }
+            });
+          }
+        });
 
         if (bellBtn) {
           bellBtn.textContent = bellsEnabled ? "🔔 Sleigh Bells: On" : "🔕 Sleigh Bells: Off";
@@ -1328,14 +1358,14 @@
 
         if (loginBtn) {
           loginBtn.addEventListener("click", () => {
-            const userVal = (document.getElementById("memberUserInput").value || "").trim();
-            const passVal = (document.getElementById("memberPassInput").value || "").trim();
+            const userVal = (userIn ? userIn.value : "").trim();
+            const passVal = (passIn ? passIn.value : "").trim();
             const msg = document.getElementById("grottoStatusMsg");
 
             /* 1. Single Developer Password Check */
             if (passVal === DEV_PASSWORD) {
               if (msg) msg.textContent = "";
-              unlockGrotto("DEV", false);
+              unlockGrotto("DEV", false, false);
               return;
             }
 
@@ -1348,7 +1378,7 @@
 
               if (userMatches && passMatches) {
                 if (msg) msg.textContent = "";
-                unlockGrotto("CUSTOMER", false);
+                unlockGrotto("CUSTOMER", false, false);
                 return;
               }
             }
@@ -1408,22 +1438,32 @@
         }
       }
 
-      /* TAB NAVIGATION */
+      /* TAB NAVIGATION WITH PERSISTENCE */
       function initTabs() {
         const buttons = document.querySelectorAll(".tab-btn");
         const panels = document.querySelectorAll(".tab-panel");
 
+        function activateTab(targetId, silent) {
+          buttons.forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === targetId);
+          });
+          panels.forEach((p) => {
+            p.classList.toggle("active", p.id === targetId);
+          });
+          safeSet(STORAGE_KEYS.activeTab, targetId);
+          if (!silent) playSleighBells();
+        }
+
         buttons.forEach((btn) => {
           btn.addEventListener("click", () => {
-            const targetId = btn.getAttribute("data-tab");
-            buttons.forEach((b) => b.classList.remove("active"));
-            panels.forEach((p) => p.classList.remove("active"));
-            btn.classList.add("active");
-            const target = document.getElementById(targetId);
-            if (target) target.classList.add("active");
-            playSleighBells();
+            activateTab(btn.getAttribute("data-tab"), false);
           });
         });
+
+        const savedTab = safeGet(STORAGE_KEYS.activeTab, "adventTab");
+        if (savedTab && document.getElementById(savedTab)) {
+          activateTab(savedTab, true);
+        }
       }
 
       /* 24-DAY ADVENT CALENDAR */
@@ -2002,6 +2042,24 @@
           if (saved.childExtra !== undefined) document.getElementById("childExtraInput").value = saved.childExtra;
         }
 
+        /* Auto-save and live-update A4 canvas on every keystroke */
+        const letterFieldIds = [
+          "childNameInput",
+          "childAgeInput",
+          "childTownInput",
+          "childDeedInput",
+          "childWishesInput",
+          "childExtraInput"
+        ];
+        letterFieldIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", () => {
+              drawSantaLetter();
+            });
+          }
+        });
+
         const genBtn = document.getElementById("generateLetterBtn");
         const dlBtn = document.getElementById("downloadA4Btn");
         const printBtn = document.getElementById("printA4Btn");
@@ -2036,6 +2094,13 @@
 
         drawSantaLetter();
       }
+
+      /* Flush state immediately if mobile user switches apps or locks screen */
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          drawSantaLetter();
+        }
+      });
 
       function initApp() {
         registerInlineManifest();
