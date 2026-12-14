@@ -811,7 +811,7 @@
       animation: floatSparkle 1.15s ease-out forwards;
     }
 
-    /* TAB 2: 64-ITEM TOY LIBRARY */
+    /* TAB 2: 192-ITEM TOY LIBRARY */
     .toy-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -860,7 +860,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 10px;
-      max-height: 480px;
+      max-height: 520px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -912,7 +912,7 @@
       border-color: var(--evergreen);
     }
 
-    /* TAB 3: DEC 1-25 BEDTIME BEHAVIOUR CHART */
+    /* TAB 3: DEC 1-25 BEDTIME BEHAVIOUR CHART & PRINTABLE A4 CERTIFICATE */
     .chart-summary {
       display: flex;
       flex-wrap: wrap;
@@ -930,6 +930,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 10px;
+      margin-bottom: 18px;
     }
 
     .star-day {
@@ -955,6 +956,33 @@
     .star-icon {
       font-size: 1.65rem;
       margin: 4px 0;
+    }
+
+    .star-a4-section {
+      background: #F4EAD5;
+      border: 2px solid var(--gold-dark);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .star-a4-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    #starChartCanvas {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      aspect-ratio: 210 / 297;
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      background: #FFFDF8;
+      display: block;
+      margin: 0 auto 10px;
     }
 
     /* TAB 4: SANTA REPLY LETTER (ISO A4 PORTRAIT) */
@@ -1045,7 +1073,8 @@
       .nav-tabs {
         grid-template-columns: repeat(2, 1fr);
       }
-      .letter-layout {
+      .letter-layout,
+      .star-a4-layout {
         grid-template-columns: 1fr;
       }
       .toy-controls {
@@ -1068,11 +1097,25 @@
       body * {
         visibility: hidden !important;
       }
-      #santaLetterCanvas,
-      #santaLetterCanvas * {
+      body.print-star-chart #starChartCanvas,
+      body.print-star-chart #starChartCanvas * {
         visibility: visible !important;
       }
-      #santaLetterCanvas {
+      body.print-star-chart #starChartCanvas {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      body:not(.print-star-chart) #santaLetterCanvas,
+      body:not(.print-star-chart) #santaLetterCanvas * {
+        visibility: visible !important;
+      }
+      body:not(.print-star-chart) #santaLetterCanvas {
         position: fixed !important;
         inset: 0 !important;
         width: 210mm !important;
@@ -1106,13 +1149,13 @@
       <div class="grotto-crest">North Pole Official Pass</div>
       <h1 id="grottoHeading">North Pole Express</h1>
       <p class="grotto-subtitle">
-        Step through the Grotto Doors for your family's 24-Day Advent Calendar, 64-Item Toy Library, Dec 1–25 Bedtime Star Chart, and Printable ISO A4 Reply Letter from Santa.
+        Step through the Grotto Doors for your family's 24-Day Advent Calendar, 192-Item Toy Library, Printable Dec 1–25 Bedtime Star Chart, and ISO A4 Reply Letter from Santa.
       </p>
 
       <div class="grotto-features">
         <div class="grotto-feat">🎄 24-Day Interactive Advent</div>
-        <div class="grotto-feat">🧸 64-Item Toy Wishlist</div>
-        <div class="grotto-feat">⭐ Dec 1–25 Star Chart</div>
+        <div class="grotto-feat">🧸 192-Item Toy Wishlist</div>
+        <div class="grotto-feat">⭐ Printable A4 Star Chart</div>
         <div class="grotto-feat">📜 A4 Santa Reply Letter</div>
       </div>
 
@@ -1233,7 +1276,7 @@
 
     <nav class="nav-tabs" aria-label="North Pole Express Sections">
       <button type="button" class="tab-btn active" data-tab="adventTab">🎄 24-Day Advent</button>
-      <button type="button" class="tab-btn" data-tab="toysTab">🧸 64-Toy Library</button>
+      <button type="button" class="tab-btn" data-tab="toysTab">🧸 192-Toy Library</button>
       <button type="button" class="tab-btn" data-tab="starsTab">⭐ Bedtime Chart</button>
       <button type="button" class="tab-btn" data-tab="letterTab">📜 Santa A4 Letter</button>
     </nav>
@@ -1251,14 +1294,14 @@
       <div id="adventGrid" class="advent-grid"></div>
     </section>
 
-    <!-- TAB 2: 64-ITEM TOY LIBRARY -->
+    <!-- TAB 2: 192-ITEM TOY LIBRARY -->
     <section id="toysTab" class="tab-panel">
       <div class="panel-header">
         <div>
-          <h3>Santa's 64-Item Workshop Toy Library</h3>
-          <p>Pick up to 10 favourite gifts to add straight onto your Official Letter to Santa.</p>
+          <h3>Santa's 192-Item Workshop Toy Library</h3>
+          <p>Browse 192 workshop gifts across 8 departments and pick up to 10 favourites for Santa's Letter.</p>
         </div>
-        <span id="toyCountBadge" class="pill-badge" style="background:#8B0000; color:#FFF;">64 Workshop Toys</span>
+        <span id="toyCountBadge" class="pill-badge" style="background:#8B0000; color:#FFF;">192 Workshop Toys</span>
       </div>
 
       <div class="wishlist-bar">
@@ -1270,35 +1313,35 @@
         </div>
         <div id="wishlistChips" class="wishlist-chips"></div>
         <div style="display:flex; gap:8px; margin-top:6px;">
-          <input type="text" id="customToyInput" placeholder="Add a custom wish not in the 64 toys..." style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid #D4AF37; font-size:0.88rem;" />
+          <input type="text" id="customToyInput" placeholder="Add a custom wish not in the 192 toys..." style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid #D4AF37; font-size:0.88rem;" />
           <button type="button" id="addCustomToyBtn" class="btn-mini" style="background:#FFF; color:#0D2E1E; font-weight:bold;">+ Add</button>
         </div>
       </div>
 
       <div class="toy-controls">
-        <input type="search" id="toySearchInput" placeholder="Search all 64 toys (e.g. bike, train, telescope)..." />
+        <input type="search" id="toySearchInput" placeholder="Search all 192 toys (e.g. bike, train, telescope, lego, guitar)..." />
         <select id="toyCategoryFilter">
-          <option value="ALL">All 8 Categories (64 Toys)</option>
-          <option value="Creative & Arts">Creative &amp; Arts (8)</option>
-          <option value="STEM & Gadgets">STEM &amp; Gadgets (8)</option>
-          <option value="Active & Wheels">Active &amp; Wheels (8)</option>
-          <option value="Games & Puzzles">Games &amp; Puzzles (8)</option>
-          <option value="Books & Stories">Books &amp; Stories (8)</option>
-          <option value="Plush & Cozy">Plush &amp; Cozy (8)</option>
-          <option value="Music & Stage">Music &amp; Stage (8)</option>
-          <option value="Build & Models">Build &amp; Models (8)</option>
+          <option value="ALL">All 8 Categories (192 Toys)</option>
+          <option value="Creative & Arts">Creative &amp; Arts (24)</option>
+          <option value="STEM & Gadgets">STEM &amp; Gadgets (24)</option>
+          <option value="Active & Wheels">Active &amp; Wheels (24)</option>
+          <option value="Games & Puzzles">Games &amp; Puzzles (24)</option>
+          <option value="Books & Stories">Books &amp; Stories (24)</option>
+          <option value="Plush & Cozy">Plush &amp; Cozy (24)</option>
+          <option value="Music & Stage">Music &amp; Stage (24)</option>
+          <option value="Build & Models">Build &amp; Models (24)</option>
         </select>
       </div>
 
       <div id="toyGrid" class="toy-grid"></div>
     </section>
 
-    <!-- TAB 3: DEC 1-25 BEDTIME BEHAVIOUR CHART -->
+    <!-- TAB 3: DEC 1-25 BEDTIME BEHAVIOUR CHART & PRINTABLE A4 CERTIFICATE -->
     <section id="starsTab" class="tab-panel">
       <div class="panel-header">
         <div>
           <h3>December 1–25 Bedtime &amp; Kindness Star Chart</h3>
-          <p>Tap each evening to award a Golden Star ⭐ or Super Elf Bonus 🌟.</p>
+          <p>Tap each evening to award a Golden Star ⭐ or Super Elf Bonus 🌟, then download or print your A4 Chart.</p>
         </div>
         <button type="button" id="resetStarsBtn" class="btn-mini" style="background:#8B0000; color:#FFF;">Clear Stars</button>
       </div>
@@ -1316,6 +1359,32 @@
       </div>
 
       <div id="behaviourGrid" class="behaviour-grid"></div>
+
+      <!-- PRINTABLE & DOWNLOADABLE ISO A4 STAR CHART -->
+      <div class="star-a4-section">
+        <div class="star-a4-layout">
+          <div>
+            <h4 style="margin:0 0 8px; color:#8B0000; font-size:1.18rem;">📜 Official Printable A4 Bedtime Star Chart</h4>
+            <p style="margin:0 0 12px; font-size:0.88rem; color:#4A3B32; line-height:1.45;">
+              Every star you tap above updates this keepsake ISO A4 chart in real time—ready to stick on the fridge or bedroom wall!
+            </p>
+            <div class="form-group">
+              <label for="starChartChildNameInput">Child's Name on Star Chart</label>
+              <input type="text" id="starChartChildNameInput" placeholder="e.g. Leo or Isla" />
+            </div>
+            <button type="button" id="downloadStarA4Btn" class="btn-secondary">
+              ⬇️ Download Star Chart PNG (A4)
+            </button>
+            <button type="button" id="printStarA4Btn" class="btn-primary" style="margin-bottom:0;">
+              🖨️ Print ISO A4 Star Chart
+            </button>
+          </div>
+
+          <div class="a4-preview-wrap" style="background:#E8DEC8;">
+            <canvas id="starChartCanvas" width="1240" height="1754" aria-label="Official Printable ISO A4 Bedtime Star Chart"></canvas>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: PERSONALISED ISO A4 PORTRAIT SANTA REPLY LETTER -->
@@ -1420,6 +1489,7 @@
          ========================================================= */
       function encodeFamilySyncCode() {
         drawSantaLetter();
+        drawStarChartA4();
         const acct = safeGet(STORAGE_KEYS.paidAccount, null);
         const payload = {
           v: 1,
@@ -1553,7 +1623,6 @@
         }
       }
 
-      /* Richer Festive Music-Box + Sleigh Bell Fanfare for Advent Doors */
       function playAdventDoorFanfare() {
         if (!bellsEnabled) return;
         try {
@@ -1561,7 +1630,6 @@
           if (!ctx) return;
 
           const now = ctx.currentTime;
-          /* Joyful Christmas chord arpeggio (C5 - E5 - G5 - B5 - C6 - G5 - C6) */
           const melody = [
             { f: 523.25, t: 0.00, d: 0.35, v: 0.08 },
             { f: 659.25, t: 0.09, d: 0.35, v: 0.08 },
@@ -1782,7 +1850,6 @@
         const userIn = document.getElementById("memberUserInput");
         const passIn = document.getElementById("memberPassInput");
 
-        /* Family Sync Code controls */
         const grottoSyncInput = document.getElementById("grottoSyncCodeInput");
         const grottoSyncBtn = document.getElementById("grottoSyncRestoreBtn");
         const copySyncBtn = document.getElementById("copyFamilySyncBtn");
@@ -1790,13 +1857,11 @@
         const syncCodeField = document.getElementById("familySyncCodeField");
         const syncMsg = document.getElementById("familySyncMsg");
 
-        /* Pre-fill saved username on locked screen for returning paid members */
         const existingAcct = safeGet(STORAGE_KEYS.paidAccount, null);
         if (existingAcct && existingAcct.isPaid && userIn && !userIn.value) {
           userIn.value = existingAcct.username;
         }
 
-        /* Allow mobile "Go" / "Enter" key to submit login */
         [userIn, passIn].forEach((inp) => {
           if (inp) {
             inp.addEventListener("keydown", (e) => {
@@ -1871,14 +1936,12 @@
             const passVal = (passIn ? passIn.value : "").trim();
             const msg = document.getElementById("grottoStatusMsg");
 
-            /* 1. Single Developer Password Check */
             if (passVal === DEV_PASSWORD) {
               if (msg) msg.textContent = "";
               unlockGrotto("DEV", false, false);
               return;
             }
 
-            /* 2. Paid Customer Account Check (Username + Account Password) */
             const acct = safeGet(STORAGE_KEYS.paidAccount, null);
             if (acct && acct.isPaid) {
               const userMatches =
@@ -2065,7 +2128,6 @@
           updateCompleteButtonState(item.day);
 
           if (backdrop && modalCard) {
-            /* Restart card and emblem animations cleanly on each open */
             modalCard.style.animation = "none";
             if (emblemEl) emblemEl.style.animation = "none";
             void modalCard.offsetWidth;
@@ -2158,8 +2220,11 @@
         render();
       }
 
-      /* 64-ITEM TOY LIBRARY */
+      /* =========================================================
+         192-ITEM TOY LIBRARY (8 CATEGORIES × 24 TOYS = 192 TOYS)
+         ========================================================= */
       const TOY_LIBRARY = [
+        /* 1. Creative & Arts (24) */
         { id: 1, cat: "Creative & Arts", name: "Deluxe Wooden Art Easel & Chalkboard" },
         { id: 2, cat: "Creative & Arts", name: "120-Piece Artist Watercolour & Sketch Case" },
         { id: 3, cat: "Creative & Arts", name: "Pottery Wheel & Air-Dry Clay Studio" },
@@ -2168,69 +2233,204 @@
         { id: 6, cat: "Creative & Arts", name: "Calligraphy & Wax Seal Stationery Set" },
         { id: 7, cat: "Creative & Arts", name: "Friendship Bracelet & Bead Loom" },
         { id: 8, cat: "Creative & Arts", name: "Glow-in-the-Dark Window Paint Kit" },
+        { id: 9, cat: "Creative & Arts", name: "Spin-Art & Neon Splatter Studio" },
+        { id: 10, cat: "Creative & Arts", name: "Light-Up Tracing Pad & Comic Stencil Kit" },
+        { id: 11, cat: "Creative & Arts", name: "Polymer Clay Jewellery & Charm Workshop" },
+        { id: 12, cat: "Creative & Arts", name: "Tie-Dye T-Shirt & Tote Bag Maker" },
+        { id: 13, cat: "Creative & Arts", name: "Metallic Gel Pen & Mandala Colouring Chest" },
+        { id: 14, cat: "Creative & Arts", name: "Stained-Glass Suncatcher Painting Set" },
+        { id: 15, cat: "Creative & Arts", name: "Wood-Burning & Pyrography Craft Kit" },
+        { id: 16, cat: "Creative & Arts", name: "DIY Bath Bomb & Fizzy Soap Laboratory" },
+        { id: 17, cat: "Creative & Arts", name: "Canvas Painting Kit with Table Stand" },
+        { id: 18, cat: "Creative & Arts", name: "Scrapbook & Sticker Memory Album" },
+        { id: 19, cat: "Creative & Arts", name: "Rainbow Scratch-Art Foil Poster Pack" },
+        { id: 20, cat: "Creative & Arts", name: "Junior Sewing Machine & Felt Plush Kit" },
+        { id: 21, cat: "Creative & Arts", name: "Marble-Run & Ceramic Tile Mosaic Kit" },
+        { id: 22, cat: "Creative & Arts", name: "Pastel Chalk & Pavement Art Bucket" },
+        { id: 23, cat: "Creative & Arts", name: "Airbrush Marker & Stencil Design Studio" },
+        { id: 24, cat: "Creative & Arts", name: "Festive Bauble & Ornament Decorating Box" },
 
-        { id: 9, cat: "STEM & Gadgets", name: "Stargazing Refractor Telescope" },
-        { id: 10, cat: "STEM & Gadgets", name: "Programmable Mars Rover Robotics Kit" },
-        { id: 11, cat: "STEM & Gadgets", name: "Snap-Together Electronic Circuit Lab" },
-        { id: 12, cat: "STEM & Gadgets", name: "Pocket Explorer Digital Microscope" },
-        { id: 13, cat: "STEM & Gadgets", name: "Crystal Growing & Volcano Science Lab" },
-        { id: 14, cat: "STEM & Gadgets", name: "Long-Range Rechargeable Walkie Talkies" },
-        { id: 15, cat: "STEM & Gadgets", name: "Solar-Powered 12-in-1 Robot Builder" },
-        { id: 16, cat: "STEM & Gadgets", name: "Junior Metal Detector & Treasure Finder" },
+        /* 2. STEM & Gadgets (24) */
+        { id: 25, cat: "STEM & Gadgets", name: "Stargazing Refractor Telescope" },
+        { id: 26, cat: "STEM & Gadgets", name: "Programmable Mars Rover Robotics Kit" },
+        { id: 27, cat: "STEM & Gadgets", name: "Snap-Together Electronic Circuit Lab" },
+        { id: 28, cat: "STEM & Gadgets", name: "Pocket Explorer Digital Microscope" },
+        { id: 29, cat: "STEM & Gadgets", name: "Crystal Growing & Volcano Science Lab" },
+        { id: 30, cat: "STEM & Gadgets", name: "Long-Range Rechargeable Walkie Talkies" },
+        { id: 31, cat: "STEM & Gadgets", name: "Solar-Powered 12-in-1 Robot Builder" },
+        { id: 32, cat: "STEM & Gadgets", name: "Junior Metal Detector & Treasure Finder" },
+        { id: 33, cat: "STEM & Gadgets", name: "Kids Instant-Print Digital Camera" },
+        { id: 34, cat: "STEM & Gadgets", name: "Indoor Mini Quadcopter Drone with Guards" },
+        { id: 35, cat: "STEM & Gadgets", name: "Weather Station & Wind-Turbine Lab" },
+        { id: 36, cat: "STEM & Gadgets", name: "Hydraulic Robotic Arm Engineering Kit" },
+        { id: 37, cat: "STEM & Gadgets", name: "Chemistry & Colour-Changing Potion Set" },
+        { id: 38, cat: "STEM & Gadgets", name: "Night-Vision Spy Binoculars & Compass" },
+        { id: 39, cat: "STEM & Gadgets", name: "Coding Board & Screen-Free Logic Bot" },
+        { id: 40, cat: "STEM & Gadgets", name: "Fossil & Gemstone Excavation Dig Kit" },
+        { id: 41, cat: "STEM & Gadgets", name: "Magnetic Levitation & Gravity Science Box" },
+        { id: 42, cat: "STEM & Gadgets", name: "Illuminated Desktop World Globe" },
+        { id: 43, cat: "STEM & Gadgets", name: "Build-Your-Own FM Radio & Speaker Kit" },
+        { id: 44, cat: "STEM & Gadgets", name: "Junior Planetarium Star-Dome Projector" },
+        { id: 45, cat: "STEM & Gadgets", name: "Secret Spy Laser Tripwire & Morse Kit" },
+        { id: 46, cat: "STEM & Gadgets", name: "Water-Powered Rocket Launcher Set" },
+        { id: 47, cat: "STEM & Gadgets", name: "Ant Farm & Bug Habitat Viewer" },
+        { id: 48, cat: "STEM & Gadgets", name: "Periscope & Optical Illusion Mirror Lab" },
 
-        { id: 17, cat: "Active & Wheels", name: "All-Terrain Mountain Bike & Helmet" },
-        { id: 18, cat: "Active & Wheels", name: "LED Light-Up Folding Kick Scooter" },
-        { id: 19, cat: "Active & Wheels", name: "Junior Boxing Gloves & Punching Bag Set" },
-        { id: 20, cat: "Active & Wheels", name: "Maple Wood Trick Skateboard" },
-        { id: 21, cat: "Active & Wheels", name: "Garden Pop-Up Football Goal & Match Ball" },
-        { id: 22, cat: "Active & Wheels", name: "Remote Control Off-Road Monster Buggy" },
-        { id: 23, cat: "Active & Wheels", name: "Adjustable Inline Roller Skates" },
-        { id: 24, cat: "Active & Wheels", name: "Indoor Doorway Basketball Hoop" },
+        /* 3. Active & Wheels (24) */
+        { id: 49, cat: "Active & Wheels", name: "All-Terrain Mountain Bike & Helmet" },
+        { id: 50, cat: "Active & Wheels", name: "LED Light-Up Folding Kick Scooter" },
+        { id: 51, cat: "Active & Wheels", name: "Junior Boxing Gloves & Punching Bag Set" },
+        { id: 52, cat: "Active & Wheels", name: "Maple Wood Trick Skateboard" },
+        { id: 53, cat: "Active & Wheels", name: "Garden Pop-Up Football Goal & Match Ball" },
+        { id: 54, cat: "Active & Wheels", name: "Remote Control Off-Road Monster Buggy" },
+        { id: 55, cat: "Active & Wheels", name: "Adjustable Inline Roller Skates" },
+        { id: 56, cat: "Active & Wheels", name: "Indoor Doorway Basketball Hoop" },
+        { id: 57, cat: "Active & Wheels", name: "Heavy-Duty Pogo Stick with Foam Grip" },
+        { id: 58, cat: "Active & Wheels", name: "Balance Beam & Gymnastics Tumbling Mat" },
+        { id: 59, cat: "Active & Wheels", name: "Garden Archery Bow & Suction Arrow Set" },
+        { id: 60, cat: "Active & Wheels", name: "Badminton & Swingball Garden Racket Set" },
+        { id: 61, cat: "Active & Wheels", name: "Pro-Style Stunt Scooter with Alloy Deck" },
+        { id: 62, cat: "Active & Wheels", name: "Junior Cricket Bat, Stumps & Soft Ball" },
+        { id: 63, cat: "Active & Wheels", name: "Pedal Go-Kart Racer with Handbrake" },
+        { id: 64, cat: "Active & Wheels", name: "LED Light-Up Skipping Rope & Agility Cones" },
+        { id: 65, cat: "Active & Wheels", name: "Wooden Balance Bike for Young Riders" },
+        { id: 66, cat: "Active & Wheels", name: "Table Tennis Roll-Net & Paddle Set" },
+        { id: 67, cat: "Active & Wheels", name: "Frisbee Golf & Flying Disc Target Set" },
+        { id: 68, cat: "Active & Wheels", name: "Ninja Slackline & Obstacle Ring Course" },
+        { id: 69, cat: "Active & Wheels", name: "Snow Sledge with Steering & Tow Rope" },
+        { id: 70, cat: "Active & Wheels", name: "Mini Tabletop Football (Foosball) Arena" },
+        { id: 71, cat: "Active & Wheels", name: "Junior Golf Club Set & Putting Cup" },
+        { id: 72, cat: "Active & Wheels", name: "Bumper Space Hopper & Bounce Ball" },
 
-        { id: 25, cat: "Games & Puzzles", name: "Handcrafted Wooden Chess & Draughts Set" },
-        { id: 26, cat: "Games & Puzzles", name: "1000-Piece North Pole Express Jigsaw" },
-        { id: 27, cat: "Games & Puzzles", name: "Family Trivia & Charades Party Box" },
-        { id: 28, cat: "Games & Puzzles", name: "3D Gravity Marble Maze Tower" },
-        { id: 29, cat: "Games & Puzzles", name: "Tabletop Air Hockey Arcade" },
-        { id: 30, cat: "Games & Puzzles", name: "Junior Detective Mystery Board Game" },
-        { id: 31, cat: "Games & Puzzles", name: "Magnetic Travel Games Compendium" },
-        { id: 32, cat: "Games & Puzzles", name: "Speed Cube & Brainteaser Puzzle Pack" },
+        /* 4. Games & Puzzles (24) */
+        { id: 73, cat: "Games & Puzzles", name: "Handcrafted Wooden Chess & Draughts Set" },
+        { id: 74, cat: "Games & Puzzles", name: "1000-Piece North Pole Express Jigsaw" },
+        { id: 75, cat: "Games & Puzzles", name: "Family Trivia & Charades Party Box" },
+        { id: 76, cat: "Games & Puzzles", name: "3D Gravity Marble Maze Tower" },
+        { id: 77, cat: "Games & Puzzles", name: "Tabletop Air Hockey Arcade" },
+        { id: 78, cat: "Games & Puzzles", name: "Junior Detective Mystery Board Game" },
+        { id: 79, cat: "Games & Puzzles", name: "Magnetic Travel Games Compendium" },
+        { id: 80, cat: "Games & Puzzles", name: "Speed Cube & Brainteaser Puzzle Pack" },
+        { id: 81, cat: "Games & Puzzles", name: "Giant Wooden Tumbling Tower Blocks" },
+        { id: 82, cat: "Games & Puzzles", name: "Classic Property Trading Board Game" },
+        { id: 83, cat: "Games & Puzzles", name: "Escape-Room Adventure Card Game Box" },
+        { id: 84, cat: "Games & Puzzles", name: "4-in-a-Row Wooden Strategy Grid" },
+        { id: 85, cat: "Games & Puzzles", name: "Domino Rally 300-Piece Stunt Track" },
+        { id: 86, cat: "Games & Puzzles", name: "Wooden Labyrinth Tilt-Maze Box" },
+        { id: 87, cat: "Games & Puzzles", name: "3D Crystal Globe Jigsaw Puzzle" },
+        { id: 88, cat: "Games & Puzzles", name: "Family Bingo Cage & Number Caller Set" },
+        { id: 89, cat: "Games & Puzzles", name: "Word-Builder Tile & Crossword Game" },
+        { id: 90, cat: "Games & Puzzles", name: "Naval Battle Fleet Strategy Game" },
+        { id: 91, cat: "Games & Puzzles", name: "Floor-Sized World Map 200-Piece Puzzle" },
+        { id: 92, cat: "Games & Puzzles", name: "Electronic Memory Light & Sound Simon" },
+        { id: 93, cat: "Games & Puzzles", name: "Wooden Backgammon & Cribbage Case" },
+        { id: 94, cat: "Games & Puzzles", name: "Cooperative Dragon-Quest Board Game" },
+        { id: 95, cat: "Games & Puzzles", name: "50-Card Optical Illusion & Logic Deck" },
+        { id: 96, cat: "Games & Puzzles", name: "Mini Tabletop Bowling Alley Set" },
 
-        { id: 33, cat: "Books & Stories", name: "Illustrated Treasury of Myths & Legends" },
-        { id: 34, cat: "Books & Stories", name: "World Atlas & Ancient Wonders Encyclopaedia" },
-        { id: 35, cat: "Books & Stories", name: "Complete Fantasy Adventure Book Box Set" },
-        { id: 36, cat: "Books & Stories", name: "Space & Dinosaurs Pop-Up Hardback" },
-        { id: 37, cat: "Books & Stories", name: "Create-Your-Own Comic Book Blank Journal" },
-        { id: 38, cat: "Books & Stories", name: "Junior Survival & Bushcraft Field Guide" },
-        { id: 39, cat: "Books & Stories", name: "Classic Bedtime Tales Gold Edition" },
-        { id: 40, cat: "Books & Stories", name: "1001 Brain-Bending Riddles & Jokes Book" },
+        /* 5. Books & Stories (24) */
+        { id: 97, cat: "Books & Stories", name: "Illustrated Treasury of Myths & Legends" },
+        { id: 98, cat: "Books & Stories", name: "World Atlas & Ancient Wonders Encyclopaedia" },
+        { id: 99, cat: "Books & Stories", name: "Complete Fantasy Adventure Book Box Set" },
+        { id: 100, cat: "Books & Stories", name: "Space & Dinosaurs Pop-Up Hardback" },
+        { id: 101, cat: "Books & Stories", name: "Create-Your-Own Comic Book Blank Journal" },
+        { id: 102, cat: "Books & Stories", name: "Junior Survival & Bushcraft Field Guide" },
+        { id: 103, cat: "Books & Stories", name: "Classic Bedtime Tales Gold Edition" },
+        { id: 104, cat: "Books & Stories", name: "1001 Brain-Bending Riddles & Jokes Book" },
+        { id: 105, cat: "Books & Stories", name: "The Night Before Christmas Pop-Up Edition" },
+        { id: 106, cat: "Books & Stories", name: "Guinness-Style Amazing World Records Book" },
+        { id: 107, cat: "Books & Stories", name: "Illustrated Book of British Castles & Knights" },
+        { id: 108, cat: "Books & Stories", name: "Deep Ocean & Sea Creatures Visual Guide" },
+        { id: 109, cat: "Books & Stories", name: "Junior Cookbook: 50 Festive Bakes & Treats" },
+        { id: 110, cat: "Books & Stories", name: "Choose-Your-Own Arctic Expedition Book" },
+        { id: 111, cat: "Books & Stories", name: "Complete Detective Mystery Novel Collection" },
+        { id: 112, cat: "Books & Stories", name: "How Things Work: Cutaway Machines Book" },
+        { id: 113, cat: "Books & Stories", name: "Wildlife & Woodland Tracker's Pocket Handbook" },
+        { id: 114, cat: "Books & Stories", name: "100 Science Experiments to Try at Home" },
+        { id: 115, cat: "Books & Stories", name: "Book-Lover's Reading Light & Bookmark Set" },
+        { id: 116, cat: "Books & Stories", name: "Illustrated Solar System & Constellations Atlas" },
+        { id: 117, cat: "Books & Stories", name: "Tales of Pirates, Explorers & Lost Treasure" },
+        { id: 118, cat: "Books & Stories", name: "Secret Lockable Diary with Invisible Ink Pen" },
+        { id: 119, cat: "Books & Stories", name: "Animal Kingdom 500-Photo Encyclopaedia" },
+        { id: 120, cat: "Books & Stories", name: "Step-by-Step How to Draw Cartoons & Dragons" },
 
-        { id: 41, cat: "Plush & Cozy", name: "Giant Velvet Rudolph Plush Companion" },
-        { id: 42, cat: "Plush & Cozy", name: "Arctic Polar Bear & Cub Snuggle Set" },
-        { id: 43, cat: "Plush & Cozy", name: "Starlight Galaxy Ceiling Projector Lamp" },
-        { id: 44, cat: "Plush & Cozy", name: "Sherpa Fleece Festive Hoodie Blanket" },
-        { id: 45, cat: "Plush & Cozy", name: "Weighted Cozy Husky Bedtime Plush" },
-        { id: 46, cat: "Plush & Cozy", name: "Indoor Fairy-Light Reading Teepee Tent" },
-        { id: 47, cat: "Plush & Cozy", name: "Snowy Owl Soft Toy with Hoot Sound" },
-        { id: 48, cat: "Plush & Cozy", name: "Personalised Reindeer Hot Water Bottle" },
+        /* 6. Plush & Cozy (24) */
+        { id: 121, cat: "Plush & Cozy", name: "Giant Velvet Rudolph Plush Companion" },
+        { id: 122, cat: "Plush & Cozy", name: "Arctic Polar Bear & Cub Snuggle Set" },
+        { id: 123, cat: "Plush & Cozy", name: "Starlight Galaxy Ceiling Projector Lamp" },
+        { id: 124, cat: "Plush & Cozy", name: "Sherpa Fleece Festive Hoodie Blanket" },
+        { id: 125, cat: "Plush & Cozy", name: "Weighted Cozy Husky Bedtime Plush" },
+        { id: 126, cat: "Plush & Cozy", name: "Indoor Fairy-Light Reading Teepee Tent" },
+        { id: 127, cat: "Plush & Cozy", name: "Snowy Owl Soft Toy with Hoot Sound" },
+        { id: 128, cat: "Plush & Cozy", name: "Personalised Reindeer Hot Water Bottle" },
+        { id: 129, cat: "Plush & Cozy", name: "Emperor Penguin & Chick Plush Duo" },
+        { id: 130, cat: "Plush & Cozy", name: "Glow-in-the-Dark Star & Moon Duvet Set" },
+        { id: 131, cat: "Plush & Cozy", name: "Fluffy Arctic Fox Bedtime Cushion" },
+        { id: 132, cat: "Plush & Cozy", name: "Cosy Reindeer Slippers with Memory Foam" },
+        { id: 133, cat: "Plush & Cozy", name: "Giant 1-Metre Teddy Bear in Knitted Scarf" },
+        { id: 134, cat: "Plush & Cozy", name: "Colour-Changing Cloud Nightlight Lamp" },
+        { id: 135, cat: "Plush & Cozy", name: "Warmable Lavender Highland Cow Plush" },
+        { id: 136, cat: "Plush & Cozy", name: "Tartan Christmas Eve Pyjama & Sock Gift Box" },
+        { id: 137, cat: "Plush & Cozy", name: "Soft Velour Beanbag Lounger Chair" },
+        { id: 138, cat: "Plush & Cozy", name: "Festive Hot Chocolate Mug & Marshmallow Set" },
+        { id: 139, cat: "Plush & Cozy", name: "Sleepy Red Panda Plush with Heartbeat" },
+        { id: 140, cat: "Plush & Cozy", name: "Canopy Bed Net with Twinkling Star Lights" },
+        { id: 141, cat: "Plush & Cozy", name: "Plush Gingerbread Man Sofa Cushion" },
+        { id: 142, cat: "Plush & Cozy", name: "Snowman Hand-Warmer & Mittens Set" },
+        { id: 143, cat: "Plush & Cozy", name: "Velvet Storytelling Hand-Puppet Theatre Set" },
+        { id: 144, cat: "Plush & Cozy", name: "Golden Retriever Puppy Plush in Basket" },
 
-        { id: 49, cat: "Music & Stage", name: "61-Key Light-Up Learning Keyboard" },
-        { id: 50, cat: "Music & Stage", name: "Junior Acoustic Guitar & Plectrum Pack" },
-        { id: 51, cat: "Music & Stage", name: "Mini DJ Mixer Deck with Sound Pads" },
-        { id: 52, cat: "Music & Stage", name: "Wireless Karaoke Microphone & Speaker" },
-        { id: 53, cat: "Music & Stage", name: "Roll-Up Electronic Practice Drum Pad" },
-        { id: 54, cat: "Music & Stage", name: "Grand Magician's 75-Trick Top Hat Set" },
-        { id: 55, cat: "Music & Stage", name: "Wooden Ukulele with Tuner & Songbook" },
-        { id: 56, cat: "Music & Stage", name: "Stop-Motion Animation Movie Studio" },
+        /* 7. Music & Stage (24) */
+        { id: 145, cat: "Music & Stage", name: "61-Key Light-Up Learning Keyboard" },
+        { id: 146, cat: "Music & Stage", name: "Junior Acoustic Guitar & Plectrum Pack" },
+        { id: 147, cat: "Music & Stage", name: "Mini DJ Mixer Deck with Sound Pads" },
+        { id: 148, cat: "Music & Stage", name: "Wireless Karaoke Microphone & Speaker" },
+        { id: 149, cat: "Music & Stage", name: "Roll-Up Electronic Practice Drum Pad" },
+        { id: 150, cat: "Music & Stage", name: "Grand Magician's 75-Trick Top Hat Set" },
+        { id: 151, cat: "Music & Stage", name: "Wooden Ukulele with Tuner & Songbook" },
+        { id: 152, cat: "Music & Stage", name: "Stop-Motion Animation Movie Studio" },
+        { id: 153, cat: "Music & Stage", name: "Giant Floor Piano Dance Mat" },
+        { id: 154, cat: "Music & Stage", name: "Junior Electric Guitar & Mini Amp" },
+        { id: 155, cat: "Music & Stage", name: "Handbell 8-Note Rainbow Musical Set" },
+        { id: 156, cat: "Music & Stage", name: "Ventriloquist Puppet & Comedy Script Kit" },
+        { id: 157, cat: "Music & Stage", name: "Kalimba Thumb Piano in Carved Mahogany" },
+        { id: 158, cat: "Music & Stage", name: "Juggling Balls, Diabolo & Circus Skills Box" },
+        { id: 159, cat: "Music & Stage", name: "Tabletop Disco Light & Bluetooth Speaker" },
+        { id: 160, cat: "Music & Stage", name: "Harmonica & Tin Whistle Folk Music Pack" },
+        { id: 161, cat: "Music & Stage", name: "Wooden Percussion Box (Tambourine & Maracas)" },
+        { id: 162, cat: "Music & Stage", name: "Junior Violin with Bow & Rosin Case" },
+        { id: 163, cat: "Music & Stage", name: "Green-Screen Movie Maker & Clapperboard" },
+        { id: 164, cat: "Music & Stage", name: "Bongo Drums & Rhythm Book Set" },
+        { id: 165, cat: "Music & Stage", name: "Shadow-Puppet Theatre & Fairy-Tale Cutouts" },
+        { id: 166, cat: "Music & Stage", name: "Voice-Changer Megaphone with Sound FX" },
+        { id: 167, cat: "Music & Stage", name: "Glockenspiel Xylophone with 20 Song Cards" },
+        { id: 168, cat: "Music & Stage", name: "Director's Dress-Up & Theatre Prop Trunk" },
 
-        { id: 57, cat: "Build & Models", name: "North Pole Express Electric Train Set" },
-        { id: 58, cat: "Build & Models", name: "1500-Piece Medieval Castle Brick Kit" },
-        { id: 59, cat: "Build & Models", name: "Eco-Timber Treehouse Architecture Kit" },
-        { id: 60, cat: "Build & Models", name: "100-Piece Magnetic Tiles Crystal Fortress" },
-        { id: 61, cat: "Build & Models", name: "Real Junior Carpenter's Steel Tool Box" },
-        { id: 62, cat: "Build & Models", name: "Die-Cast Classic Steam Locomotive Model" },
-        { id: 63, cat: "Build & Models", name: "Wooden Mechanical Clockwork Airship" },
-        { id: 64, cat: "Build & Models", name: "Customisable Slot-Car Grand Prix Track" }
+        /* 8. Build & Models (24) */
+        { id: 169, cat: "Build & Models", name: "North Pole Express Electric Train Set" },
+        { id: 170, cat: "Build & Models", name: "1500-Piece Medieval Castle Brick Kit" },
+        { id: 171, cat: "Build & Models", name: "Eco-Timber Treehouse Architecture Kit" },
+        { id: 172, cat: "Build & Models", name: "100-Piece Magnetic Tiles Crystal Fortress" },
+        { id: 173, cat: "Build & Models", name: "Real Junior Carpenter's Steel Tool Box" },
+        { id: 174, cat: "Build & Models", name: "Die-Cast Classic Steam Locomotive Model" },
+        { id: 175, cat: "Build & Models", name: "Wooden Mechanical Clockwork Airship" },
+        { id: 176, cat: "Build & Models", name: "Customisable Slot-Car Grand Prix Track" },
+        { id: 177, cat: "Build & Models", name: "80-Piece Wooden Railway & Bridge Table Set" },
+        { id: 178, cat: "Build & Models", name: "Space Shuttle & Launchpad Brick Model" },
+        { id: 179, cat: "Build & Models", name: "Meccano-Style Metal Crane & Truck Builder" },
+        { id: 180, cat: "Build & Models", name: "Miniature Santa's Workshop LED Book-Nook" },
+        { id: 181, cat: "Build & Models", name: "Build-Your-Own Wooden Birdhouse & Paint Kit" },
+        { id: 182, cat: "Build & Models", name: "Pirate Galleon Tall-Ship Model Kit" },
+        { id: 183, cat: "Build & Models", name: "Working V8 Engine Transparent Model Kit" },
+        { id: 184, cat: "Build & Models", name: "120-Piece Wooden Kapla Architecture Planks" },
+        { id: 185, cat: "Build & Models", name: "Dinosaur Skeleton 3D Wooden Puzzle Trio" },
+        { id: 186, cat: "Build & Models", name: "Remote-Control Tower Crane Construction Set" },
+        { id: 187, cat: "Build & Models", name: "1:18 Scale Classic Red Sports Car Model" },
+        { id: 188, cat: "Build & Models", name: "Solar Lighthouse & Harbour Diorama Kit" },
+        { id: 189, cat: "Build & Models", name: "Cardboard Fort & Castle Den Builder Clips" },
+        { id: 190, cat: "Build & Models", name: "Clockwork Wooden Orrery Solar System" },
+        { id: 191, cat: "Build & Models", name: "Fire Station & Rescue Helicopter Brick Set" },
+        { id: 192, cat: "Build & Models", name: "Master Architect Bridge & Tower Engineering Set" }
       ];
 
       function initToyLibrary() {
@@ -2242,6 +2442,7 @@
         const customInput = document.getElementById("customToyInput");
         const addCustomBtn = document.getElementById("addCustomToyBtn");
         const sendBtn = document.getElementById("sendWishesToLetterBtn");
+        const badge = document.getElementById("toyCountBadge");
         if (!grid) return;
 
         let wishlist = safeGet(STORAGE_KEYS.wishlist, [
@@ -2298,6 +2499,13 @@
             return catOk && textOk;
           });
 
+          if (badge) {
+            badge.textContent =
+              filtered.length === TOY_LIBRARY.length
+                ? "192 Workshop Toys"
+                : filtered.length + " of 192 Toys";
+          }
+
           filtered.forEach((toy) => {
             const selected = wishlist.includes(toy.name);
             const card = document.createElement("div");
@@ -2345,7 +2553,9 @@
         renderToys();
       }
 
-      /* DEC 1-25 BEDTIME BEHAVIOUR CHART */
+      /* =========================================================
+         DEC 1-25 BEDTIME BEHAVIOUR CHART & PRINTABLE A4 CERTIFICATE
+         ========================================================= */
       const BEDTIME_GOALS = [
         "Pyjamas & teeth brushed",
         "Tidy room before bed",
@@ -2374,13 +2584,259 @@
         "Christmas Day Joy!"
       ];
 
+      function drawStarShape(ctx, cx, cy, spikes, outerR, innerR, fillStyle, strokeStyle) {
+        let rot = (Math.PI / 2) * 3;
+        let x = cx;
+        let y = cy;
+        const step = Math.PI / spikes;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          x = cx + Math.cos(rot) * outerR;
+          y = cy + Math.sin(rot) * outerR;
+          ctx.lineTo(x, y);
+          rot += step;
+
+          x = cx + Math.cos(rot) * innerR;
+          y = cy + Math.sin(rot) * innerR;
+          ctx.lineTo(x, y);
+          rot += step;
+        }
+        ctx.lineTo(cx, cy - outerR);
+        ctx.closePath();
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+        if (strokeStyle) {
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+      }
+
+      function drawStarChartA4() {
+        const canvas = document.getElementById("starChartCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        const W = 1240;
+        const H = 1754;
+        canvas.width = W;
+        canvas.height = H;
+
+        const chartNameInput = document.getElementById("starChartChildNameInput");
+        const letterNameInput = document.getElementById("childNameInput");
+        const rawName =
+          (chartNameInput && chartNameInput.value.trim()) ||
+          (letterNameInput && letterNameInput.value.trim()) ||
+          "North Pole Star";
+
+        const starMap = safeGet(STORAGE_KEYS.stars, { "1": 1, "2": 1, "3": 2, "4": 1, "5": 1 });
+        let earnedDays = 0;
+        let superBonuses = 0;
+        for (let d = 1; d <= 25; d++) {
+          const st = starMap[String(d)] || 0;
+          if (st > 0) earnedDays++;
+          if (st === 2) superBonuses++;
+        }
+
+        /* Parchment Background */
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, "#FFFDF7");
+        bgGrad.addColorStop(0.5, "#FDF7E7");
+        bgGrad.addColorStop(1, "#F7EBD0");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        /* Triple Festive Frame */
+        ctx.strokeStyle = "#8B0000";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(64, 64, W - 128, H - 128);
+
+        ctx.strokeStyle = "#164A32";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(76, 76, W - 152, H - 152);
+
+        /* Header */
+        ctx.fillStyle = "#164A32";
+        ctx.font = "bold 22px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NORTH POLE EXPRESS • OFFICIAL BEDTIME & KINDNESS RECORD", W / 2, 134);
+
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "bold 46px Georgia, serif";
+        ctx.fillText("DECEMBER GOLDEN STAR CHART", W / 2, 190);
+
+        ctx.fillStyle = "#241914";
+        ctx.font = "italic 30px Georgia, serif";
+        ctx.fillText("Awarded to: " + rawName, W / 2, 240);
+
+        /* Summary Banner */
+        ctx.fillStyle = "#164A32";
+        ctx.fillRect(105, 266, W - 210, 62);
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(105, 266, W - 210, 62);
+
+        ctx.fillStyle = "#F6DC7A";
+        ctx.font = "bold 25px Georgia, serif";
+        ctx.fillText(
+          "Stars Earned: " +
+            earnedDays +
+            " / 25   •   Super Elf Bonuses: " +
+            superBonuses +
+            "   •   Nice List Verified",
+          W / 2,
+          306
+        );
+
+        /* 5x5 Grid for Dec 1 - Dec 25 */
+        const cols = 5;
+        const rows = 5;
+        const gridLeft = 105;
+        const gridTop = 354;
+        const gap = 16;
+        const cellW = (W - gridLeft * 2 - gap * (cols - 1)) / cols;
+        const cellH = 212;
+
+        for (let idx = 0; idx < 25; idx++) {
+          const day = idx + 1;
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const x = gridLeft + c * (cellW + gap);
+          const y = gridTop + r * (cellH + gap);
+          const state = starMap[String(day)] || 0;
+
+          /* Card Fill */
+          if (state === 2) {
+            ctx.fillStyle = "#ECFDF3";
+          } else if (state === 1) {
+            ctx.fillStyle = "#FFFBEB";
+          } else {
+            ctx.fillStyle = "#FFFFFF";
+          }
+          ctx.fillRect(x, y, cellW, cellH);
+
+          /* Card Border */
+          ctx.strokeStyle = state === 2 ? "#164A32" : state === 1 ? "#D4AF37" : "#D6C3A3";
+          ctx.lineWidth = state > 0 ? 4 : 2;
+          ctx.strokeRect(x, y, cellW, cellH);
+
+          /* Day Header Pill */
+          ctx.fillStyle = state === 2 ? "#164A32" : "#8B0000";
+          ctx.fillRect(x, y, cellW, 38);
+
+          ctx.fillStyle = "#FFFDF7";
+          ctx.font = "bold 20px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText("DEC " + day, x + cellW / 2, y + 26);
+
+          /* Drawn Star Graphic */
+          const starCx = x + cellW / 2;
+          const starCy = y + 95;
+          if (state === 2) {
+            drawStarShape(ctx, starCx, starCy, 5, 36, 16, "#22C55E", "#164A32");
+            drawStarShape(ctx, starCx, starCy, 5, 22, 10, "#FACC15", "#9E7B16");
+          } else if (state === 1) {
+            drawStarShape(ctx, starCx, starCy, 5, 35, 16, "#FACC15", "#9E7B16");
+          } else {
+            drawStarShape(ctx, starCx, starCy, 5, 32, 14, "#F5EFE2", "#C9B89A");
+          }
+
+          /* Goal Text (2 short lines) */
+          ctx.fillStyle = "#241914";
+          ctx.font = "bold 15px Georgia, serif";
+          const goalWords = BEDTIME_GOALS[idx].split(" ");
+          const mid = Math.ceil(goalWords.length / 2);
+          const line1 = goalWords.slice(0, mid).join(" ");
+          const line2 = goalWords.slice(mid).join(" ");
+          ctx.fillText(line1, x + cellW / 2, y + 156);
+          if (line2) {
+            ctx.fillText(line2, x + cellW / 2, y + 175);
+          }
+
+          /* Status Footer */
+          ctx.fillStyle = state === 2 ? "#164A32" : state === 1 ? "#9E7B16" : "#8A7B70";
+          ctx.font = "italic 14px Georgia, serif";
+          ctx.fillText(
+            state === 2 ? "Super Elf Bonus!" : state === 1 ? "Golden Star" : "Awaiting Star",
+            x + cellW / 2,
+            y + 198
+          );
+        }
+
+        /* Footer & Official Seal */
+        const footerY = 1545;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#164A32";
+        ctx.font = "italic 25px Georgia, serif";
+        const verdict =
+          earnedDays >= 20
+            ? "Official Honour Roll: Head Elf Gold-Star Certificate!"
+            : earnedDays >= 10
+            ? "Shining Brightly on Santa's Nice List!"
+            : "Keep collecting Golden Stars all the way to Christmas Eve!";
+        ctx.fillText(verdict, 110, footerY);
+
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "italic bold 40px Georgia, serif";
+        ctx.fillText("Signed: Santa Claus & Bernard", 110, footerY + 56);
+
+        ctx.fillStyle = "#6B5B53";
+        ctx.font = "20px Georgia, serif";
+        ctx.fillText("1 Reindeer Lane, North Pole • H0H 0H0", 110, footerY + 94);
+
+        /* Wax Seal */
+        const sealX = W - 210;
+        const sealY = 1585;
+        ctx.fillStyle = "#8B0000";
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 74, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 62, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#F6DC7A";
+        ctx.textAlign = "center";
+        ctx.font = "bold 18px Georgia, serif";
+        ctx.fillText("NORTH POLE", sealX, sealY - 10);
+        ctx.fillText("STAR", sealX, sealY + 13);
+        ctx.fillText("AWARD", sealX, sealY + 35);
+      }
+
       function initBehaviourChart() {
         const grid = document.getElementById("behaviourGrid");
         const countEl = document.getElementById("totalStarsCount");
         const meterEl = document.getElementById("spiritMeterText");
         const resetBtn = document.getElementById("resetStarsBtn");
         const syncBtn = document.getElementById("syncStarsToLetterBtn");
+        const chartNameInput = document.getElementById("starChartChildNameInput");
+        const dlStarBtn = document.getElementById("downloadStarA4Btn");
+        const printStarBtn = document.getElementById("printStarA4Btn");
         if (!grid) return;
+
+        const savedLetter = safeGet(STORAGE_KEYS.letter, null);
+        if (chartNameInput && savedLetter && savedLetter.childName && !chartNameInput.value) {
+          chartNameInput.value = savedLetter.childName;
+        }
+
+        if (chartNameInput) {
+          chartNameInput.oninput = () => {
+            const letterNameIn = document.getElementById("childNameInput");
+            if (letterNameIn && !letterNameIn.value.trim()) {
+              letterNameIn.value = chartNameInput.value;
+            }
+            drawStarChartA4();
+          };
+        }
 
         let starMap = safeGet(STORAGE_KEYS.stars, { "1": 1, "2": 1, "3": 2, "4": 1, "5": 1 });
 
@@ -2425,6 +2881,8 @@
               meterEl.textContent = "North Pole Spirit Status: Building Golden Stars for Christmas Eve!";
             }
           }
+
+          drawStarChartA4();
         }
 
         if (resetBtn) {
@@ -2440,6 +2898,33 @@
             const letterTabBtn = document.querySelector('.tab-btn[data-tab="letterTab"]');
             if (letterTabBtn) letterTabBtn.click();
             drawSantaLetter();
+          };
+        }
+
+        if (dlStarBtn) {
+          dlStarBtn.onclick = () => {
+            drawStarChartA4();
+            const canvas = document.getElementById("starChartCanvas");
+            const name = ((chartNameInput && chartNameInput.value) || "North_Pole")
+              .trim()
+              .replace(/\s+/g, "_");
+            const link = document.createElement("a");
+            link.download = "North_Pole_Express_Star_Chart_" + name + "_A4.png";
+            link.href = canvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          };
+        }
+
+        if (printStarBtn) {
+          printStarBtn.onclick = () => {
+            drawStarChartA4();
+            document.body.classList.add("print-star-chart");
+            window.print();
+            setTimeout(() => {
+              document.body.classList.remove("print-star-chart");
+            }, 500);
           };
         }
 
@@ -2663,7 +3148,6 @@
           if (saved.childExtra !== undefined) document.getElementById("childExtraInput").value = saved.childExtra;
         }
 
-        /* Auto-save and live-update A4 canvas on every keystroke */
         const letterFieldIds = [
           "childNameInput",
           "childAgeInput",
@@ -2676,6 +3160,11 @@
           const el = document.getElementById(id);
           if (el) {
             el.oninput = () => {
+              if (id === "childNameInput") {
+                const starNameIn = document.getElementById("starChartChildNameInput");
+                if (starNameIn) starNameIn.value = el.value;
+                drawStarChartA4();
+              }
               drawSantaLetter();
             };
           }
@@ -2708,6 +3197,7 @@
 
         if (printBtn) {
           printBtn.onclick = () => {
+            document.body.classList.remove("print-star-chart");
             drawSantaLetter();
             window.print();
           };
@@ -2716,10 +3206,10 @@
         drawSantaLetter();
       }
 
-      /* Flush state immediately if mobile user switches apps or locks screen */
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "hidden") {
           drawSantaLetter();
+          drawStarChartA4();
         }
       });
 
