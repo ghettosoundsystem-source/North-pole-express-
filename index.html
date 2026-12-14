@@ -39,7 +39,8 @@
       overflow-x: hidden;
     }
 
-    body.grotto-locked {
+    body.grotto-locked,
+    body.modal-open {
       overflow: hidden;
       height: 100vh;
     }
@@ -534,7 +535,9 @@
       aspect-ratio: 1 / 1.05;
       border-radius: 14px;
       border: 2px solid var(--gold);
-      background: linear-gradient(145deg, #9B111E 0%, #63070D 100%);
+      background:
+        radial-gradient(circle at top right, rgba(246, 220, 122, 0.18), transparent 60%),
+        linear-gradient(145deg, #9B111E 0%, #63070D 100%);
       color: var(--gold-light);
       display: flex;
       flex-direction: column;
@@ -544,16 +547,30 @@
       padding: 8px;
       text-align: center;
       box-shadow: 0 5px 12px rgba(92, 6, 12, 0.25);
-      transition: transform 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .advent-door:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(139, 0, 0, 0.35);
+    }
+
+    .advent-door:active {
+      transform: scale(0.96);
     }
 
     .advent-door.opened {
-      background: linear-gradient(145deg, var(--evergreen) 0%, var(--evergreen-dark) 100%);
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.24), transparent 60%),
+        linear-gradient(145deg, var(--evergreen) 0%, var(--evergreen-dark) 100%);
       color: #FFFDF7;
+    }
+
+    .advent-door .day-icon-mini {
+      font-size: 1.15rem;
+      margin-bottom: 3px;
     }
 
     .advent-door .day-num {
@@ -564,21 +581,234 @@
 
     .advent-door .day-tag {
       font-size: 0.72rem;
-      margin-top: 6px;
+      margin-top: 5px;
       opacity: 0.92;
     }
 
-    .advent-reveal {
-      margin-top: 16px;
-      background: #FFF;
-      border: 2px solid var(--evergreen);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: none;
+    /* =========================================================
+       FESTIVE ANIMATED ADVENT POP-UP MODAL WINDOW
+       ========================================================= */
+    @keyframes modalBackdropFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
-    .advent-reveal.visible {
-      display: block;
+    @keyframes modalDoorPop {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-55deg) scale(0.75) translateY(20px);
+      }
+      65% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(6deg) scale(1.03) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+      }
+    }
+
+    @keyframes emblemBounceGlow {
+      0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx, 0px), var(--ty, -95px)) scale(1.25) rotate(180deg);
+      }
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .advent-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 8500;
+      background: radial-gradient(circle at center, rgba(45, 4, 7, 0.76) 0%, rgba(15, 2, 4, 0.88) 100%);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: modalBackdropFade 0.28s ease forwards;
+    }
+
+    .advent-modal-backdrop.open {
+      display: flex;
+    }
+
+    .advent-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FDF2D6 100%);
+      color: var(--ink);
+      border: 3.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.72),
+        0 0 0 6px rgba(139, 0, 0, 0.85),
+        inset 0 0 28px rgba(212, 175, 55, 0.25);
+      text-align: center;
+      transform-origin: left center;
+      animation: modalDoorPop 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      overflow: hidden;
+    }
+
+    .advent-modal-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #8B0000, #D4AF37, #164A32, #D4AF37, #8B0000);
+      background-size: 200% auto;
+      animation: goldShimmer 4s linear infinite;
+    }
+
+    .advent-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .advent-modal-close:active {
+      transform: scale(0.92);
+    }
+
+    .advent-modal-badge {
+      display: inline-block;
+      background: var(--evergreen);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .advent-modal-emblem {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #B81D24, #63070D);
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(139, 0, 0, 0.35), 0 0 18px rgba(212, 175, 55, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      animation: emblemBounceGlow 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .advent-modal-title {
+      margin: 0 0 10px;
+      font-size: 1.42rem;
+      color: var(--crimson);
+      line-height: 1.2;
+    }
+
+    .advent-modal-story {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .advent-modal-quest {
+      background: linear-gradient(135deg, #ECFDF3 0%, #D7F5E5 100%);
+      border: 2px solid var(--evergreen);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: var(--evergreen-dark);
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .advent-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-modal-chime {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-dark);
+      background: #FFF8E6;
+      color: var(--ink);
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-modal-done {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #B81D24 0%, #7A0C14 100%);
+      color: #FFFDF7;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(139, 0, 0, 0.28);
+    }
+
+    .btn-modal-done.completed {
+      background: linear-gradient(135deg, var(--evergreen) 0%, var(--evergreen-dark) 100%);
+      color: var(--gold-light);
+    }
+
+    .sparkle-burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle-particle {
+      position: absolute;
+      left: 50%;
+      top: 32%;
+      font-size: 1.25rem;
+      animation: floatSparkle 1.15s ease-out forwards;
     }
 
     /* TAB 2: 64-ITEM TOY LIBRARY */
@@ -922,6 +1152,32 @@
   </div>
 
   <!-- =========================================================
+       FESTIVE ANIMATED ADVENT POP-UP WINDOW
+       ========================================================= -->
+  <div id="adventModalBackdrop" class="advent-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adventModalTitle">
+    <div id="adventModalCard" class="advent-modal-card">
+      <div class="advent-modal-ribbon" aria-hidden="true"></div>
+      <div id="adventSparkleLayer" class="sparkle-burst-layer" aria-hidden="true"></div>
+      <button type="button" id="closeAdventModalBtn" class="advent-modal-close" aria-label="Close Advent Window">✕</button>
+
+      <div id="adventModalBadge" class="advent-modal-badge">December 1 &bull; Workshop Dispatch</div>
+      <div id="adventModalEmblem" class="advent-modal-emblem">🛷</div>
+      <h3 id="adventModalTitle" class="advent-modal-title">The Sleigh Polishing Crew</h3>
+      <p id="adventModalStory" class="advent-modal-story"></p>
+      <div id="adventModalQuest" class="advent-modal-quest"></div>
+
+      <div class="advent-modal-actions">
+        <button type="button" id="replayAdventSoundBtn" class="btn-modal-chime">
+          🔔 Replay Chime
+        </button>
+        <button type="button" id="completeAdventQuestBtn" class="btn-modal-done">
+          ⭐ Complete Quest
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        MAIN APPLICATION SHELL
        ========================================================= -->
   <div class="app-shell">
@@ -987,18 +1243,12 @@
       <div class="panel-header">
         <div>
           <h3>24-Day North Pole Advent Calendar</h3>
-          <p>Tap any door from December 1 to 24 for a Workshop Story &amp; Family Kindness Quest.</p>
+          <p>Tap any door from December 1 to 24 to open an animated Workshop Dispatch &amp; Kindness Quest.</p>
         </div>
         <button type="button" id="resetAdventBtn" class="btn-mini" style="background:#164A32; color:#FFF;">Reset Doors</button>
       </div>
 
       <div id="adventGrid" class="advent-grid"></div>
-
-      <div id="adventReveal" class="advent-reveal">
-        <h4 id="adventRevealTitle" style="margin:0 0 6px; color:#8B0000; font-size:1.15rem;"></h4>
-        <p id="adventRevealStory" style="margin:0 0 8px; line-height:1.5;"></p>
-        <div id="adventRevealTask" style="background:#F4FBF7; border-left:4px solid #164A32; padding:8px 12px; font-weight:bold; color:#0D2E1E;"></div>
-      </div>
     </section>
 
     <!-- TAB 2: 64-ITEM TOY LIBRARY -->
@@ -1138,6 +1388,7 @@
         activeRole: "npe_active_role_v3",
         activeTab: "npe_active_tab_v3",
         advent: "npe_advent_opened_v2",
+        adventQuests: "npe_advent_quests_v1",
         wishlist: "npe_toy_wishlist_v2",
         stars: "npe_bedtime_stars_v2",
         letter: "npe_santa_letter_v2",
@@ -1174,6 +1425,7 @@
           v: 1,
           a: acct && acct.isPaid ? { u: acct.username, p: acct.password } : { u: "FamilyMember", p: generateInitialCustomerPassword() },
           d: safeGet(STORAGE_KEYS.advent, []),
+          q: safeGet(STORAGE_KEYS.adventQuests, []),
           w: safeGet(STORAGE_KEYS.wishlist, []),
           s: safeGet(STORAGE_KEYS.stars, {}),
           l: safeGet(STORAGE_KEYS.letter, null)
@@ -1213,6 +1465,7 @@
           safeSet(STORAGE_KEYS.paidAccount, newAcct);
 
           if (Array.isArray(parsed.d)) safeSet(STORAGE_KEYS.advent, parsed.d);
+          if (Array.isArray(parsed.q)) safeSet(STORAGE_KEYS.adventQuests, parsed.q);
           if (Array.isArray(parsed.w)) safeSet(STORAGE_KEYS.wishlist, parsed.w);
           if (parsed.s && typeof parsed.s === "object") safeSet(STORAGE_KEYS.stars, parsed.s);
           if (parsed.l && typeof parsed.l === "object") safeSet(STORAGE_KEYS.letter, parsed.l);
@@ -1260,32 +1513,87 @@
         }
       }
 
-      /* SLEIGH BELLS SYNTHESIZER */
+      /* =========================================================
+         SLEIGH BELLS & FESTIVE FANFARE SYNTHESIZER
+         ========================================================= */
       let bellsEnabled = safeGet(STORAGE_KEYS.bells, true);
       let audioCtx = null;
+
+      function getAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
 
       function playSleighBells() {
         if (!bellsEnabled) return;
         try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === "suspended") audioCtx.resume();
+          const ctx = getAudioContext();
+          if (!ctx) return;
 
           const notes = [1318.5, 1567.98, 1760.0, 2093.0, 1567.98];
-          const now = audioCtx.currentTime;
+          const now = ctx.currentTime;
           notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
             osc.type = "sine";
             osc.frequency.setValueAtTime(freq, now + idx * 0.08);
             gain.gain.setValueAtTime(0.001, now + idx * 0.08);
             gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.02);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.42);
             osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            gain.connect(ctx.destination);
             osc.start(now + idx * 0.08);
             osc.stop(now + idx * 0.08 + 0.45);
+          });
+        } catch (err) {
+          /* Ignore audio block */
+        }
+      }
+
+      /* Richer Festive Music-Box + Sleigh Bell Fanfare for Advent Doors */
+      function playAdventDoorFanfare() {
+        if (!bellsEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime;
+          /* Joyful Christmas chord arpeggio (C5 - E5 - G5 - B5 - C6 - G5 - C6) */
+          const melody = [
+            { f: 523.25, t: 0.00, d: 0.35, v: 0.08 },
+            { f: 659.25, t: 0.09, d: 0.35, v: 0.08 },
+            { f: 783.99, t: 0.18, d: 0.38, v: 0.09 },
+            { f: 1046.5, t: 0.28, d: 0.55, v: 0.10 },
+            { f: 1318.5, t: 0.40, d: 0.55, v: 0.08 },
+            { f: 1567.98, t: 0.52, d: 0.65, v: 0.08 },
+            { f: 2093.0, t: 0.64, d: 0.85, v: 0.07 }
+          ];
+
+          melody.forEach((n) => {
+            const osc = ctx.createOscillator();
+            const shimmer = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = "triangle";
+            shimmer.type = "sine";
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            shimmer.frequency.setValueAtTime(n.f * 2, now + n.t);
+
+            gain.gain.setValueAtTime(0.0008, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(n.v, now + n.t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+            osc.connect(gain);
+            shimmer.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now + n.t);
+            shimmer.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.03);
+            shimmer.stop(now + n.t + n.d + 0.03);
           });
         } catch (err) {
           /* Ignore audio block */
@@ -1668,76 +1976,181 @@
         }
       }
 
-      /* 24-DAY ADVENT CALENDAR */
+      /* =========================================================
+         24-DAY ADVENT CALENDAR WITH ANIMATED POP-UP WINDOW & SOUND
+         ========================================================= */
       const ADVENT_DAYS = [
-        { day: 1, title: "The Sleigh Polishing Crew", story: "Head Elf Bernard opened the main hangar doors at dawn. Nine teams of elves are buffing the brass runners on Santa's sleigh until they gleam like mirrors.", task: "Kindness Quest: Tidy your shoes and coat neatly without being asked." },
-        { day: 2, title: "Rudolph's Fog-Lamp Check", story: "Rudolph tested his bright red nose across the Arctic runway today, guiding two cargo sleds safely through a swirling snow squall.", task: "Kindness Quest: Share a warm compliment with someone in your family." },
-        { day: 3, title: "The Great Gingerbread Blueprint", story: "Mrs. Claus rolled out six trays of spiced gingerbread and drew icing maps of every chimney rooftop in Britain.", task: "Kindness Quest: Help set or clear the table at dinner tonight." },
-        { day: 4, title: "Wooden Train Paint Shop", story: "In Workshop Bay 4, miniature steam engines received coats of crimson, emerald, and gold leaf paint.", task: "Kindness Quest: Draw or colour a festive picture for a family member." },
-        { day: 5, title: "The Reindeer Oat Feast", story: "Dasher and Dancer trotted two laps around Candy Cane Ridge before tucking into warm cinnamon oats and crunchy carrots.", task: "Kindness Quest: Drink an extra glass of water and eat a healthy snack." },
-        { day: 6, title: "The Brass Telescope Alignment", story: "North Pole astronomers polished the rooftop brass telescope to chart the clearest star-path over England.", task: "Kindness Quest: Look outside tonight and spot the brightest star or moon." },
-        { day: 7, title: "Ribbon & Wax Seal Station", story: "Thousands of spools of scarlet ribbon arrived by polar express train, ready for the wrapping elves.", task: "Kindness Quest: Organise your toys or school books into a neat stack." },
-        { day: 8, title: "Snow-Globe Weather Watch", story: "A gentle flurry dusted Evergreen Square while the elves sang carols around the cocoa cauldron.", task: "Kindness Quest: Tell a funny joke or story to make someone laugh." },
-        { day: 9, title: "The Clockwork Gear Room", story: "Master tinkerer Pip calibrated tiny brass springs for wind-up robots, music boxes, and pocket compasses.", task: "Kindness Quest: Practise a skill or hobby for 15 focused minutes." },
-        { day: 10, title: "Postbag Sorting Mountain", story: "The North Pole Post Office stamped 40,000 letters today with the official Arctic Circle postmark.", task: "Kindness Quest: Write or update your Santa Wishlist in the Toy Library." },
-        { day: 11, title: "Prancer & Vixen's High-Jump Drill", story: "Prancer and Vixen practised silent rooftop landings on the snowy practice chimneys.", task: "Kindness Quest: Tip-toe as quietly as an elf before bedtime tonight." },
-        { day: 12, title: "Hot Cocoa & Marshmallow Break", story: "Santa called a half-hour pause in the workshop so every elf could enjoy warm cocoa topped with vanilla snow-puffs.", task: "Kindness Quest: Say a big thank-you to whoever cooks or prepares your meal." },
-        { day: 13, title: "The Secret Toy Testing Track", story: "Remote-control buggies and wooden racers zoomed around the figure-eight test circuit in Bay 7.", task: "Kindness Quest: Be a good sport during a game or playtime today." },
-        { day: 14, title: "Jingle Bell Tuning", story: "Each harness bell was tuned to a crystal-clear musical chime so Santa's sleigh sounds like a symphony in the night sky.", task: "Kindness Quest: Hum or sing your favourite Christmas song." },
-        { day: 15, title: "The Golden Ledger Check", story: "Santa put on his half-moon spectacles and smiled brightly while reading the Golden Star Bedtime Charts.", task: "Kindness Quest: Brush your teeth carefully morning and night." },
-        { day: 16, title: "Polar Bear Ice-Sculpture Festival", story: "Down by Frosty Lagoon, friendly polar bears carved ice castles lit by northern lights.", task: "Kindness Quest: Help a sibling, friend, or parent with a small job." },
-        { day: 17, title: "Magic Sack Expansion Spell", story: "Mrs. Claus stitched an extra golden seam into Santa's velvet toy sack so every single parcel fits with room to spare.", task: "Kindness Quest: Put away all clothes into the laundry basket or wardrobe." },
-        { day: 18, title: "Comet & Cupid's Night Flight", story: "Comet and Cupid flew a practice loop past the North Star, trailing sparkles across the midnight sky.", task: "Kindness Quest: Get into pyjamas on time without a single grumble." },
-        { day: 19, title: "The Storybook Printing Press", story: "Fresh adventure books rolled off the press with gold-embossed covers and crisp illustrations.", task: "Kindness Quest: Read a chapter of a book or enjoy a bedtime story." },
-        { day: 20, title: "Donner & Blitzen's Speed Run", story: "Donner and Blitzen clocked a record speed across the northern tundra while pulling a full practice load.", task: "Kindness Quest: Do 10 star jumps or stretch out your muscles." },
-        { day: 21, title: "Winter Solstice Lanterns", story: "On the shortest day of the year, the entire North Pole village lit golden lanterns along Reindeer Lane.", task: "Kindness Quest: Switch off unnecessary lights when leaving a room." },
-        { day: 22, title: "Final Parcel Tagging", story: "Every parcel now wears a crisp gold-bordered tag with each child's name and hometown written in neat ink.", task: "Kindness Quest: Double-check your Santa Reply Letter in Tab 4!" },
-        { day: 23, title: "Sleigh Loading Begins", story: "Elves formed a joyful chain from the workshop doors to the sleigh, loading gifts row by neat row.", task: "Kindness Quest: Tidy your bedroom floor so Santa has a clear path." },
-        { day: 24, title: "Christmas Eve Takeoff!", story: "All nine reindeer are harnessed, Rudolph's nose is glowing bright, and Santa is checking the UK flight plan!", task: "Christmas Eve Quest: Leave a treat for Santa & Rudolph, and go to sleep early!" }
+        { day: 1, icon: "🛷", title: "The Sleigh Polishing Crew", story: "Head Elf Bernard opened the main hangar doors at dawn. Nine teams of elves are buffing the brass runners on Santa's sleigh until they gleam like mirrors.", task: "Kindness Quest: Tidy your shoes and coat neatly without being asked." },
+        { day: 2, icon: "🔴", title: "Rudolph's Fog-Lamp Check", story: "Rudolph tested his bright red nose across the Arctic runway today, guiding two cargo sleds safely through a swirling snow squall.", task: "Kindness Quest: Share a warm compliment with someone in your family." },
+        { day: 3, icon: "🍪", title: "The Great Gingerbread Blueprint", story: "Mrs. Claus rolled out six trays of spiced gingerbread and drew icing maps of every chimney rooftop in Britain.", task: "Kindness Quest: Help set or clear the table at dinner tonight." },
+        { day: 4, icon: "🚂", title: "Wooden Train Paint Shop", story: "In Workshop Bay 4, miniature steam engines received coats of crimson, emerald, and gold leaf paint.", task: "Kindness Quest: Draw or colour a festive picture for a family member." },
+        { day: 5, icon: "🥕", title: "The Reindeer Oat Feast", story: "Dasher and Dancer trotted two laps around Candy Cane Ridge before tucking into warm cinnamon oats and crunchy carrots.", task: "Kindness Quest: Drink an extra glass of water and eat a healthy snack." },
+        { day: 6, icon: "🔭", title: "The Brass Telescope Alignment", story: "North Pole astronomers polished the rooftop brass telescope to chart the clearest star-path over England.", task: "Kindness Quest: Look outside tonight and spot the brightest star or moon." },
+        { day: 7, icon: "🎀", title: "Ribbon & Wax Seal Station", story: "Thousands of spools of scarlet ribbon arrived by polar express train, ready for the wrapping elves.", task: "Kindness Quest: Organise your toys or school books into a neat stack." },
+        { day: 8, icon: "🔮", title: "Snow-Globe Weather Watch", story: "A gentle flurry dusted Evergreen Square while the elves sang carols around the cocoa cauldron.", task: "Kindness Quest: Tell a funny joke or story to make someone laugh." },
+        { day: 9, icon: "⚙️", title: "The Clockwork Gear Room", story: "Master tinkerer Pip calibrated tiny brass springs for wind-up robots, music boxes, and pocket compasses.", task: "Kindness Quest: Practise a skill or hobby for 15 focused minutes." },
+        { day: 10, icon: "✉️", title: "Postbag Sorting Mountain", story: "The North Pole Post Office stamped 40,000 letters today with the official Arctic Circle postmark.", task: "Kindness Quest: Write or update your Santa Wishlist in the Toy Library." },
+        { day: 11, icon: "🦌", title: "Prancer & Vixen's High-Jump Drill", story: "Prancer and Vixen practised silent rooftop landings on the snowy practice chimneys.", task: "Kindness Quest: Tip-toe as quietly as an elf before bedtime tonight." },
+        { day: 12, icon: "☕", title: "Hot Cocoa & Marshmallow Break", story: "Santa called a half-hour pause in the workshop so every elf could enjoy warm cocoa topped with vanilla snow-puffs.", task: "Kindness Quest: Say a big thank-you to whoever cooks or prepares your meal." },
+        { day: 13, icon: "🏎️", title: "The Secret Toy Testing Track", story: "Remote-control buggies and wooden racers zoomed around the figure-eight test circuit in Bay 7.", task: "Kindness Quest: Be a good sport during a game or playtime today." },
+        { day: 14, icon: "🔔", title: "Jingle Bell Tuning", story: "Each harness bell was tuned to a crystal-clear musical chime so Santa's sleigh sounds like a symphony in the night sky.", task: "Kindness Quest: Hum or sing your favourite Christmas song." },
+        { day: 15, icon: "📖", title: "The Golden Ledger Check", story: "Santa put on his half-moon spectacles and smiled brightly while reading the Golden Star Bedtime Charts.", task: "Kindness Quest: Brush your teeth carefully morning and night." },
+        { day: 16, icon: "🐻‍❄️", title: "Polar Bear Ice-Sculpture Festival", story: "Down by Frosty Lagoon, friendly polar bears carved ice castles lit by northern lights.", task: "Kindness Quest: Help a sibling, friend, or parent with a small job." },
+        { day: 17, icon: "🎒", title: "Magic Sack Expansion Spell", story: "Mrs. Claus stitched an extra golden seam into Santa's velvet toy sack so every single parcel fits with room to spare.", task: "Kindness Quest: Put away all clothes into the laundry basket or wardrobe." },
+        { day: 18, icon: "🌠", title: "Comet & Cupid's Night Flight", story: "Comet and Cupid flew a practice loop past the North Star, trailing sparkles across the midnight sky.", task: "Kindness Quest: Get into pyjamas on time without a single grumble." },
+        { day: 19, icon: "📚", title: "The Storybook Printing Press", story: "Fresh adventure books rolled off the press with gold-embossed covers and crisp illustrations.", task: "Kindness Quest: Read a chapter of a book or enjoy a bedtime story." },
+        { day: 20, icon: "⚡", title: "Donner & Blitzen's Speed Run", story: "Donner and Blitzen clocked a record speed across the northern tundra while pulling a full practice load.", task: "Kindness Quest: Do 10 star jumps or stretch out your muscles." },
+        { day: 21, icon: "🏮", title: "Winter Solstice Lanterns", story: "On the shortest day of the year, the entire North Pole village lit golden lanterns along Reindeer Lane.", task: "Kindness Quest: Switch off unnecessary lights when leaving a room." },
+        { day: 22, icon: "🏷️", title: "Final Parcel Tagging", story: "Every parcel now wears a crisp gold-bordered tag with each child's name and hometown written in neat ink.", task: "Kindness Quest: Double-check your Santa Reply Letter in Tab 4!" },
+        { day: 23, icon: "🎁", title: "Sleigh Loading Begins", story: "Elves formed a joyful chain from the workshop doors to the sleigh, loading gifts row by neat row.", task: "Kindness Quest: Tidy your bedroom floor so Santa has a clear path." },
+        { day: 24, icon: "🎅", title: "Christmas Eve Takeoff!", story: "All nine reindeer are harnessed, Rudolph's nose is glowing bright, and Santa is checking the UK flight plan!", task: "Christmas Eve Quest: Leave a treat for Santa & Rudolph, and go to sleep early!" }
       ];
+
+      function triggerSparkleBurst() {
+        const layer = document.getElementById("adventSparkleLayer");
+        if (!layer) return;
+        layer.innerHTML = "";
+        const symbols = ["✨", "⭐", "❄️", "🌟", "🎄"];
+        for (let i = 0; i < 14; i++) {
+          const span = document.createElement("span");
+          span.className = "sparkle-particle";
+          span.textContent = symbols[i % symbols.length];
+          const angle = (Math.PI * 2 * i) / 14;
+          const dist = 75 + Math.random() * 65;
+          span.style.setProperty("--tx", Math.round(Math.cos(angle) * dist) + "px");
+          span.style.setProperty("--ty", Math.round(Math.sin(angle) * dist - 20) + "px");
+          span.style.animationDelay = (Math.random() * 0.12).toFixed(2) + "s";
+          layer.appendChild(span);
+        }
+      }
 
       function initAdvent() {
         const grid = document.getElementById("adventGrid");
-        const reveal = document.getElementById("adventReveal");
-        const rTitle = document.getElementById("adventRevealTitle");
-        const rStory = document.getElementById("adventRevealStory");
-        const rTask = document.getElementById("adventRevealTask");
+        const backdrop = document.getElementById("adventModalBackdrop");
+        const modalCard = document.getElementById("adventModalCard");
+        const closeBtn = document.getElementById("closeAdventModalBtn");
+        const badgeEl = document.getElementById("adventModalBadge");
+        const emblemEl = document.getElementById("adventModalEmblem");
+        const titleEl = document.getElementById("adventModalTitle");
+        const storyEl = document.getElementById("adventModalStory");
+        const questEl = document.getElementById("adventModalQuest");
+        const replayBtn = document.getElementById("replayAdventSoundBtn");
+        const completeBtn = document.getElementById("completeAdventQuestBtn");
         const resetBtn = document.getElementById("resetAdventBtn");
         if (!grid) return;
 
         let openedDays = safeGet(STORAGE_KEYS.advent, []);
+        let completedQuests = safeGet(STORAGE_KEYS.adventQuests, []);
+        let activeDayObj = null;
+
+        function closeModal() {
+          if (backdrop) backdrop.classList.remove("open");
+          document.body.classList.remove("modal-open");
+        }
+
+        function updateCompleteButtonState(dayNum) {
+          if (!completeBtn) return;
+          const isDone = completedQuests.includes(dayNum);
+          completeBtn.classList.toggle("completed", isDone);
+          completeBtn.textContent = isDone ? "✓ Quest Completed!" : "⭐ Complete Quest";
+        }
+
+        function openAdventModal(item) {
+          activeDayObj = item;
+          if (badgeEl) badgeEl.textContent = "December " + item.day + " • Workshop Dispatch";
+          if (emblemEl) emblemEl.textContent = item.icon;
+          if (titleEl) titleEl.textContent = item.title;
+          if (storyEl) storyEl.textContent = item.story;
+          if (questEl) questEl.textContent = item.task;
+          updateCompleteButtonState(item.day);
+
+          if (backdrop && modalCard) {
+            /* Restart card and emblem animations cleanly on each open */
+            modalCard.style.animation = "none";
+            if (emblemEl) emblemEl.style.animation = "none";
+            void modalCard.offsetWidth;
+            modalCard.style.animation = "";
+            if (emblemEl) emblemEl.style.animation = "";
+
+            backdrop.classList.add("open");
+            document.body.classList.add("modal-open");
+            triggerSparkleBurst();
+          }
+
+          playAdventDoorFanfare();
+        }
 
         function render() {
           grid.innerHTML = "";
           ADVENT_DAYS.forEach((item) => {
             const isOpen = openedDays.includes(item.day);
+            const isQuestDone = completedQuests.includes(item.day);
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "advent-door" + (isOpen ? " opened" : "");
             btn.innerHTML =
+              '<span class="day-icon-mini">' + (isOpen ? item.icon : "🎁") + "</span>" +
               '<span class="day-num">' + item.day + "</span>" +
-              '<span class="day-tag">' + (isOpen ? "★ Opened" : "Tap to Open") + "</span>";
+              '<span class="day-tag">' +
+              (isQuestDone ? "🌟 Quest Done" : isOpen ? "★ Opened" : "Tap to Open") +
+              "</span>";
             btn.onclick = () => {
               if (!openedDays.includes(item.day)) {
                 openedDays.push(item.day);
                 safeSet(STORAGE_KEYS.advent, openedDays);
               }
-              rTitle.textContent = "December " + item.day + " — " + item.title;
-              rStory.textContent = item.story;
-              rTask.textContent = item.task;
-              reveal.classList.add("visible");
-              playSleighBells();
               render();
+              openAdventModal(item);
             };
             grid.appendChild(btn);
           });
         }
 
+        if (closeBtn) closeBtn.onclick = closeModal;
+        if (backdrop) {
+          backdrop.onclick = (e) => {
+            if (e.target === backdrop) closeModal();
+          };
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && backdrop && backdrop.classList.contains("open")) {
+            closeModal();
+          }
+        });
+
+        if (replayBtn) {
+          replayBtn.onclick = () => {
+            triggerSparkleBurst();
+            playAdventDoorFanfare();
+          };
+        }
+
+        if (completeBtn) {
+          completeBtn.onclick = () => {
+            if (!activeDayObj) return;
+            const d = activeDayObj.day;
+            const idx = completedQuests.indexOf(d);
+            if (idx >= 0) {
+              completedQuests.splice(idx, 1);
+            } else {
+              completedQuests.push(d);
+              triggerSparkleBurst();
+              playSleighBells();
+            }
+            safeSet(STORAGE_KEYS.adventQuests, completedQuests);
+            updateCompleteButtonState(d);
+            render();
+          };
+        }
+
         if (resetBtn) {
           resetBtn.onclick = () => {
             openedDays = [];
+            completedQuests = [];
             safeSet(STORAGE_KEYS.advent, openedDays);
-            reveal.classList.remove("visible");
+            safeSet(STORAGE_KEYS.adventQuests, completedQuests);
+            closeModal();
             render();
           };
         }
