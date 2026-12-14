@@ -413,6 +413,12 @@
       margin-bottom: 14px;
       box-shadow: var(--card-shadow);
       display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .elf-radio-top {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -452,6 +458,7 @@
     .elf-cast-buttons {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
     }
 
@@ -474,6 +481,27 @@
 
     .btn-cast:active {
       transform: scale(0.96);
+    }
+
+    .voice-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(246, 220, 122, 0.35);
+      font-size: 0.78rem;
+      color: #F6DC7A;
+    }
+
+    .voice-picker-row select {
+      background: #FFFDF7;
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      max-width: 290px;
     }
 
     /* Customer Account Setup, Family Sync & Secret Parent Shopping List Drawer */
@@ -1400,23 +1428,33 @@
 
     <!-- LIVE DAILY AUDIO GREETINGS & WORKSHOP ELVES RADIO BAR -->
     <div class="elf-radio-bar" role="region" aria-label="North Pole Live Audio Greetings">
-      <div class="elf-radio-status">
-        <div id="speakerAvatar" class="speaker-avatar" aria-hidden="true">🎅</div>
-        <div>
-          <strong id="speakerNameLabel" style="color:#F6DC7A; font-size:0.9rem;">North Pole Daily Broadcast</strong>
-          <div id="speakerSubtitleLabel" style="font-size:0.8rem; color:#FFFDF7; opacity:0.92;">
-            Preparing today's live greeting from Santa &amp; the Workshop Elves...
+      <div class="elf-radio-top">
+        <div class="elf-radio-status">
+          <div id="speakerAvatar" class="speaker-avatar" aria-hidden="true">🎅</div>
+          <div>
+            <strong id="speakerNameLabel" style="color:#F6DC7A; font-size:0.9rem;">North Pole Daily Broadcast</strong>
+            <div id="speakerSubtitleLabel" style="font-size:0.8rem; color:#FFFDF7; opacity:0.92;">
+              Preparing today's live greeting from Santa &amp; the Workshop Elves...
+            </div>
           </div>
+        </div>
+
+        <div class="elf-cast-buttons">
+          <button type="button" id="replayDailyBroadcastBtn" class="btn-cast daily-featured">📻 Today's Greeting</button>
+          <button type="button" id="greetSantaBtn" class="btn-cast">🎅 Santa</button>
+          <button type="button" id="greetBernardBtn" class="btn-cast">🧝 Bernard</button>
+          <button type="button" id="greetTinkBtn" class="btn-cast">🧸 Tink</button>
+          <button type="button" id="greetPipBtn" class="btn-cast">🦌 Pip</button>
+          <button type="button" id="stopSpeechBtn" class="btn-cast" style="background:#8B0000; color:#FFF;">⏹️ Stop</button>
         </div>
       </div>
 
-      <div class="elf-cast-buttons">
-        <button type="button" id="replayDailyBroadcastBtn" class="btn-cast daily-featured">📻 Today's Greeting</button>
-        <button type="button" id="greetSantaBtn" class="btn-cast">🎅 Santa</button>
-        <button type="button" id="greetBernardBtn" class="btn-cast">🧝 Bernard</button>
-        <button type="button" id="greetTinkBtn" class="btn-cast">🧸 Tink</button>
-        <button type="button" id="greetPipBtn" class="btn-cast">🦌 Pip</button>
-        <button type="button" id="stopSpeechBtn" class="btn-cast" style="background:#8B0000; color:#FFF;">⏹️ Stop</button>
+      <div class="voice-picker-row">
+        <label for="voiceSelectDropdown"><strong>🎙️ Studio Voice:</strong></label>
+        <select id="voiceSelectDropdown" aria-label="Select Natural Voice">
+          <option value="AUTO">Auto-Select Best Natural Voice</option>
+        </select>
+        <span id="voiceQualityHint">Using Natural Human Speech Profile</span>
       </div>
     </div>
 
@@ -1619,7 +1657,7 @@
       <div class="panel-header">
         <div>
           <h3>Official ISO A4 Reply Letter from Santa Claus</h3>
-          <p>Hear Santa read your personalised letter aloud in his North Pole voice, or download and print in ISO A4.</p>
+          <p>Hear Santa read your personalised letter aloud in his warm North Pole voice, or download and print in ISO A4.</p>
         </div>
       </div>
 
@@ -1693,7 +1731,8 @@
         stars: "npe_bedtime_stars_v2",
         letter: "npe_santa_letter_v2",
         bells: "npe_sleigh_bells_v2",
-        voices: "npe_spoken_voices_v1"
+        voices: "npe_spoken_voices_v1",
+        preferredVoiceName: "npe_preferred_voice_v1"
       };
 
       const DEV_PASSWORD = "SANTA-DEV-2026";
@@ -1716,172 +1755,234 @@
       }
 
       /* =========================================================
-         DAILY ROTATING GREETINGS (25 DISTINCT DECEMBER SCRIPTS)
+         DAILY ROTATING GREETINGS (25 NATURAL DECEMBER SCRIPTS)
+         Uses smooth "Hoh, hoh, hoh!" & natural pauses
          ========================================================= */
       const DAILY_GREETINGS = [
         {
           day: 1,
           elf: "BERNARD",
-          elfLine: "Happy December 1st! Head Elf Bernard here—we just unlocked the main workshop doors and lit the giant peppermint boiler!",
-          santaLine: "Ho! Ho! Ho! Happy December 1st, {name}! Today is the very first day of our Christmas countdown. Open Door 1 on your Advent Calendar!"
+          elfLine: "Happy December first! Head Elf Bernard here. We just unlocked the main workshop doors and lit the giant peppermint boiler!",
+          santaLine: "Hoh, hoh, hoh! Merry December first, {name}! Today is the very first day of our Christmas countdown. Open Door 1 on your Advent Calendar!"
         },
         {
           day: 2,
           elf: "PIP",
-          elfLine: "December 2nd report from Stable Elf Pip! Rudolph just polished his glowing red nose so bright it lit up the whole snowy runway!",
-          santaLine: "Ho! Ho! Ho! Good day {name}! Rudolph sends a big reindeer wink to {town}, and I am watching your Golden Stars shine!"
+          elfLine: "December second report from Stable Elf Pip! Rudolph just polished his glowing red nose so bright it lit up the whole snowy runway!",
+          santaLine: "Hoh, hoh, hoh! Good day {name}! Rudolph sends a big reindeer wink to {town}, and I am watching your Golden Stars shine!"
         },
         {
           day: 3,
           elf: "TINK",
-          elfLine: "Toymaker Tink checking in on December 3rd! Mrs. Claus just pulled warm gingerbread maps out of the kitchen oven!",
-          santaLine: "Ho! Ho! Ho! Welcome back {name}! Have you been helping out at home today? Every kind deed lights up my Golden Ledger!"
+          elfLine: "Toymaker Tink checking in on December third! Mrs. Claus just pulled warm gingerbread maps out of the kitchen oven!",
+          santaLine: "Hoh, hoh, hoh! Welcome back {name}! Have you been helping out at home today? Every kind deed lights up my Golden Ledger!"
         },
         {
           day: 4,
           elf: "BERNARD",
-          elfLine: "December 4th workshop update from Bernard! Our miniature steam trains are getting shiny coats of crimson and gold paint!",
-          santaLine: "Ho! Ho! Ho! Hello {name}! All aboard the North Pole Express—let's check your toy wishlist and bedtime stars!"
+          elfLine: "December fourth workshop update from Bernard! Our miniature steam trains are getting shiny coats of crimson and gold paint!",
+          santaLine: "Hoh, hoh, hoh! Hello {name}! All aboard the North Pole Express. Let's check your toy wishlist and bedtime stars!"
         },
         {
           day: 5,
           elf: "PIP",
-          elfLine: "December 5th in the reindeer stables! Dasher and Dancer just finished their crunchy carrots and warm cinnamon oats!",
-          santaLine: "Ho! Ho! Ho! Merry December 5th, {name}! The reindeer are training hard for their big flight over {town}!"
+          elfLine: "December fifth in the reindeer stables! Dasher and Dancer just finished their crunchy carrots and warm cinnamon oats!",
+          santaLine: "Hoh, hoh, hoh! Merry December fifth, {name}! The reindeer are training hard for their big flight over {town}!"
         },
         {
           day: 6,
           elf: "TINK",
-          elfLine: "Tink here on December 6th! We aligned the rooftop brass telescope with the North Star so Santa has a crystal-clear flight path!",
-          santaLine: "Ho! Ho! Ho! Greetings {name}! Look up at the night sky tonight—my sleigh bells are already tuning up for Christmas!"
+          elfLine: "Tink here on December sixth! We aligned the rooftop brass telescope with the North Star so Santa has a crystal-clear flight path!",
+          santaLine: "Hoh, hoh, hoh! Greetings {name}! Look up at the night sky tonight. My sleigh bells are already tuning up for Christmas!"
         },
         {
           day: 7,
           elf: "BERNARD",
-          elfLine: "December 7th dispatch from Bernard! Ten thousand spools of scarlet ribbon and gold wax seals just arrived at the wrapping station!",
-          santaLine: "Ho! Ho! Ho! Welcome back {name}! My elves are wrapping up wonderful surprises—keep collecting those bedtime stars!"
+          elfLine: "December seventh dispatch from Bernard! Ten thousand spools of scarlet ribbon and gold wax seals just arrived at the wrapping station!",
+          santaLine: "Hoh, hoh, hoh! Welcome back {name}! My elves are wrapping up wonderful surprises, so keep collecting those bedtime stars!"
         },
         {
           day: 8,
           elf: "PIP",
-          elfLine: "Snow-globe weather alert on December 8th from Pip! Fat, fluffy snowflakes are drifting across Evergreen Square!",
-          santaLine: "Ho! Ho! Ho! Happy December 8th, {name}! Stay warm and cosy, and remember to share a smile with your family today!"
+          elfLine: "Snow-globe weather alert on December eighth from Pip! Fat, fluffy snowflakes are drifting across Evergreen Square!",
+          santaLine: "Hoh, hoh, hoh! Happy December eighth, {name}! Stay warm and cosy, and remember to share a smile with your family today!"
         },
         {
           day: 9,
           elf: "TINK",
-          elfLine: "December 9th in the clockwork room! Toymaker Tink here—we are winding up brass music boxes and pocket compasses!",
-          santaLine: "Ho! Ho! Ho! Hello {name}! Every tick of the North Pole clock brings Christmas Eve closer. I am very proud of you!"
+          elfLine: "December ninth in the clockwork room! Toymaker Tink here. We are winding up brass music boxes and pocket compasses!",
+          santaLine: "Hoh, hoh, hoh! Hello {name}! Every tick of the North Pole clock brings Christmas Eve closer, and I am very proud of you!"
         },
         {
           day: 10,
           elf: "BERNARD",
-          elfLine: "December 10th post-office alert from Bernard! Forty thousand letters just got stamped with the official North Pole postmark!",
-          santaLine: "Ho! Ho! Ho! Welcome {name}! Have you checked your Toy Library wishes today? My elves are ready to build!"
+          elfLine: "December tenth post-office alert from Bernard! Forty thousand letters just got stamped with the official North Pole postmark!",
+          santaLine: "Hoh, hoh, hoh! Welcome {name}! Have you checked your Toy Library wishes today? My elves are ready to build!"
         },
         {
           day: 11,
           elf: "PIP",
-          elfLine: "December 11th flight drill from Pip! Prancer and Vixen just nailed a silent rooftop landing on our snowy practice chimneys!",
-          santaLine: "Ho! Ho! Ho! Good day {name}! Our sleigh team is practising quiet landings so we never wake a single sleeper in {town}!"
+          elfLine: "December eleventh flight drill from Pip! Prancer and Vixen just nailed a silent rooftop landing on our snowy practice chimneys!",
+          santaLine: "Hoh, hoh, hoh! Good day {name}! Our sleigh team is practising quiet landings so we never wake a single sleeper in {town}!"
         },
         {
           day: 12,
           elf: "TINK",
-          elfLine: "Halfway to Christmas on December 12th! Tink here—Santa just called a hot cocoa and marshmallow break for every elf!",
-          santaLine: "Ho! Ho! Ho! Happy December 12th, {name}! We are halfway through our Advent countdown—keep up your brilliant bedtime routine!"
+          elfLine: "Halfway to Christmas on December twelfth! Tink here. Santa just called a hot cocoa and marshmallow break for every elf!",
+          santaLine: "Hoh, hoh, hoh! Happy December twelfth, {name}! We are halfway through our Advent countdown. Keep up your brilliant bedtime routine!"
         },
         {
           day: 13,
           elf: "BERNARD",
-          elfLine: "December 13th test-track report from Bernard! Remote-control buggies and wooden racers are zooming around Bay 7!",
-          santaLine: "Ho! Ho! Ho! Welcome aboard {name}! The toy testing benches are roaring with excitement today at the North Pole!"
+          elfLine: "December thirteenth test-track report from Bernard! Remote-control buggies and wooden racers are zooming around Bay 7!",
+          santaLine: "Hoh, hoh, hoh! Welcome aboard {name}! The toy testing benches are roaring with excitement today at the North Pole!"
         },
         {
           day: 14,
           elf: "PIP",
-          elfLine: "December 14th jingle-bell tuning from Pip! Every silver bell on Rudolph's harness now rings in perfect Christmas harmony!",
-          santaLine: "Ho! Ho! Ho! Merry December 14th, {name}! Listen closely to those sleigh bells—I see {stars} Golden Stars beside your name!"
+          elfLine: "December fourteenth jingle-bell tuning from Pip! Every silver bell on Rudolph's harness now rings in perfect Christmas harmony!",
+          santaLine: "Hoh, hoh, hoh! Merry December fourteenth, {name}! Listen closely to those sleigh bells. I can see {stars} Golden Stars beside your name!"
         },
         {
           day: 15,
           elf: "BERNARD",
-          elfLine: "December 15th inspection day! Bernard here—Santa just put on his half-moon spectacles to read the Golden Star Ledger!",
-          santaLine: "Ho! Ho! Ho! Hello {name}! I have my reading glasses on and I am checking your wonderful progress on the Nice List!"
+          elfLine: "December fifteenth inspection day! Bernard here. Santa just put on his half-moon spectacles to read the Golden Star Ledger!",
+          santaLine: "Hoh, hoh, hoh! Hello {name}! I have my reading glasses on and I am checking your wonderful progress on the Nice List!"
         },
         {
           day: 16,
           elf: "TINK",
-          elfLine: "December 16th down by Frosty Lagoon! Tink here—the polar bears carved a sparkling ice castle under the Northern Lights!",
-          santaLine: "Ho! Ho! Ho! Greetings {name}! The Northern Lights are dancing green and gold over the workshop tonight!"
+          elfLine: "December sixteenth down by Frosty Lagoon! Tink here. The polar bears carved a sparkling ice castle under the Northern Lights!",
+          santaLine: "Hoh, hoh, hoh! Greetings {name}! The Northern Lights are dancing green and gold over the workshop tonight!"
         },
         {
           day: 17,
           elf: "BERNARD",
-          elfLine: "December 17th sewing update from Bernard! Mrs. Claus stitched a magic expansion seam into Santa's velvet toy sack!",
-          santaLine: "Ho! Ho! Ho! Welcome back {name}! My velvet sack is ready to carry every parcel safely across the midnight sky!"
+          elfLine: "December seventeenth sewing update from Bernard! Mrs. Claus stitched a magic expansion seam into Santa's velvet toy sack!",
+          santaLine: "Hoh, hoh, hoh! Welcome back {name}! My velvet sack is ready to carry every parcel safely across the midnight sky!"
         },
         {
           day: 18,
           elf: "PIP",
-          elfLine: "December 18th night-flight report from Pip! Comet and Cupid left a trail of golden stardust across the Arctic sky!",
-          santaLine: "Ho! Ho! Ho! Happy December 18th, {name}! Only one week until Christmas Day—keep shining bright!"
+          elfLine: "December eighteenth night-flight report from Pip! Comet and Cupid left a trail of golden stardust across the Arctic sky!",
+          santaLine: "Hoh, hoh, hoh! Happy December eighteenth, {name}! Only one week until Christmas Day, so keep shining bright!"
         },
         {
           day: 19,
           elf: "TINK",
-          elfLine: "December 19th in the bookbindery! Tink here—fresh adventure storybooks with gold-embossed covers are rolling off the press!",
-          santaLine: "Ho! Ho! Ho! Hello {name}! Make sure you enjoy a cosy bedtime story tonight—reading makes the magic grow!"
+          elfLine: "December nineteenth in the bookbindery! Tink here. Fresh adventure storybooks with gold-embossed covers are rolling off the press!",
+          santaLine: "Hoh, hoh, hoh! Hello {name}! Make sure you enjoy a cosy bedtime story tonight. Reading makes the magic grow!"
         },
         {
           day: 20,
           elf: "PIP",
-          elfLine: "December 20th speed-run alert from Pip! Donner and Blitzen just set a new Arctic record pulling a full practice sleigh!",
-          santaLine: "Ho! Ho! Ho! Merry December 20th, {name}! Donner and Blitzen are lightning-fast and ready for {town}!"
+          elfLine: "December twentieth speed-run alert from Pip! Donner and Blitzen just set a new Arctic record pulling a full practice sleigh!",
+          santaLine: "Hoh, hoh, hoh! Merry December twentieth, {name}! Donner and Blitzen are lightning-fast and ready for {town}!"
         },
         {
           day: 21,
           elf: "BERNARD",
-          elfLine: "December 21st Winter Solstice! Bernard here—we just lit golden lanterns all the way down Reindeer Lane!",
-          santaLine: "Ho! Ho! Ho! Welcome {name}! On the longest winter night, our North Pole lanterns shine extra warm for you!"
+          elfLine: "December twenty-first Winter Solstice! Bernard here. We just lit golden lanterns all the way down Reindeer Lane!",
+          santaLine: "Hoh, hoh, hoh! Welcome {name}! On the longest winter night, our North Pole lanterns shine extra warm for you!"
         },
         {
           day: 22,
           elf: "TINK",
-          elfLine: "December 22nd parcel-tagging alert from Tink! Every gift now wears a gold-bordered tag written in neat workshop ink!",
-          santaLine: "Ho! Ho! Ho! Hello {name}! Your official reply letter is ready on my desk—check Tab 4 to read or print it!"
+          elfLine: "December twenty-second parcel-tagging alert from Tink! Every gift now wears a gold-bordered tag written in neat workshop ink!",
+          santaLine: "Hoh, hoh, hoh! Hello {name}! Your official reply letter is ready on my desk. Check Tab 4 to read or print it!"
         },
         {
           day: 23,
           elf: "BERNARD",
-          elfLine: "December 23rd loading countdown! Bernard here—elves are lined up from the workshop doors to load the sleigh row by row!",
-          santaLine: "Ho! Ho! Ho! Only one more sleep until Christmas Eve, {name}! Tidy your room tonight so Santa has a clear path!"
+          elfLine: "December twenty-third loading countdown! Bernard here. Elves are lined up from the workshop doors to load the sleigh row by row!",
+          santaLine: "Hoh, hoh, hoh! Only one more sleep until Christmas Eve, {name}! Tidy your room tonight so Santa has a clear path!"
         },
         {
           day: 24,
           elf: "PIP",
-          elfLine: "IT'S CHRISTMAS EVE! Pip here—all nine reindeer are harnessed, Rudolph's nose is blazing, and the sleigh bells are ringing!",
-          santaLine: "Ho! Ho! Ho! Merry Christmas Eve, {name}! Tonight I take off for {town}! Leave a treat for Rudolph and go to sleep early!"
+          elfLine: "It's Christmas Eve! Pip here. All nine reindeer are harnessed, Rudolph's nose is blazing, and the sleigh bells are ringing!",
+          santaLine: "Hoh, hoh, hoh! Merry Christmas Eve, {name}! Tonight I take off for {town}! Leave a treat for Rudolph and go to sleep early!"
         },
         {
           day: 25,
           elf: "BERNARD",
-          elfLine: "MERRY CHRISTMAS DAY from Bernard, Tink, Pip, and every elf at the North Pole! Mission accomplished!",
-          santaLine: "Ho! Ho! Ho! Merry Christmas, {name}! Thank you for filling the world with kindness and joy this year!"
+          elfLine: "Merry Christmas Day from Bernard, Tink, Pip, and every elf at the North Pole! Mission accomplished!",
+          santaLine: "Hoh, hoh, hoh! Merry Christmas, {name}! Thank you for filling the world with kindness and joy this year!"
         }
       ];
 
       /* =========================================================
-         SPOKEN VOICE ENGINE — SANTA CLAUS & WORKSHOP ELVES
+         NATURAL HUMAN VOICE ENGINE (ELIMINATES ROBOTIC TTS)
          ========================================================= */
       let voicesEnabled = safeGet(STORAGE_KEYS.voices, true);
       let cachedVoices = [];
       let speechSequenceId = 0;
       let pendingArrivalGreeting = false;
 
+      function scoreNaturalVoice(v, preferMale) {
+        const name = (v.name || "").toLowerCase();
+        const lang = (v.lang || "").toLowerCase();
+        let score = 0;
+
+        if (!lang.startsWith("en")) return -100;
+        if (lang.includes("gb") || lang.includes("uk")) score += 25;
+        else if (lang.includes("us") || lang.includes("au") || lang.includes("ie")) score += 12;
+
+        /* Heavily reward modern Neural / Natural / Online / Google / Siri voices */
+        if (/natural|neural|online|premium|enhanced|siri|wavenet|studio/.test(name)) score += 90;
+        if (/google/.test(name)) score += 75;
+        if (/libby|ryan|arthur|sonia|serena|daniel|oliver|kate|stephanie|ava|emma|brian|amy|jenny|guy|aria/.test(name)) score += 45;
+
+        /* Penalize old robotic Windows/Linux synth voices */
+        if (/david|zira|mark|espeak|festival|android|compact|microsoft mobile/.test(name) && !/natural|online/.test(name)) {
+          score -= 40;
+        }
+
+        if (preferMale && /ryan|arthur|daniel|oliver|brian|guy|male|george|james|thomas|andrew|christopher/.test(name)) {
+          score += 30;
+        }
+        if (!preferMale && /libby|sonia|serena|kate|stephanie|ava|emma|amy|jenny|aria|female|hazel|victoria|samantha/.test(name)) {
+          score += 30;
+        }
+
+        return score;
+      }
+
+      function populateVoiceDropdown() {
+        const dropdown = document.getElementById("voiceSelectDropdown");
+        const hint = document.getElementById("voiceQualityHint");
+        if (!dropdown) return;
+
+        const enVoices = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        const savedChoice = safeGet(STORAGE_KEYS.preferredVoiceName, "AUTO");
+
+        dropdown.innerHTML = '<option value="AUTO">Auto-Select Best Natural Voice</option>';
+        enVoices
+          .slice()
+          .sort((a, b) => scoreNaturalVoice(b, true) - scoreNaturalVoice(a, true))
+          .forEach((v) => {
+            const opt = document.createElement("option");
+            opt.value = v.name;
+            opt.textContent = v.name + " (" + v.lang + ")";
+            dropdown.appendChild(opt);
+          });
+
+        if (savedChoice && Array.from(dropdown.options).some((o) => o.value === savedChoice)) {
+          dropdown.value = savedChoice;
+        }
+
+        const bestMale = pickPreferredVoice(true);
+        if (hint && bestMale) {
+          hint.textContent = "Active: " + bestMale.name;
+        }
+      }
+
       function loadSystemVoices() {
         if (!("speechSynthesis" in window)) return;
         cachedVoices = window.speechSynthesis.getVoices() || [];
+        if (cachedVoices.length) {
+          populateVoiceDropdown();
+        }
       }
 
       if ("speechSynthesis" in window) {
@@ -1891,22 +1992,35 @@
 
       function pickPreferredVoice(preferMale) {
         if (!cachedVoices.length) loadSystemVoices();
+        const savedChoice = safeGet(STORAGE_KEYS.preferredVoiceName, "AUTO");
+        if (savedChoice && savedChoice !== "AUTO") {
+          const manual = cachedVoices.find((v) => v.name === savedChoice);
+          if (manual) return manual;
+        }
+
         const enVoices = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
         const pool = enVoices.length ? enVoices : cachedVoices;
         if (!pool.length) return null;
 
-        if (preferMale) {
-          const maleMatch = pool.find((v) =>
-            /daniel|george|arthur|oliver|james|male|david|thomas|guy/i.test(v.name)
-          );
-          if (maleMatch) return maleMatch;
-        } else {
-          const femaleMatch = pool.find((v) =>
-            /serena|kate|stephanie|victoria|samantha|female|hazel|libby|sonia|amy/i.test(v.name)
-          );
-          if (femaleMatch) return femaleMatch;
+        let best = pool[0];
+        let bestScore = -999;
+        for (let i = 0; i < pool.length; i++) {
+          const s = scoreNaturalVoice(pool[i], preferMale);
+          if (s > bestScore) {
+            bestScore = s;
+            best = pool[i];
+          }
         }
-        return pool[0];
+        return best;
+      }
+
+      /* Normalize text so TTS pronounces Santa's laugh and pauses naturally */
+      function naturalizeSpeechText(rawText) {
+        return (rawText || "")
+          .replace(/Ho!\s*Ho!\s*Ho!/gi, "Hoh, hoh, hoh!")
+          .replace(/\bHo,\s*Ho,\s*Ho\b/gi, "Hoh, hoh, hoh")
+          .replace(/•/g, ",")
+          .replace(/—/g, ", ");
       }
 
       function setIntercomBanner(icon, title, line, isSpeaking) {
@@ -1935,40 +2049,42 @@
         if (av) av.classList.remove("speaking");
       }
 
+      /* Subtle natural human pitch & cadence (never robotic extremes) */
       const CHARACTER_PROFILES = {
         SANTA: {
           icon: "🎅",
           label: "Santa Claus • Main Study",
-          pitch: 0.72,
-          rate: 0.88,
+          pitch: 0.90,
+          rate: 0.93,
           preferMale: true
         },
         BERNARD: {
           icon: "🧝",
           label: "Head Elf Bernard • Workshop Foreman",
-          pitch: 1.32,
-          rate: 1.06,
+          pitch: 1.08,
+          rate: 1.00,
           preferMale: false
         },
         TINK: {
           icon: "🧸",
           label: "Toymaker Tink • Bay 1 Toy Bench",
-          pitch: 1.56,
-          rate: 1.12,
+          pitch: 1.14,
+          rate: 1.02,
           preferMale: false
         },
         PIP: {
           icon: "🦌",
           label: "Stable Elf Pip • Reindeer Hangar",
-          pitch: 1.66,
-          rate: 1.15,
+          pitch: 1.18,
+          rate: 1.04,
           preferMale: false
         }
       };
 
       function speakNorthPole(characterKey, text, onComplete) {
         const prof = CHARACTER_PROFILES[characterKey] || CHARACTER_PROFILES.SANTA;
-        setIntercomBanner(prof.icon, prof.label, '"' + text + '"', voicesEnabled);
+        const cleanSpoken = naturalizeSpeechText(text);
+        setIntercomBanner(prof.icon, prof.label, '"' + cleanSpoken + '"', voicesEnabled);
 
         if (!voicesEnabled || !("speechSynthesis" in window)) {
           playSleighBells();
@@ -1979,7 +2095,7 @@
         const seqId = ++speechSequenceId;
         try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
+          const utter = new SpeechSynthesisUtterance(cleanSpoken);
           const v = pickPreferredVoice(prof.preferMale);
           if (v) utter.voice = v;
           utter.pitch = prof.pitch;
@@ -1990,28 +2106,27 @@
           utter.onstart = () => {
             started = true;
             pendingArrivalGreeting = false;
-            setIntercomBanner(prof.icon, prof.label, '"' + text + '"', true);
+            setIntercomBanner(prof.icon, prof.label, '"' + cleanSpoken + '"', true);
           };
           utter.onend = () => {
             if (seqId !== speechSequenceId) return;
-            setIntercomBanner(prof.icon, prof.label, '"' + text + '"', false);
+            setIntercomBanner(prof.icon, prof.label, '"' + cleanSpoken + '"', false);
             if (typeof onComplete === "function") onComplete();
           };
           utter.onerror = () => {
             if (seqId !== speechSequenceId) return;
-            setIntercomBanner(prof.icon, prof.label, '"' + text + '"', false);
+            setIntercomBanner(prof.icon, prof.label, '"' + cleanSpoken + '"', false);
           };
 
           window.speechSynthesis.speak(utter);
 
-          /* If browser autoplay policy blocks speech before first tap, mark for first interaction */
           setTimeout(() => {
             if (!started && seqId === speechSequenceId && !window.speechSynthesis.speaking) {
               pendingArrivalGreeting = true;
               setIntercomBanner(
                 prof.icon,
                 prof.label + " (Tap anywhere or Today's Greeting to hear)",
-                '"' + text + '"',
+                '"' + cleanSpoken + '"',
                 false
               );
             }
@@ -2036,7 +2151,7 @@
 
       function getTodayDailyGreetingScript() {
         const now = new Date();
-        const month = now.getMonth(); // 11 = December
+        const month = now.getMonth();
         const dateNum = now.getDate();
         const name = getCurrentChildName();
         const town = getCurrentTownName();
@@ -2047,7 +2162,6 @@
         if (month === 11 && dateNum >= 1 && dateNum <= 25) {
           entry = DAILY_GREETINGS[dateNum - 1];
         } else {
-          /* Outside Dec 1-25, rotate smoothly by day-of-month across the 25 scripts */
           const idx = (dateNum - 1) % DAILY_GREETINGS.length;
           entry = DAILY_GREETINGS[idx];
         }
@@ -2082,7 +2196,6 @@
 
         if (withChime) playSleighBells();
 
-        /* First the Elf of the Day speaks, then Santa Claus follows warmly */
         speakNorthPole(script.elf, script.elfLine, () => {
           setTimeout(() => {
             speakNorthPole("SANTA", script.santaLine);
@@ -2092,6 +2205,7 @@
 
       function initElfCastGreetings() {
         const voiceBtn = document.getElementById("voiceToggleBtn");
+        const voiceDropdown = document.getElementById("voiceSelectDropdown");
         const replayDailyBtn = document.getElementById("replayDailyBroadcastBtn");
         const santaBtn = document.getElementById("greetSantaBtn");
         const bernardBtn = document.getElementById("greetBernardBtn");
@@ -2099,7 +2213,6 @@
         const pipBtn = document.getElementById("greetPipBtn");
         const stopBtn = document.getElementById("stopSpeechBtn");
 
-        /* Update header date immediately */
         const script = getTodayDailyGreetingScript();
         const dateLineEl = document.getElementById("workshopDateLine");
         if (dateLineEl) {
@@ -2107,7 +2220,21 @@
             "North Pole Live • " + script.dateLabel + " • 1 Reindeer Lane, H0H 0H0";
         }
 
-        /* Resume arrival broadcast automatically on first tap if mobile browser blocked autoplay */
+        if (voiceDropdown) {
+          voiceDropdown.onchange = () => {
+            safeSet(STORAGE_KEYS.preferredVoiceName, voiceDropdown.value);
+            const hint = document.getElementById("voiceQualityHint");
+            if (hint) {
+              hint.textContent =
+                voiceDropdown.value === "AUTO"
+                  ? "Using Best Natural Voice"
+                  : "Locked: " + voiceDropdown.value;
+            }
+            const name = getCurrentChildName();
+            speakNorthPole("SANTA", "Hoh, hoh, hoh! Merry Christmas " + name + "! How does my workshop voice sound now?");
+          };
+        }
+
         const resumeOnFirstTap = () => {
           if (pendingArrivalGreeting && !document.body.classList.contains("grotto-locked")) {
             pendingArrivalGreeting = false;
@@ -2148,7 +2275,7 @@
             playSleighBells();
             speakNorthPole(
               "SANTA",
-              "Ho! Ho! Ho! Merry Christmas " + name + "! Welcome aboard the North Pole Express!" + starMsg
+              "Hoh, hoh, hoh! Merry Christmas " + name + "! Welcome aboard the North Pole Express!" + starMsg
             );
           };
         }
@@ -2158,7 +2285,7 @@
             const name = getCurrentChildName();
             speakNorthPole(
               "BERNARD",
-              "Jingle bells " + name + "! Head Elf Bernard reporting from the main workshop! All 192 toy benches are humming at full speed!"
+              "Jingle bells " + name + "! Head Elf Bernard reporting from the main workshop. All 192 toy benches are humming at full speed!"
             );
           };
         }
@@ -2171,7 +2298,7 @@
               : " Pick your favourite toys in the library so I can wrap them!";
             speakNorthPole(
               "TINK",
-              "Hello from Toymaker Tink! Ribbon, tinsel, and peppermint glue are ready!" + fav
+              "Hello from Toymaker Tink! Ribbon, tinsel, and peppermint glue are ready." + fav
             );
           };
         }
@@ -2486,7 +2613,6 @@
           }, 1300);
         }
 
-        /* Always deliver today's rotating Elf + Santa greeting upon opening/unlocking */
         setTimeout(() => {
           playDailyArrivalBroadcast(!isAutoResume);
         }, isAutoResume ? 500 : 400);
@@ -2838,7 +2964,7 @@
           const speaker = item.day === 24 ? "SANTA" : "BERNARD";
           const prefix =
             item.day === 24
-              ? "Ho! Ho! Ho! December 24th! "
+              ? "Hoh, hoh, hoh! December 24th! "
               : "December " + item.day + " Workshop Dispatch! ";
           speakNorthPole(speaker, prefix + item.title + ". " + item.story + " " + item.task);
         }
@@ -3545,7 +3671,7 @@
             const letterTabBtn = document.querySelector('.tab-btn[data-tab="letterTab"]');
             if (letterTabBtn) letterTabBtn.click();
             drawSantaLetter();
-            speakNorthPole("SANTA", "Ho! Ho! Ho! Your wishlist has arrived straight on my desk!");
+            speakNorthPole("SANTA", "Hoh, hoh, hoh! Your wishlist has arrived straight on my desk!");
           };
         }
 
@@ -3909,7 +4035,7 @@
             const letterTabBtn = document.querySelector('.tab-btn[data-tab="letterTab"]');
             if (letterTabBtn) letterTabBtn.click();
             drawSantaLetter();
-            speakNorthPole("SANTA", "Ho! Ho! Ho! I have added your Golden Stars right into my letter!");
+            speakNorthPole("SANTA", "Hoh, hoh, hoh! I have added your Golden Stars right into my letter!");
           };
         }
 
