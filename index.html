@@ -334,12 +334,12 @@
     }
 
     /* =========================================================
-       MAIN APP SHELL & ACCOUNT SETUP BAR
+       MAIN APP SHELL & PARENT / ACCOUNT HUB
        ========================================================= */
     .app-shell {
       position: relative;
       z-index: 10;
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 12px 14px 48px;
     }
@@ -402,15 +402,15 @@
       transform: scale(0.97);
     }
 
-    /* Customer Account Setup & Family Sync Drawer */
+    /* Customer Account Setup, Family Sync & Secret Parent Shopping List Drawer */
     #accountPanel {
       display: none;
       background: linear-gradient(135deg, #FFFDF7, #F6E6BD);
       color: var(--ink);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
       box-shadow: var(--card-shadow);
     }
 
@@ -458,6 +458,70 @@
       font-size: 0.85rem;
       background: #FFF;
       color: var(--ink);
+    }
+
+    /* PARENT SECRET SANTA SHOPPING & FULFILLMENT LIST */
+    .parent-shop-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: #FFF;
+      border: 2px solid var(--evergreen);
+      border-radius: 14px;
+    }
+
+    .parent-shop-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .parent-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .parent-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    .parent-table th {
+      background: var(--evergreen);
+      color: #FFFDF7;
+      padding: 8px 10px;
+      border: 1px solid #C9B288;
+    }
+
+    .parent-table td {
+      padding: 8px 10px;
+      border: 1px solid #E2D2B7;
+      vertical-align: middle;
+    }
+
+    .parent-table tr:nth-child(even) td {
+      background: #FAF5E8;
+    }
+
+    .retailer-pill {
+      display: inline-block;
+      background: #FFF8E6;
+      border: 1px solid var(--gold-dark);
+      color: var(--ink);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-decoration: none;
+      margin: 2px 3px 2px 0;
+      font-weight: bold;
+    }
+
+    .retailer-pill:hover {
+      background: var(--gold-light);
     }
 
     .nav-tabs {
@@ -586,7 +650,7 @@
     }
 
     /* =========================================================
-       FESTIVE ANIMATED ADVENT POP-UP MODAL WINDOW
+       FESTIVE ANIMATED ADVENT POP-UP & TOY PREVIEW MODALS
        ========================================================= */
     @keyframes modalBackdropFade {
       from { opacity: 0; }
@@ -697,10 +761,7 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .advent-modal-close:active {
-      transform: scale(0.92);
+      z-index: 3;
     }
 
     .advent-modal-badge {
@@ -811,7 +872,7 @@
       animation: floatSparkle 1.15s ease-out forwards;
     }
 
-    /* TAB 2: 192-ITEM TOY LIBRARY */
+    /* TAB 2: 192-ITEM VISUAL TOY LIBRARY */
     .toy-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -858,9 +919,9 @@
 
     .toy-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-      max-height: 520px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      max-height: 620px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -868,21 +929,54 @@
     .toy-card {
       background: #FFF;
       border: 1.5px solid #E2D2B7;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      box-shadow: 0 3px 10px rgba(36, 25, 20, 0.08);
     }
 
     .toy-card.selected {
-      border-color: var(--evergreen);
+      border: 2px solid var(--evergreen);
       background: #F1FAF5;
     }
 
+    .toy-visual-frame {
+      position: relative;
+      width: 100%;
+      height: 124px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(158, 123, 22, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toy-visual-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .toy-zoom-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(255, 253, 247, 0.92);
+      color: var(--ink);
+      border: 1px solid var(--gold-dark);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: bold;
+    }
+
     .toy-cat {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--crimson);
@@ -890,13 +984,15 @@
     }
 
     .toy-name {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: bold;
       color: var(--ink);
+      line-height: 1.25;
+      margin-top: 2px;
     }
 
     .btn-wish-toggle {
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       border: 1.5px solid var(--gold-dark);
       background: #FFF8E6;
@@ -1111,11 +1207,26 @@
         box-shadow: none !important;
         border-radius: 0 !important;
       }
-      body:not(.print-star-chart) #santaLetterCanvas,
-      body:not(.print-star-chart) #santaLetterCanvas * {
+      body.print-parent-list #parentShoppingCanvas,
+      body.print-parent-list #parentShoppingCanvas * {
         visibility: visible !important;
       }
-      body:not(.print-star-chart) #santaLetterCanvas {
+      body.print-parent-list #parentShoppingCanvas {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      body:not(.print-star-chart):not(.print-parent-list) #santaLetterCanvas,
+      body:not(.print-star-chart):not(.print-parent-list) #santaLetterCanvas * {
+        visibility: visible !important;
+      }
+      body:not(.print-star-chart):not(.print-parent-list) #santaLetterCanvas {
         position: fixed !important;
         inset: 0 !important;
         width: 210mm !important;
@@ -1149,12 +1260,12 @@
       <div class="grotto-crest">North Pole Official Pass</div>
       <h1 id="grottoHeading">North Pole Express</h1>
       <p class="grotto-subtitle">
-        Step through the Grotto Doors for your family's 24-Day Advent Calendar, 192-Item Toy Library, Printable Dec 1–25 Bedtime Star Chart, and ISO A4 Reply Letter from Santa.
+        Step through the Grotto Doors for your family's 24-Day Advent Calendar, 192-Item Illustrated Toy Library, Printable Bedtime Star Chart, and ISO A4 Reply Letter from Santa.
       </p>
 
       <div class="grotto-features">
         <div class="grotto-feat">🎄 24-Day Interactive Advent</div>
-        <div class="grotto-feat">🧸 192-Item Toy Wishlist</div>
+        <div class="grotto-feat">🧸 192 Illustrated Toys</div>
         <div class="grotto-feat">⭐ Printable A4 Star Chart</div>
         <div class="grotto-feat">📜 A4 Santa Reply Letter</div>
       </div>
@@ -1221,6 +1332,23 @@
   </div>
 
   <!-- =========================================================
+       TOY VISUAL ZOOM PREVIEW MODAL (FOR CHILDREN)
+       ========================================================= -->
+  <div id="toyPreviewBackdrop" class="advent-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="toyPreviewTitle">
+    <div class="advent-modal-card" style="max-width:440px;">
+      <div class="advent-modal-ribbon" aria-hidden="true"></div>
+      <button type="button" id="closeToyPreviewBtn" class="advent-modal-close" aria-label="Close Toy Preview">✕</button>
+      <div id="toyPreviewCatBadge" class="advent-modal-badge">Workshop Department</div>
+      <div id="toyPreviewArtBox" style="width:100%; height:200px; border-radius:16px; overflow:hidden; border:2px solid var(--gold); margin-bottom:12px;"></div>
+      <h3 id="toyPreviewTitle" class="advent-modal-title" style="font-size:1.32rem;">Toy Name</h3>
+      <p id="toyPreviewDesc" class="advent-modal-story" style="font-size:0.9rem; margin-bottom:14px;"></p>
+      <button type="button" id="toyPreviewToggleWishBtn" class="btn-modal-done" style="width:100%;">
+        + Add to My Santa Wishlist
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
        MAIN APPLICATION SHELL
        ========================================================= -->
   <div class="app-shell">
@@ -1231,21 +1359,62 @@
       </div>
       <div class="topbar-controls">
         <span id="activePassBadge" class="pill-badge">Locked</span>
-        <button type="button" id="accountBtn" class="btn-mini">🔑 My Account</button>
+        <button type="button" id="accountBtn" class="btn-mini">🔑 Parent Hub &amp; List</button>
         <button type="button" id="bellToggleBtn" class="btn-mini">🔔 Sleigh Bells: On</button>
         <button type="button" id="lockGrottoBtn" class="btn-mini">🔒 Lock Doors</button>
       </div>
     </header>
 
-    <!-- PAID CUSTOMER ACCOUNT & FAMILY SYNC PANEL -->
-    <div id="accountPanel" role="region" aria-label="Customer Account Credentials and Family Sync">
+    <!-- PAID CUSTOMER ACCOUNT, FAMILY SYNC & SECRET PARENT SHOPPING LIST -->
+    <div id="accountPanel" role="region" aria-label="Parent Hub, Shopping List, and Account Credentials">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
-          <strong style="color:#8B0000; font-size:1rem;">🔑 Your North Pole Express Account Login</strong>
-          <div id="accountCurrentSummary" style="font-size:0.85rem; margin-top:2px;"></div>
+          <strong style="color:#8B0000; font-size:1.05rem;">🔑 Parent Hub &amp; Secret Santa Fulfillment List</strong>
+          <div id="accountCurrentSummary" style="font-size:0.84rem; margin-top:2px;"></div>
         </div>
-        <button type="button" id="closeAccountPanelBtn" class="btn-mini" style="background:#8B0000; color:#FFF;">Close</button>
+        <button type="button" id="closeAccountPanelBtn" class="btn-mini" style="background:#8B0000; color:#FFF;">Close Hub</button>
       </div>
+
+      <!-- SECRET PARENT SANTA SHOPPING LIST -->
+      <div class="parent-shop-box">
+        <div class="parent-shop-header">
+          <div>
+            <strong style="color:#0D2E1E; font-size:0.98rem;">🛍️ Secret Parent Shopping &amp; Price Guide (Adults Only)</strong>
+            <div style="font-size:0.8rem; color:#5A4B42;">
+              Auto-syncs with your child's Santa Wishlist. Includes estimated UK retail prices, direct UK store links, and an ISO A4 printable shopping checklist.
+            </div>
+          </div>
+          <span id="parentBudgetBadge" class="pill-badge" style="background:#164A32; color:#F6DC7A;">
+            Est. Total: £0
+          </span>
+        </div>
+
+        <div class="parent-table-wrap">
+          <table class="parent-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Child's Wished Toy</th>
+                <th>Est. UK Price</th>
+                <th>Where to Buy (Tap to Search UK Stock)</th>
+              </tr>
+            </thead>
+            <tbody id="parentShoppingTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" id="downloadParentListBtn" class="btn-secondary" style="margin-bottom:0;">
+            ⬇️ Download Parent Shopping List (A4 PNG)
+          </button>
+          <button type="button" id="printParentListBtn" class="btn-primary" style="margin-bottom:0;">
+            🖨️ Print Parent Shopping List (A4)
+          </button>
+        </div>
+        <canvas id="parentShoppingCanvas" width="1240" height="1754" style="display:none;" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- ACCOUNT LOGIN EDITOR -->
       <div id="accountEditorRow" class="account-grid">
         <input type="text" id="setAccountUserInput" placeholder="Choose your Username (e.g. SmithFamily)" />
         <input type="text" id="setAccountPassInput" placeholder="Choose your Password" />
@@ -1294,12 +1463,12 @@
       <div id="adventGrid" class="advent-grid"></div>
     </section>
 
-    <!-- TAB 2: 192-ITEM TOY LIBRARY -->
+    <!-- TAB 2: 192-ITEM VISUAL TOY LIBRARY -->
     <section id="toysTab" class="tab-panel">
       <div class="panel-header">
         <div>
-          <h3>Santa's 192-Item Workshop Toy Library</h3>
-          <p>Browse 192 workshop gifts across 8 departments and pick up to 10 favourites for Santa's Letter.</p>
+          <h3>Santa's 192-Item Illustrated Toy Library</h3>
+          <p>Tap any toy picture to inspect it up close, and pick up to 10 favourites for Santa's Letter (no prices shown to kids).</p>
         </div>
         <span id="toyCountBadge" class="pill-badge" style="background:#8B0000; color:#FFF;">192 Workshop Toys</span>
       </div>
@@ -1464,7 +1633,6 @@
         bells: "npe_sleigh_bells_v2"
       };
 
-      /* SINGLE DEVELOPER PASSWORD */
       const DEV_PASSWORD = "SANTA-DEV-2026";
 
       function safeGet(key, fallback) {
@@ -1540,11 +1708,11 @@
           if (parsed.s && typeof parsed.s === "object") safeSet(STORAGE_KEYS.stars, parsed.s);
           if (parsed.l && typeof parsed.l === "object") safeSet(STORAGE_KEYS.letter, parsed.l);
 
-          /* Re-render all views with restored family state */
           initAdvent();
           initToyLibrary();
           initBehaviourChart();
           initSantaLetter();
+          renderParentShoppingList();
           unlockGrotto("CUSTOMER", false, false);
 
           return { ok: true, msg: "Family stars, wishlist, and Santa letter restored!" };
@@ -1713,7 +1881,7 @@
       }
 
       /* =========================================================
-         3D GROTTO AUTHENTICATION (DEVELOPER + PAID CUSTOMER ACCOUNT)
+         3D GROTTO AUTHENTICATION & PARENT HUB
          ========================================================= */
       function generateInitialCustomerPassword() {
         const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -1733,7 +1901,7 @@
             summary.innerHTML =
               "Signed in with <strong>Developer Master Password</strong> (<code>" +
               DEV_PASSWORD +
-              "</code>). Full workshop access active.";
+              "</code>). Full workshop &amp; Parent Shopping List active.";
           }
           if (editorRow) editorRow.style.display = "none";
           return;
@@ -1763,6 +1931,7 @@
       function unlockGrotto(role, openAccountSetup, silent) {
         safeSet(STORAGE_KEYS.activeRole, role);
         refreshAccountPanelUI(role);
+        renderParentShoppingList();
 
         const overlay = document.getElementById("grottoOverlay");
         const accountPanel = document.getElementById("accountPanel");
@@ -1970,7 +2139,10 @@
         if (accountBtn) {
           accountBtn.addEventListener("click", () => {
             const panel = document.getElementById("accountPanel");
-            if (panel) panel.classList.toggle("visible");
+            if (panel) {
+              renderParentShoppingList();
+              panel.classList.toggle("visible");
+            }
           });
         }
 
@@ -2221,217 +2393,513 @@
       }
 
       /* =========================================================
-         192-ITEM TOY LIBRARY (8 CATEGORIES × 24 TOYS = 192 TOYS)
+         192-ITEM VISUAL TOY LIBRARY + SECRET PARENT PRICE/RETAILER GUIDE
          ========================================================= */
       const TOY_LIBRARY = [
         /* 1. Creative & Arts (24) */
-        { id: 1, cat: "Creative & Arts", name: "Deluxe Wooden Art Easel & Chalkboard" },
-        { id: 2, cat: "Creative & Arts", name: "120-Piece Artist Watercolour & Sketch Case" },
-        { id: 3, cat: "Creative & Arts", name: "Pottery Wheel & Air-Dry Clay Studio" },
-        { id: 4, cat: "Creative & Arts", name: "3D Printing Pen with Glow Filaments" },
-        { id: 5, cat: "Creative & Arts", name: "Origami & Paper Plane Folding Kit" },
-        { id: 6, cat: "Creative & Arts", name: "Calligraphy & Wax Seal Stationery Set" },
-        { id: 7, cat: "Creative & Arts", name: "Friendship Bracelet & Bead Loom" },
-        { id: 8, cat: "Creative & Arts", name: "Glow-in-the-Dark Window Paint Kit" },
-        { id: 9, cat: "Creative & Arts", name: "Spin-Art & Neon Splatter Studio" },
-        { id: 10, cat: "Creative & Arts", name: "Light-Up Tracing Pad & Comic Stencil Kit" },
-        { id: 11, cat: "Creative & Arts", name: "Polymer Clay Jewellery & Charm Workshop" },
-        { id: 12, cat: "Creative & Arts", name: "Tie-Dye T-Shirt & Tote Bag Maker" },
-        { id: 13, cat: "Creative & Arts", name: "Metallic Gel Pen & Mandala Colouring Chest" },
-        { id: 14, cat: "Creative & Arts", name: "Stained-Glass Suncatcher Painting Set" },
-        { id: 15, cat: "Creative & Arts", name: "Wood-Burning & Pyrography Craft Kit" },
-        { id: 16, cat: "Creative & Arts", name: "DIY Bath Bomb & Fizzy Soap Laboratory" },
-        { id: 17, cat: "Creative & Arts", name: "Canvas Painting Kit with Table Stand" },
-        { id: 18, cat: "Creative & Arts", name: "Scrapbook & Sticker Memory Album" },
-        { id: 19, cat: "Creative & Arts", name: "Rainbow Scratch-Art Foil Poster Pack" },
-        { id: 20, cat: "Creative & Arts", name: "Junior Sewing Machine & Felt Plush Kit" },
-        { id: 21, cat: "Creative & Arts", name: "Marble-Run & Ceramic Tile Mosaic Kit" },
-        { id: 22, cat: "Creative & Arts", name: "Pastel Chalk & Pavement Art Bucket" },
-        { id: 23, cat: "Creative & Arts", name: "Airbrush Marker & Stencil Design Studio" },
-        { id: 24, cat: "Creative & Arts", name: "Festive Bauble & Ornament Decorating Box" },
+        { id: 1, cat: "Creative & Arts", name: "Deluxe Wooden Art Easel & Chalkboard", price: "£35–£48", stores: ["Argos", "Smyths Toys", "John Lewis"] },
+        { id: 2, cat: "Creative & Arts", name: "120-Piece Artist Watercolour & Sketch Case", price: "£22–£32", stores: ["Amazon UK", "The Works", "Hobbycraft"] },
+        { id: 3, cat: "Creative & Arts", name: "Pottery Wheel & Air-Dry Clay Studio", price: "£25–£35", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 4, cat: "Creative & Arts", name: "3D Printing Pen with Glow Filaments", price: "£28–£42", stores: ["Amazon UK", "Argos", "Currys"] },
+        { id: 5, cat: "Creative & Arts", name: "Origami & Paper Plane Folding Kit", price: "£10–£15", stores: ["Waterstones", "Amazon UK", "The Works"] },
+        { id: 6, cat: "Creative & Arts", name: "Calligraphy & Wax Seal Stationery Set", price: "£16–£24", stores: ["Hobbycraft", "John Lewis", "Amazon UK"] },
+        { id: 7, cat: "Creative & Arts", name: "Friendship Bracelet & Bead Loom", price: "£14–£20", stores: ["Argos", "The Entertainer", "Smyths Toys"] },
+        { id: 8, cat: "Creative & Arts", name: "Glow-in-the-Dark Window Paint Kit", price: "£12–£18", stores: ["Baker Ross", "Amazon UK", "Hobbycraft"] },
+        { id: 9, cat: "Creative & Arts", name: "Spin-Art & Neon Splatter Studio", price: "£18–£25", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 10, cat: "Creative & Arts", name: "Light-Up Tracing Pad & Comic Stencil Kit", price: "£15–£22", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 11, cat: "Creative & Arts", name: "Polymer Clay Jewellery & Charm Workshop", price: "£16–£24", stores: ["Hobbycraft", "Amazon UK", "The Entertainer"] },
+        { id: 12, cat: "Creative & Arts", name: "Tie-Dye T-Shirt & Tote Bag Maker", price: "£15–£22", stores: ["Argos", "Hobbycraft", "Amazon UK"] },
+        { id: 13, cat: "Creative & Arts", name: "Metallic Gel Pen & Mandala Colouring Chest", price: "£14–£20", stores: ["The Works", "Amazon UK", "WHSmith"] },
+        { id: 14, cat: "Creative & Arts", name: "Stained-Glass Suncatcher Painting Set", price: "£12–£18", stores: ["Baker Ross", "Hobbycraft", "Amazon UK"] },
+        { id: 15, cat: "Creative & Arts", name: "Wood-Burning & Pyrography Craft Kit", price: "£22–£30", stores: ["Hobbycraft", "Amazon UK"] },
+        { id: 16, cat: "Creative & Arts", name: "DIY Bath Bomb & Fizzy Soap Laboratory", price: "£18–£25", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 17, cat: "Creative & Arts", name: "Canvas Painting Kit with Table Stand", price: "£20–£28", stores: ["The Works", "Hobbycraft", "Amazon UK"] },
+        { id: 18, cat: "Creative & Arts", name: "Scrapbook & Sticker Memory Album", price: "£12–£18", stores: ["Hobbycraft", "The Works", "Amazon UK"] },
+        { id: 19, cat: "Creative & Arts", name: "Rainbow Scratch-Art Foil Poster Pack", price: "£10–£15", stores: ["The Works", "Amazon UK", "Argos"] },
+        { id: 20, cat: "Creative & Arts", name: "Junior Sewing Machine & Felt Plush Kit", price: "£28–£38", stores: ["Argos", "John Lewis", "Hobbycraft"] },
+        { id: 21, cat: "Creative & Arts", name: "Marble-Run & Ceramic Tile Mosaic Kit", price: "£16–£24", stores: ["Baker Ross", "Amazon UK", "Hobbycraft"] },
+        { id: 22, cat: "Creative & Arts", name: "Pastel Chalk & Pavement Art Bucket", price: "£10–£14", stores: ["Argos", "The Works", "Smyths Toys"] },
+        { id: 23, cat: "Creative & Arts", name: "Airbrush Marker & Stencil Design Studio", price: "£18–£25", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 24, cat: "Creative & Arts", name: "Festive Bauble & Ornament Decorating Box", price: "£12–£18", stores: ["Baker Ross", "Hobbycraft", "Amazon UK"] },
 
         /* 2. STEM & Gadgets (24) */
-        { id: 25, cat: "STEM & Gadgets", name: "Stargazing Refractor Telescope" },
-        { id: 26, cat: "STEM & Gadgets", name: "Programmable Mars Rover Robotics Kit" },
-        { id: 27, cat: "STEM & Gadgets", name: "Snap-Together Electronic Circuit Lab" },
-        { id: 28, cat: "STEM & Gadgets", name: "Pocket Explorer Digital Microscope" },
-        { id: 29, cat: "STEM & Gadgets", name: "Crystal Growing & Volcano Science Lab" },
-        { id: 30, cat: "STEM & Gadgets", name: "Long-Range Rechargeable Walkie Talkies" },
-        { id: 31, cat: "STEM & Gadgets", name: "Solar-Powered 12-in-1 Robot Builder" },
-        { id: 32, cat: "STEM & Gadgets", name: "Junior Metal Detector & Treasure Finder" },
-        { id: 33, cat: "STEM & Gadgets", name: "Kids Instant-Print Digital Camera" },
-        { id: 34, cat: "STEM & Gadgets", name: "Indoor Mini Quadcopter Drone with Guards" },
-        { id: 35, cat: "STEM & Gadgets", name: "Weather Station & Wind-Turbine Lab" },
-        { id: 36, cat: "STEM & Gadgets", name: "Hydraulic Robotic Arm Engineering Kit" },
-        { id: 37, cat: "STEM & Gadgets", name: "Chemistry & Colour-Changing Potion Set" },
-        { id: 38, cat: "STEM & Gadgets", name: "Night-Vision Spy Binoculars & Compass" },
-        { id: 39, cat: "STEM & Gadgets", name: "Coding Board & Screen-Free Logic Bot" },
-        { id: 40, cat: "STEM & Gadgets", name: "Fossil & Gemstone Excavation Dig Kit" },
-        { id: 41, cat: "STEM & Gadgets", name: "Magnetic Levitation & Gravity Science Box" },
-        { id: 42, cat: "STEM & Gadgets", name: "Illuminated Desktop World Globe" },
-        { id: 43, cat: "STEM & Gadgets", name: "Build-Your-Own FM Radio & Speaker Kit" },
-        { id: 44, cat: "STEM & Gadgets", name: "Junior Planetarium Star-Dome Projector" },
-        { id: 45, cat: "STEM & Gadgets", name: "Secret Spy Laser Tripwire & Morse Kit" },
-        { id: 46, cat: "STEM & Gadgets", name: "Water-Powered Rocket Launcher Set" },
-        { id: 47, cat: "STEM & Gadgets", name: "Ant Farm & Bug Habitat Viewer" },
-        { id: 48, cat: "STEM & Gadgets", name: "Periscope & Optical Illusion Mirror Lab" },
+        { id: 25, cat: "STEM & Gadgets", name: "Stargazing Refractor Telescope", price: "£45–£75", stores: ["Argos", "John Lewis", "Science Museum Shop"] },
+        { id: 26, cat: "STEM & Gadgets", name: "Programmable Mars Rover Robotics Kit", price: "£40–£60", stores: ["Amazon UK", "Smyths Toys", "Argos"] },
+        { id: 27, cat: "STEM & Gadgets", name: "Snap-Together Electronic Circuit Lab", price: "£28–£45", stores: ["Argos", "Amazon UK", "John Lewis"] },
+        { id: 28, cat: "STEM & Gadgets", name: "Pocket Explorer Digital Microscope", price: "£22–£35", stores: ["Amazon UK", "Science Museum Shop", "Argos"] },
+        { id: 29, cat: "STEM & Gadgets", name: "Crystal Growing & Volcano Science Lab", price: "£16–£24", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 30, cat: "STEM & Gadgets", name: "Long-Range Rechargeable Walkie Talkies", price: "£25–£35", stores: ["Amazon UK", "Argos", "Smyths Toys"] },
+        { id: 31, cat: "STEM & Gadgets", name: "Solar-Powered 12-in-1 Robot Builder", price: "£18–£26", stores: ["Amazon UK", "Science Museum Shop", "Argos"] },
+        { id: 32, cat: "STEM & Gadgets", name: "Junior Metal Detector & Treasure Finder", price: "£25–£40", stores: ["Argos", "Amazon UK", "Smyths Toys"] },
+        { id: 33, cat: "STEM & Gadgets", name: "Kids Instant-Print Digital Camera", price: "£35–£50", stores: ["Amazon UK", "Argos", "Smyths Toys"] },
+        { id: 34, cat: "STEM & Gadgets", name: "Indoor Mini Quadcopter Drone with Guards", price: "£25–£40", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 35, cat: "STEM & Gadgets", name: "Weather Station & Wind-Turbine Lab", price: "£18–£26", stores: ["Amazon UK", "Science Museum Shop"] },
+        { id: 36, cat: "STEM & Gadgets", name: "Hydraulic Robotic Arm Engineering Kit", price: "£28–£38", stores: ["Amazon UK", "Argos", "John Lewis"] },
+        { id: 37, cat: "STEM & Gadgets", name: "Chemistry & Colour-Changing Potion Set", price: "£20–£30", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 38, cat: "STEM & Gadgets", name: "Night-Vision Spy Binoculars & Compass", price: "£18–£28", stores: ["Argos", "Amazon UK", "Smyths Toys"] },
+        { id: 39, cat: "STEM & Gadgets", name: "Coding Board & Screen-Free Logic Bot", price: "£35–£55", stores: ["John Lewis", "Amazon UK", "Argos"] },
+        { id: 40, cat: "STEM & Gadgets", name: "Fossil & Gemstone Excavation Dig Kit", price: "£14–£22", stores: ["Argos", "The Works", "Amazon UK"] },
+        { id: 41, cat: "STEM & Gadgets", name: "Magnetic Levitation & Gravity Science Box", price: "£20–£30", stores: ["Science Museum Shop", "Amazon UK"] },
+        { id: 42, cat: "STEM & Gadgets", name: "Illuminated Desktop World Globe", price: "£25–£38", stores: ["Argos", "John Lewis", "Amazon UK"] },
+        { id: 43, cat: "STEM & Gadgets", name: "Build-Your-Own FM Radio & Speaker Kit", price: "£22–£32", stores: ["Amazon UK", "Science Museum Shop"] },
+        { id: 44, cat: "STEM & Gadgets", name: "Junior Planetarium Star-Dome Projector", price: "£24–£35", stores: ["Argos", "Amazon UK", "Science Museum Shop"] },
+        { id: 45, cat: "STEM & Gadgets", name: "Secret Spy Laser Tripwire & Morse Kit", price: "£18–£26", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 46, cat: "STEM & Gadgets", name: "Water-Powered Rocket Launcher Set", price: "£16–£24", stores: ["Amazon UK", "Science Museum Shop", "Argos"] },
+        { id: 47, cat: "STEM & Gadgets", name: "Ant Farm & Bug Habitat Viewer", price: "£15–£22", stores: ["Amazon UK", "Argos", "Smyths Toys"] },
+        { id: 48, cat: "STEM & Gadgets", name: "Periscope & Optical Illusion Mirror Lab", price: "£16–£24", stores: ["Science Museum Shop", "Amazon UK"] },
 
         /* 3. Active & Wheels (24) */
-        { id: 49, cat: "Active & Wheels", name: "All-Terrain Mountain Bike & Helmet" },
-        { id: 50, cat: "Active & Wheels", name: "LED Light-Up Folding Kick Scooter" },
-        { id: 51, cat: "Active & Wheels", name: "Junior Boxing Gloves & Punching Bag Set" },
-        { id: 52, cat: "Active & Wheels", name: "Maple Wood Trick Skateboard" },
-        { id: 53, cat: "Active & Wheels", name: "Garden Pop-Up Football Goal & Match Ball" },
-        { id: 54, cat: "Active & Wheels", name: "Remote Control Off-Road Monster Buggy" },
-        { id: 55, cat: "Active & Wheels", name: "Adjustable Inline Roller Skates" },
-        { id: 56, cat: "Active & Wheels", name: "Indoor Doorway Basketball Hoop" },
-        { id: 57, cat: "Active & Wheels", name: "Heavy-Duty Pogo Stick with Foam Grip" },
-        { id: 58, cat: "Active & Wheels", name: "Balance Beam & Gymnastics Tumbling Mat" },
-        { id: 59, cat: "Active & Wheels", name: "Garden Archery Bow & Suction Arrow Set" },
-        { id: 60, cat: "Active & Wheels", name: "Badminton & Swingball Garden Racket Set" },
-        { id: 61, cat: "Active & Wheels", name: "Pro-Style Stunt Scooter with Alloy Deck" },
-        { id: 62, cat: "Active & Wheels", name: "Junior Cricket Bat, Stumps & Soft Ball" },
-        { id: 63, cat: "Active & Wheels", name: "Pedal Go-Kart Racer with Handbrake" },
-        { id: 64, cat: "Active & Wheels", name: "LED Light-Up Skipping Rope & Agility Cones" },
-        { id: 65, cat: "Active & Wheels", name: "Wooden Balance Bike for Young Riders" },
-        { id: 66, cat: "Active & Wheels", name: "Table Tennis Roll-Net & Paddle Set" },
-        { id: 67, cat: "Active & Wheels", name: "Frisbee Golf & Flying Disc Target Set" },
-        { id: 68, cat: "Active & Wheels", name: "Ninja Slackline & Obstacle Ring Course" },
-        { id: 69, cat: "Active & Wheels", name: "Snow Sledge with Steering & Tow Rope" },
-        { id: 70, cat: "Active & Wheels", name: "Mini Tabletop Football (Foosball) Arena" },
-        { id: 71, cat: "Active & Wheels", name: "Junior Golf Club Set & Putting Cup" },
-        { id: 72, cat: "Active & Wheels", name: "Bumper Space Hopper & Bounce Ball" },
+        { id: 49, cat: "Active & Wheels", name: "All-Terrain Mountain Bike & Helmet", price: "£120–£195", stores: ["Halfords", "Argos", "Decathlon"] },
+        { id: 50, cat: "Active & Wheels", name: "LED Light-Up Folding Kick Scooter", price: "£35–£65", stores: ["Smyths Toys", "Argos", "Micro Scooters"] },
+        { id: 51, cat: "Active & Wheels", name: "Junior Boxing Gloves & Punching Bag Set", price: "£28–£45", stores: ["Argos", "Sports Direct", "Decathlon"] },
+        { id: 52, cat: "Active & Wheels", name: "Maple Wood Trick Skateboard", price: "£25–£42", stores: ["Smyths Toys", "Decathlon", "Argos"] },
+        { id: 53, cat: "Active & Wheels", name: "Garden Pop-Up Football Goal & Match Ball", price: "£22–£38", stores: ["Argos", "Smyths Toys", "Decathlon"] },
+        { id: 54, cat: "Active & Wheels", name: "Remote Control Off-Road Monster Buggy", price: "£30–£50", stores: ["Smyths Toys", "Argos", "The Entertainer"] },
+        { id: 55, cat: "Active & Wheels", name: "Adjustable Inline Roller Skates", price: "£30–£48", stores: ["Smyths Toys", "Decathlon", "Argos"] },
+        { id: 56, cat: "Active & Wheels", name: "Indoor Doorway Basketball Hoop", price: "£18–£28", stores: ["Amazon UK", "Argos", "Smyths Toys"] },
+        { id: 57, cat: "Active & Wheels", name: "Heavy-Duty Pogo Stick with Foam Grip", price: "£25–£38", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 58, cat: "Active & Wheels", name: "Balance Beam & Gymnastics Tumbling Mat", price: "£35–£55", stores: ["Amazon UK", "Decathlon", "Argos"] },
+        { id: 59, cat: "Active & Wheels", name: "Garden Archery Bow & Suction Arrow Set", price: "£20–£32", stores: ["Decathlon", "Argos", "Smyths Toys"] },
+        { id: 60, cat: "Active & Wheels", name: "Badminton & Swingball Garden Racket Set", price: "£22–£35", stores: ["Argos", "Decathlon", "Smyths Toys"] },
+        { id: 61, cat: "Active & Wheels", name: "Pro-Style Stunt Scooter with Alloy Deck", price: "£45–£75", stores: ["Smyths Toys", "Halfords", "Argos"] },
+        { id: 62, cat: "Active & Wheels", name: "Junior Cricket Bat, Stumps & Soft Ball", price: "£22–£35", stores: ["Decathlon", "Sports Direct", "Argos"] },
+        { id: 63, cat: "Active & Wheels", name: "Pedal Go-Kart Racer with Handbrake", price: "£85–£135", stores: ["Smyths Toys", "Argos", "Amazon UK"] },
+        { id: 64, cat: "Active & Wheels", name: "LED Light-Up Skipping Rope & Agility Cones", price: "£12–£18", stores: ["Amazon UK", "Decathlon", "Argos"] },
+        { id: 65, cat: "Active & Wheels", name: "Wooden Balance Bike for Young Riders", price: "£40–£65", stores: ["Argos", "Halfords", "John Lewis"] },
+        { id: 66, cat: "Active & Wheels", name: "Table Tennis Roll-Net & Paddle Set", price: "£18–£28", stores: ["Decathlon", "Argos", "Amazon UK"] },
+        { id: 67, cat: "Active & Wheels", name: "Frisbee Golf & Flying Disc Target Set", price: "£20–£30", stores: ["Decathlon", "Amazon UK"] },
+        { id: 68, cat: "Active & Wheels", name: "Ninja Slackline & Obstacle Ring Course", price: "£45–£68", stores: ["Amazon UK", "Decathlon"] },
+        { id: 69, cat: "Active & Wheels", name: "Snow Sledge with Steering & Tow Rope", price: "£22–£35", stores: ["Argos", "Decathlon", "Amazon UK"] },
+        { id: 70, cat: "Active & Wheels", name: "Mini Tabletop Football (Foosball) Arena", price: "£22–£35", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 71, cat: "Active & Wheels", name: "Junior Golf Club Set & Putting Cup", price: "£25–£40", stores: ["Decathlon", "Argos", "Smyths Toys"] },
+        { id: 72, cat: "Active & Wheels", name: "Bumper Space Hopper & Bounce Ball", price: "£12–£18", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
 
         /* 4. Games & Puzzles (24) */
-        { id: 73, cat: "Games & Puzzles", name: "Handcrafted Wooden Chess & Draughts Set" },
-        { id: 74, cat: "Games & Puzzles", name: "1000-Piece North Pole Express Jigsaw" },
-        { id: 75, cat: "Games & Puzzles", name: "Family Trivia & Charades Party Box" },
-        { id: 76, cat: "Games & Puzzles", name: "3D Gravity Marble Maze Tower" },
-        { id: 77, cat: "Games & Puzzles", name: "Tabletop Air Hockey Arcade" },
-        { id: 78, cat: "Games & Puzzles", name: "Junior Detective Mystery Board Game" },
-        { id: 79, cat: "Games & Puzzles", name: "Magnetic Travel Games Compendium" },
-        { id: 80, cat: "Games & Puzzles", name: "Speed Cube & Brainteaser Puzzle Pack" },
-        { id: 81, cat: "Games & Puzzles", name: "Giant Wooden Tumbling Tower Blocks" },
-        { id: 82, cat: "Games & Puzzles", name: "Classic Property Trading Board Game" },
-        { id: 83, cat: "Games & Puzzles", name: "Escape-Room Adventure Card Game Box" },
-        { id: 84, cat: "Games & Puzzles", name: "4-in-a-Row Wooden Strategy Grid" },
-        { id: 85, cat: "Games & Puzzles", name: "Domino Rally 300-Piece Stunt Track" },
-        { id: 86, cat: "Games & Puzzles", name: "Wooden Labyrinth Tilt-Maze Box" },
-        { id: 87, cat: "Games & Puzzles", name: "3D Crystal Globe Jigsaw Puzzle" },
-        { id: 88, cat: "Games & Puzzles", name: "Family Bingo Cage & Number Caller Set" },
-        { id: 89, cat: "Games & Puzzles", name: "Word-Builder Tile & Crossword Game" },
-        { id: 90, cat: "Games & Puzzles", name: "Naval Battle Fleet Strategy Game" },
-        { id: 91, cat: "Games & Puzzles", name: "Floor-Sized World Map 200-Piece Puzzle" },
-        { id: 92, cat: "Games & Puzzles", name: "Electronic Memory Light & Sound Simon" },
-        { id: 93, cat: "Games & Puzzles", name: "Wooden Backgammon & Cribbage Case" },
-        { id: 94, cat: "Games & Puzzles", name: "Cooperative Dragon-Quest Board Game" },
-        { id: 95, cat: "Games & Puzzles", name: "50-Card Optical Illusion & Logic Deck" },
-        { id: 96, cat: "Games & Puzzles", name: "Mini Tabletop Bowling Alley Set" },
+        { id: 73, cat: "Games & Puzzles", name: "Handcrafted Wooden Chess & Draughts Set", price: "£20–£35", stores: ["John Lewis", "Argos", "Waterstones"] },
+        { id: 74, cat: "Games & Puzzles", name: "1000-Piece North Pole Express Jigsaw", price: "£14–£20", stores: ["Waterstones", "John Lewis", "Amazon UK"] },
+        { id: 75, cat: "Games & Puzzles", name: "Family Trivia & Charades Party Box", price: "£15–£22", stores: ["Argos", "John Lewis", "The Works"] },
+        { id: 76, cat: "Games & Puzzles", name: "3D Gravity Marble Maze Tower", price: "£28–£45", stores: ["Argos", "Smyths Toys", "John Lewis"] },
+        { id: 77, cat: "Games & Puzzles", name: "Tabletop Air Hockey Arcade", price: "£24–£36", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 78, cat: "Games & Puzzles", name: "Junior Detective Mystery Board Game", price: "£18–£25", stores: ["Argos", "Smyths Toys", "Waterstones"] },
+        { id: 79, cat: "Games & Puzzles", name: "Magnetic Travel Games Compendium", price: "£12–£18", stores: ["John Lewis", "Argos", "Amazon UK"] },
+        { id: 80, cat: "Games & Puzzles", name: "Speed Cube & Brainteaser Puzzle Pack", price: "£12–£18", stores: ["Smyths Toys", "The Works", "Amazon UK"] },
+        { id: 81, cat: "Games & Puzzles", name: "Giant Wooden Tumbling Tower Blocks", price: "£16–£24", stores: ["Argos", "John Lewis", "The Entertainer"] },
+        { id: 82, cat: "Games & Puzzles", name: "Classic Property Trading Board Game", price: "£20–£28", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 83, cat: "Games & Puzzles", name: "Escape-Room Adventure Card Game Box", price: "£12–£18", stores: ["Waterstones", "Amazon UK", "Argos"] },
+        { id: 84, cat: "Games & Puzzles", name: "4-in-a-Row Wooden Strategy Grid", price: "£14–£20", stores: ["Argos", "John Lewis", "The Works"] },
+        { id: 85, cat: "Games & Puzzles", name: "Domino Rally 300-Piece Stunt Track", price: "£18–£26", stores: ["Smyths Toys", "Argos", "Amazon UK"] },
+        { id: 86, cat: "Games & Puzzles", name: "Wooden Labyrinth Tilt-Maze Box", price: "£18–£26", stores: ["John Lewis", "Amazon UK", "Argos"] },
+        { id: 87, cat: "Games & Puzzles", name: "3D Crystal Globe Jigsaw Puzzle", price: "£16–£24", stores: ["Amazon UK", "Smyths Toys", "Waterstones"] },
+        { id: 88, cat: "Games & Puzzles", name: "Family Bingo Cage & Number Caller Set", price: "£14–£20", stores: ["Argos", "The Works", "Amazon UK"] },
+        { id: 89, cat: "Games & Puzzles", name: "Word-Builder Tile & Crossword Game", price: "£18–£25", stores: ["Argos", "John Lewis", "Waterstones"] },
+        { id: 90, cat: "Games & Puzzles", name: "Naval Battle Fleet Strategy Game", price: "£16–£22", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 91, cat: "Games & Puzzles", name: "Floor-Sized World Map 200-Piece Puzzle", price: "£14–£20", stores: ["Waterstones", "John Lewis", "Amazon UK"] },
+        { id: 92, cat: "Games & Puzzles", name: "Electronic Memory Light & Sound Simon", price: "£18–£24", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 93, cat: "Games & Puzzles", name: "Wooden Backgammon & Cribbage Case", price: "£20–£30", stores: ["John Lewis", "Amazon UK"] },
+        { id: 94, cat: "Games & Puzzles", name: "Cooperative Dragon-Quest Board Game", price: "£22–£32", stores: ["Waterstones", "Amazon UK", "John Lewis"] },
+        { id: 95, cat: "Games & Puzzles", name: "50-Card Optical Illusion & Logic Deck", price: "£9–£14", stores: ["The Works", "Waterstones", "Amazon UK"] },
+        { id: 96, cat: "Games & Puzzles", name: "Mini Tabletop Bowling Alley Set", price: "£14–£20", stores: ["Argos", "The Works", "Amazon UK"] },
 
         /* 5. Books & Stories (24) */
-        { id: 97, cat: "Books & Stories", name: "Illustrated Treasury of Myths & Legends" },
-        { id: 98, cat: "Books & Stories", name: "World Atlas & Ancient Wonders Encyclopaedia" },
-        { id: 99, cat: "Books & Stories", name: "Complete Fantasy Adventure Book Box Set" },
-        { id: 100, cat: "Books & Stories", name: "Space & Dinosaurs Pop-Up Hardback" },
-        { id: 101, cat: "Books & Stories", name: "Create-Your-Own Comic Book Blank Journal" },
-        { id: 102, cat: "Books & Stories", name: "Junior Survival & Bushcraft Field Guide" },
-        { id: 103, cat: "Books & Stories", name: "Classic Bedtime Tales Gold Edition" },
-        { id: 104, cat: "Books & Stories", name: "1001 Brain-Bending Riddles & Jokes Book" },
-        { id: 105, cat: "Books & Stories", name: "The Night Before Christmas Pop-Up Edition" },
-        { id: 106, cat: "Books & Stories", name: "Guinness-Style Amazing World Records Book" },
-        { id: 107, cat: "Books & Stories", name: "Illustrated Book of British Castles & Knights" },
-        { id: 108, cat: "Books & Stories", name: "Deep Ocean & Sea Creatures Visual Guide" },
-        { id: 109, cat: "Books & Stories", name: "Junior Cookbook: 50 Festive Bakes & Treats" },
-        { id: 110, cat: "Books & Stories", name: "Choose-Your-Own Arctic Expedition Book" },
-        { id: 111, cat: "Books & Stories", name: "Complete Detective Mystery Novel Collection" },
-        { id: 112, cat: "Books & Stories", name: "How Things Work: Cutaway Machines Book" },
-        { id: 113, cat: "Books & Stories", name: "Wildlife & Woodland Tracker's Pocket Handbook" },
-        { id: 114, cat: "Books & Stories", name: "100 Science Experiments to Try at Home" },
-        { id: 115, cat: "Books & Stories", name: "Book-Lover's Reading Light & Bookmark Set" },
-        { id: 116, cat: "Books & Stories", name: "Illustrated Solar System & Constellations Atlas" },
-        { id: 117, cat: "Books & Stories", name: "Tales of Pirates, Explorers & Lost Treasure" },
-        { id: 118, cat: "Books & Stories", name: "Secret Lockable Diary with Invisible Ink Pen" },
-        { id: 119, cat: "Books & Stories", name: "Animal Kingdom 500-Photo Encyclopaedia" },
-        { id: 120, cat: "Books & Stories", name: "Step-by-Step How to Draw Cartoons & Dragons" },
+        { id: 97, cat: "Books & Stories", name: "Illustrated Treasury of Myths & Legends", price: "£14–£20", stores: ["Waterstones", "Amazon UK", "John Lewis"] },
+        { id: 98, cat: "Books & Stories", name: "World Atlas & Ancient Wonders Encyclopaedia", price: "£15–£22", stores: ["Waterstones", "The Works", "Amazon UK"] },
+        { id: 99, cat: "Books & Stories", name: "Complete Fantasy Adventure Book Box Set", price: "£25–£40", stores: ["Waterstones", "The Works", "Amazon UK"] },
+        { id: 100, cat: "Books & Stories", name: "Space & Dinosaurs Pop-Up Hardback", price: "£14–£20", stores: ["Waterstones", "John Lewis", "Amazon UK"] },
+        { id: 101, cat: "Books & Stories", name: "Create-Your-Own Comic Book Blank Journal", price: "£8–£12", stores: ["The Works", "Waterstones", "Amazon UK"] },
+        { id: 102, cat: "Books & Stories", name: "Junior Survival & Bushcraft Field Guide", price: "£10–£15", stores: ["Waterstones", "Amazon UK", "Decathlon"] },
+        { id: 103, cat: "Books & Stories", name: "Classic Bedtime Tales Gold Edition", price: "£14–£20", stores: ["Waterstones", "John Lewis", "The Works"] },
+        { id: 104, cat: "Books & Stories", name: "1001 Brain-Bending Riddles & Jokes Book", price: "£7–£11", stores: ["The Works", "Waterstones", "Amazon UK"] },
+        { id: 105, cat: "Books & Stories", name: "The Night Before Christmas Pop-Up Edition", price: "£14–£20", stores: ["Waterstones", "John Lewis", "Amazon UK"] },
+        { id: 106, cat: "Books & Stories", name: "Guinness-Style Amazing World Records Book", price: "£10–£16", stores: ["Argos", "Waterstones", "Amazon UK"] },
+        { id: 107, cat: "Books & Stories", name: "Illustrated Book of British Castles & Knights", price: "£12–£18", stores: ["Waterstones", "The Works", "Amazon UK"] },
+        { id: 108, cat: "Books & Stories", name: "Deep Ocean & Sea Creatures Visual Guide", price: "£12–£18", stores: ["Waterstones", "Amazon UK", "John Lewis"] },
+        { id: 109, cat: "Books & Stories", name: "Junior Cookbook: 50 Festive Bakes & Treats", price: "£10–£15", stores: ["Waterstones", "The Works", "Amazon UK"] },
+        { id: 110, cat: "Books & Stories", name: "Choose-Your-Own Arctic Expedition Book", price: "£8–£12", stores: ["Waterstones", "Amazon UK"] },
+        { id: 111, cat: "Books & Stories", name: "Complete Detective Mystery Novel Collection", price: "£18–£28", stores: ["The Works", "Waterstones", "Amazon UK"] },
+        { id: 112, cat: "Books & Stories", name: "How Things Work: Cutaway Machines Book", price: "£14–£20", stores: ["Waterstones", "Science Museum Shop", "Amazon UK"] },
+        { id: 113, cat: "Books & Stories", name: "Wildlife & Woodland Tracker's Pocket Handbook", price: "£9–£14", stores: ["Waterstones", "National Trust Shop", "Amazon UK"] },
+        { id: 114, cat: "Books & Stories", name: "100 Science Experiments to Try at Home", price: "£10–£15", stores: ["The Works", "Waterstones", "Amazon UK"] },
+        { id: 115, cat: "Books & Stories", name: "Book-Lover's Reading Light & Bookmark Set", price: "£10–£15", stores: ["Waterstones", "Amazon UK", "John Lewis"] },
+        { id: 116, cat: "Books & Stories", name: "Illustrated Solar System & Constellations Atlas", price: "£14–£20", stores: ["Waterstones", "Science Museum Shop", "Amazon UK"] },
+        { id: 117, cat: "Books & Stories", name: "Tales of Pirates, Explorers & Lost Treasure", price: "£10–£15", stores: ["The Works", "Waterstones", "Amazon UK"] },
+        { id: 118, cat: "Books & Stories", name: "Secret Lockable Diary with Invisible Ink Pen", price: "£10–£15", stores: ["The Works", "Argos", "Amazon UK"] },
+        { id: 119, cat: "Books & Stories", name: "Animal Kingdom 500-Photo Encyclopaedia", price: "£12–£18", stores: ["The Works", "Waterstones", "Amazon UK"] },
+        { id: 120, cat: "Books & Stories", name: "Step-by-Step How to Draw Cartoons & Dragons", price: "£8–£12", stores: ["The Works", "Waterstones", "Amazon UK"] },
 
         /* 6. Plush & Cozy (24) */
-        { id: 121, cat: "Plush & Cozy", name: "Giant Velvet Rudolph Plush Companion" },
-        { id: 122, cat: "Plush & Cozy", name: "Arctic Polar Bear & Cub Snuggle Set" },
-        { id: 123, cat: "Plush & Cozy", name: "Starlight Galaxy Ceiling Projector Lamp" },
-        { id: 124, cat: "Plush & Cozy", name: "Sherpa Fleece Festive Hoodie Blanket" },
-        { id: 125, cat: "Plush & Cozy", name: "Weighted Cozy Husky Bedtime Plush" },
-        { id: 126, cat: "Plush & Cozy", name: "Indoor Fairy-Light Reading Teepee Tent" },
-        { id: 127, cat: "Plush & Cozy", name: "Snowy Owl Soft Toy with Hoot Sound" },
-        { id: 128, cat: "Plush & Cozy", name: "Personalised Reindeer Hot Water Bottle" },
-        { id: 129, cat: "Plush & Cozy", name: "Emperor Penguin & Chick Plush Duo" },
-        { id: 130, cat: "Plush & Cozy", name: "Glow-in-the-Dark Star & Moon Duvet Set" },
-        { id: 131, cat: "Plush & Cozy", name: "Fluffy Arctic Fox Bedtime Cushion" },
-        { id: 132, cat: "Plush & Cozy", name: "Cosy Reindeer Slippers with Memory Foam" },
-        { id: 133, cat: "Plush & Cozy", name: "Giant 1-Metre Teddy Bear in Knitted Scarf" },
-        { id: 134, cat: "Plush & Cozy", name: "Colour-Changing Cloud Nightlight Lamp" },
-        { id: 135, cat: "Plush & Cozy", name: "Warmable Lavender Highland Cow Plush" },
-        { id: 136, cat: "Plush & Cozy", name: "Tartan Christmas Eve Pyjama & Sock Gift Box" },
-        { id: 137, cat: "Plush & Cozy", name: "Soft Velour Beanbag Lounger Chair" },
-        { id: 138, cat: "Plush & Cozy", name: "Festive Hot Chocolate Mug & Marshmallow Set" },
-        { id: 139, cat: "Plush & Cozy", name: "Sleepy Red Panda Plush with Heartbeat" },
-        { id: 140, cat: "Plush & Cozy", name: "Canopy Bed Net with Twinkling Star Lights" },
-        { id: 141, cat: "Plush & Cozy", name: "Plush Gingerbread Man Sofa Cushion" },
-        { id: 142, cat: "Plush & Cozy", name: "Snowman Hand-Warmer & Mittens Set" },
-        { id: 143, cat: "Plush & Cozy", name: "Velvet Storytelling Hand-Puppet Theatre Set" },
-        { id: 144, cat: "Plush & Cozy", name: "Golden Retriever Puppy Plush in Basket" },
+        { id: 121, cat: "Plush & Cozy", name: "Giant Velvet Rudolph Plush Companion", price: "£22–£35", stores: ["Argos", "Smyths Toys", "John Lewis"] },
+        { id: 122, cat: "Plush & Cozy", name: "Arctic Polar Bear & Cub Snuggle Set", price: "£18–£28", stores: ["John Lewis", "Smyths Toys", "Amazon UK"] },
+        { id: 123, cat: "Plush & Cozy", name: "Starlight Galaxy Ceiling Projector Lamp", price: "£18–£28", stores: ["Amazon UK", "Argos", "Smyths Toys"] },
+        { id: 124, cat: "Plush & Cozy", name: "Sherpa Fleece Festive Hoodie Blanket", price: "£16–£24", stores: ["Argos", "Next", "Amazon UK"] },
+        { id: 125, cat: "Plush & Cozy", name: "Weighted Cozy Husky Bedtime Plush", price: "£22–£32", stores: ["Amazon UK", "Smyths Toys", "Argos"] },
+        { id: 126, cat: "Plush & Cozy", name: "Indoor Fairy-Light Reading Teepee Tent", price: "£35–£55", stores: ["Argos", "John Lewis", "Amazon UK"] },
+        { id: 127, cat: "Plush & Cozy", name: "Snowy Owl Soft Toy with Hoot Sound", price: "£15–£22", stores: ["John Lewis", "Smyths Toys", "Amazon UK"] },
+        { id: 128, cat: "Plush & Cozy", name: "Personalised Reindeer Hot Water Bottle", price: "£14–£20", stores: ["Next", "John Lewis", "Amazon UK"] },
+        { id: 129, cat: "Plush & Cozy", name: "Emperor Penguin & Chick Plush Duo", price: "£16–£24", stores: ["Smyths Toys", "John Lewis", "Amazon UK"] },
+        { id: 130, cat: "Plush & Cozy", name: "Glow-in-the-Dark Star & Moon Duvet Set", price: "£18–£28", stores: ["Argos", "Next", "Dunelm"] },
+        { id: 131, cat: "Plush & Cozy", name: "Fluffy Arctic Fox Bedtime Cushion", price: "£14–£20", stores: ["Dunelm", "Next", "Amazon UK"] },
+        { id: 132, cat: "Plush & Cozy", name: "Cosy Reindeer Slippers with Memory Foam", price: "£12–£18", stores: ["Next", "Marks & Spencer", "Argos"] },
+        { id: 133, cat: "Plush & Cozy", name: "Giant 1-Metre Teddy Bear in Knitted Scarf", price: "£30–£48", stores: ["Smyths Toys", "Argos", "Hamleys"] },
+        { id: 134, cat: "Plush & Cozy", name: "Colour-Changing Cloud Nightlight Lamp", price: "£14–£20", stores: ["Argos", "John Lewis", "Amazon UK"] },
+        { id: 135, cat: "Plush & Cozy", name: "Warmable Lavender Highland Cow Plush", price: "£18–£25", stores: ["Amazon UK", "John Lewis", "Boots"] },
+        { id: 136, cat: "Plush & Cozy", name: "Tartan Christmas Eve Pyjama & Sock Gift Box", price: "£16–£24", stores: ["Next", "Marks & Spencer", "Argos"] },
+        { id: 137, cat: "Plush & Cozy", name: "Soft Velour Beanbag Lounger Chair", price: "£35–£55", stores: ["Argos", "Dunelm", "Amazon UK"] },
+        { id: 138, cat: "Plush & Cozy", name: "Festive Hot Chocolate Mug & Marshmallow Set", price: "£10–£15", stores: ["Marks & Spencer", "Next", "Boots"] },
+        { id: 139, cat: "Plush & Cozy", name: "Sleepy Red Panda Plush with Heartbeat", price: "£20–£28", stores: ["Amazon UK", "Smyths Toys", "John Lewis"] },
+        { id: 140, cat: "Plush & Cozy", name: "Canopy Bed Net with Twinkling Star Lights", price: "£20–£30", stores: ["Amazon UK", "Argos", "Dunelm"] },
+        { id: 141, cat: "Plush & Cozy", name: "Plush Gingerbread Man Sofa Cushion", price: "£12–£18", stores: ["Dunelm", "Next", "Marks & Spencer"] },
+        { id: 142, cat: "Plush & Cozy", name: "Snowman Hand-Warmer & Mittens Set", price: "£10–£15", stores: ["Next", "Marks & Spencer", "Amazon UK"] },
+        { id: 143, cat: "Plush & Cozy", name: "Velvet Storytelling Hand-Puppet Theatre Set", price: "£20–£30", stores: ["John Lewis", "Amazon UK", "The Entertainer"] },
+        { id: 144, cat: "Plush & Cozy", name: "Golden Retriever Puppy Plush in Basket", price: "£18–£26", stores: ["Smyths Toys", "John Lewis", "Argos"] },
 
         /* 7. Music & Stage (24) */
-        { id: 145, cat: "Music & Stage", name: "61-Key Light-Up Learning Keyboard" },
-        { id: 146, cat: "Music & Stage", name: "Junior Acoustic Guitar & Plectrum Pack" },
-        { id: 147, cat: "Music & Stage", name: "Mini DJ Mixer Deck with Sound Pads" },
-        { id: 148, cat: "Music & Stage", name: "Wireless Karaoke Microphone & Speaker" },
-        { id: 149, cat: "Music & Stage", name: "Roll-Up Electronic Practice Drum Pad" },
-        { id: 150, cat: "Music & Stage", name: "Grand Magician's 75-Trick Top Hat Set" },
-        { id: 151, cat: "Music & Stage", name: "Wooden Ukulele with Tuner & Songbook" },
-        { id: 152, cat: "Music & Stage", name: "Stop-Motion Animation Movie Studio" },
-        { id: 153, cat: "Music & Stage", name: "Giant Floor Piano Dance Mat" },
-        { id: 154, cat: "Music & Stage", name: "Junior Electric Guitar & Mini Amp" },
-        { id: 155, cat: "Music & Stage", name: "Handbell 8-Note Rainbow Musical Set" },
-        { id: 156, cat: "Music & Stage", name: "Ventriloquist Puppet & Comedy Script Kit" },
-        { id: 157, cat: "Music & Stage", name: "Kalimba Thumb Piano in Carved Mahogany" },
-        { id: 158, cat: "Music & Stage", name: "Juggling Balls, Diabolo & Circus Skills Box" },
-        { id: 159, cat: "Music & Stage", name: "Tabletop Disco Light & Bluetooth Speaker" },
-        { id: 160, cat: "Music & Stage", name: "Harmonica & Tin Whistle Folk Music Pack" },
-        { id: 161, cat: "Music & Stage", name: "Wooden Percussion Box (Tambourine & Maracas)" },
-        { id: 162, cat: "Music & Stage", name: "Junior Violin with Bow & Rosin Case" },
-        { id: 163, cat: "Music & Stage", name: "Green-Screen Movie Maker & Clapperboard" },
-        { id: 164, cat: "Music & Stage", name: "Bongo Drums & Rhythm Book Set" },
-        { id: 165, cat: "Music & Stage", name: "Shadow-Puppet Theatre & Fairy-Tale Cutouts" },
-        { id: 166, cat: "Music & Stage", name: "Voice-Changer Megaphone with Sound FX" },
-        { id: 167, cat: "Music & Stage", name: "Glockenspiel Xylophone with 20 Song Cards" },
-        { id: 168, cat: "Music & Stage", name: "Director's Dress-Up & Theatre Prop Trunk" },
+        { id: 145, cat: "Music & Stage", name: "61-Key Light-Up Learning Keyboard", price: "£45–£70", stores: ["Argos", "Smyths Toys", "Gear4music"] },
+        { id: 146, cat: "Music & Stage", name: "Junior Acoustic Guitar & Plectrum Pack", price: "£30–£48", stores: ["Argos", "Gear4music", "Amazon UK"] },
+        { id: 147, cat: "Music & Stage", name: "Mini DJ Mixer Deck with Sound Pads", price: "£35–£55", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 148, cat: "Music & Stage", name: "Wireless Karaoke Microphone & Speaker", price: "£18–£28", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 149, cat: "Music & Stage", name: "Roll-Up Electronic Practice Drum Pad", price: "£25–£38", stores: ["Amazon UK", "Argos", "Gear4music"] },
+        { id: 150, cat: "Music & Stage", name: "Grand Magician's 75-Trick Top Hat Set", price: "£20–£30", stores: ["Argos", "Hamleys", "The Entertainer"] },
+        { id: 151, cat: "Music & Stage", name: "Wooden Ukulele with Tuner & Songbook", price: "£22–£34", stores: ["Gear4music", "John Lewis", "Amazon UK"] },
+        { id: 152, cat: "Music & Stage", name: "Stop-Motion Animation Movie Studio", price: "£25–£38", stores: ["Amazon UK", "Argos", "Smyths Toys"] },
+        { id: 153, cat: "Music & Stage", name: "Giant Floor Piano Dance Mat", price: "£22–£32", stores: ["Argos", "Smyths Toys", "John Lewis"] },
+        { id: 154, cat: "Music & Stage", name: "Junior Electric Guitar & Mini Amp", price: "£55–£85", stores: ["Gear4music", "Argos", "Amazon UK"] },
+        { id: 155, cat: "Music & Stage", name: "Handbell 8-Note Rainbow Musical Set", price: "£16–£24", stores: ["Amazon UK", "John Lewis", "Gear4music"] },
+        { id: 156, cat: "Music & Stage", name: "Ventriloquist Puppet & Comedy Script Kit", price: "£18–£26", stores: ["Amazon UK", "Hamleys"] },
+        { id: 157, cat: "Music & Stage", name: "Kalimba Thumb Piano in Carved Mahogany", price: "£15–£22", stores: ["Amazon UK", "Gear4music"] },
+        { id: 158, cat: "Music & Stage", name: "Juggling Balls, Diabolo & Circus Skills Box", price: "£16–£24", stores: ["Amazon UK", "The Entertainer", "John Lewis"] },
+        { id: 159, cat: "Music & Stage", name: "Tabletop Disco Light & Bluetooth Speaker", price: "£18–£28", stores: ["Argos", "Smyths Toys", "Amazon UK"] },
+        { id: 160, cat: "Music & Stage", name: "Harmonica & Tin Whistle Folk Music Pack", price: "£12–£18", stores: ["Gear4music", "Amazon UK"] },
+        { id: 161, cat: "Music & Stage", name: "Wooden Percussion Box (Tambourine & Maracas)", price: "£18–£26", stores: ["John Lewis", "Argos", "Amazon UK"] },
+        { id: 162, cat: "Music & Stage", name: "Junior Violin with Bow & Rosin Case", price: "£38–£58", stores: ["Gear4music", "Amazon UK"] },
+        { id: 163, cat: "Music & Stage", name: "Green-Screen Movie Maker & Clapperboard", price: "£22–£32", stores: ["Amazon UK", "Argos"] },
+        { id: 164, cat: "Music & Stage", name: "Bongo Drums & Rhythm Book Set", price: "£24–£35", stores: ["Gear4music", "Amazon UK", "Argos"] },
+        { id: 165, cat: "Music & Stage", name: "Shadow-Puppet Theatre & Fairy-Tale Cutouts", price: "£16–£24", stores: ["John Lewis", "Amazon UK"] },
+        { id: 166, cat: "Music & Stage", name: "Voice-Changer Megaphone with Sound FX", price: "£14–£20", stores: ["Argos", "Smyths Toys", "The Entertainer"] },
+        { id: 167, cat: "Music & Stage", name: "Glockenspiel Xylophone with 20 Song Cards", price: "£18–£26", stores: ["John Lewis", "Gear4music", "Amazon UK"] },
+        { id: 168, cat: "Music & Stage", name: "Director's Dress-Up & Theatre Prop Trunk", price: "£25–£38", stores: ["Argos", "John Lewis", "Smyths Toys"] },
 
         /* 8. Build & Models (24) */
-        { id: 169, cat: "Build & Models", name: "North Pole Express Electric Train Set" },
-        { id: 170, cat: "Build & Models", name: "1500-Piece Medieval Castle Brick Kit" },
-        { id: 171, cat: "Build & Models", name: "Eco-Timber Treehouse Architecture Kit" },
-        { id: 172, cat: "Build & Models", name: "100-Piece Magnetic Tiles Crystal Fortress" },
-        { id: 173, cat: "Build & Models", name: "Real Junior Carpenter's Steel Tool Box" },
-        { id: 174, cat: "Build & Models", name: "Die-Cast Classic Steam Locomotive Model" },
-        { id: 175, cat: "Build & Models", name: "Wooden Mechanical Clockwork Airship" },
-        { id: 176, cat: "Build & Models", name: "Customisable Slot-Car Grand Prix Track" },
-        { id: 177, cat: "Build & Models", name: "80-Piece Wooden Railway & Bridge Table Set" },
-        { id: 178, cat: "Build & Models", name: "Space Shuttle & Launchpad Brick Model" },
-        { id: 179, cat: "Build & Models", name: "Meccano-Style Metal Crane & Truck Builder" },
-        { id: 180, cat: "Build & Models", name: "Miniature Santa's Workshop LED Book-Nook" },
-        { id: 181, cat: "Build & Models", name: "Build-Your-Own Wooden Birdhouse & Paint Kit" },
-        { id: 182, cat: "Build & Models", name: "Pirate Galleon Tall-Ship Model Kit" },
-        { id: 183, cat: "Build & Models", name: "Working V8 Engine Transparent Model Kit" },
-        { id: 184, cat: "Build & Models", name: "120-Piece Wooden Kapla Architecture Planks" },
-        { id: 185, cat: "Build & Models", name: "Dinosaur Skeleton 3D Wooden Puzzle Trio" },
-        { id: 186, cat: "Build & Models", name: "Remote-Control Tower Crane Construction Set" },
-        { id: 187, cat: "Build & Models", name: "1:18 Scale Classic Red Sports Car Model" },
-        { id: 188, cat: "Build & Models", name: "Solar Lighthouse & Harbour Diorama Kit" },
-        { id: 189, cat: "Build & Models", name: "Cardboard Fort & Castle Den Builder Clips" },
-        { id: 190, cat: "Build & Models", name: "Clockwork Wooden Orrery Solar System" },
-        { id: 191, cat: "Build & Models", name: "Fire Station & Rescue Helicopter Brick Set" },
-        { id: 192, cat: "Build & Models", name: "Master Architect Bridge & Tower Engineering Set" }
+        { id: 169, cat: "Build & Models", name: "North Pole Express Electric Train Set", price: "£45–£75", stores: ["Argos", "Smyths Toys", "Hornby"] },
+        { id: 170, cat: "Build & Models", name: "1500-Piece Medieval Castle Brick Kit", price: "£55–£85", stores: ["Amazon UK", "Argos", "Smyths Toys"] },
+        { id: 171, cat: "Build & Models", name: "Eco-Timber Treehouse Architecture Kit", price: "£32–£48", stores: ["John Lewis", "Amazon UK"] },
+        { id: 172, cat: "Build & Models", name: "100-Piece Magnetic Tiles Crystal Fortress", price: "£35–£55", stores: ["Argos", "Smyths Toys", "John Lewis"] },
+        { id: 173, cat: "Build & Models", name: "Real Junior Carpenter's Steel Tool Box", price: "£22–£32", stores: ["Amazon UK", "John Lewis", "Argos"] },
+        { id: 174, cat: "Build & Models", name: "Die-Cast Classic Steam Locomotive Model", price: "£20–£32", stores: ["Hornby", "Amazon UK", "The Entertainer"] },
+        { id: 175, cat: "Build & Models", name: "Wooden Mechanical Clockwork Airship", price: "£25–£38", stores: ["Amazon UK", "Science Museum Shop"] },
+        { id: 176, cat: "Build & Models", name: "Customisable Slot-Car Grand Prix Track", price: "£45–£70", stores: ["Argos", "Smyths Toys", "Scalextric"] },
+        { id: 177, cat: "Build & Models", name: "80-Piece Wooden Railway & Bridge Table Set", price: "£38–£58", stores: ["Argos", "John Lewis", "Smyths Toys"] },
+        { id: 178, cat: "Build & Models", name: "Space Shuttle & Launchpad Brick Model", price: "£35–£55", stores: ["LEGO Store", "Argos", "Smyths Toys"] },
+        { id: 179, cat: "Build & Models", name: "Meccano-Style Metal Crane & Truck Builder", price: "£24–£35", stores: ["The Entertainer", "Argos", "Smyths Toys"] },
+        { id: 180, cat: "Build & Models", name: "Miniature Santa's Workshop LED Book-Nook", price: "£28–£42", stores: ["Amazon UK", "Hobbycraft"] },
+        { id: 181, cat: "Build & Models", name: "Build-Your-Own Wooden Birdhouse & Paint Kit", price: "£14–£20", stores: ["Baker Ross", "Hobbycraft", "Amazon UK"] },
+        { id: 182, cat: "Build & Models", name: "Pirate Galleon Tall-Ship Model Kit", price: "£25–£38", stores: ["Amazon UK", "Hobbycraft"] },
+        { id: 183, cat: "Build & Models", name: "Working V8 Engine Transparent Model Kit", price: "£32–£45", stores: ["Amazon UK", "Science Museum Shop", "Argos"] },
+        { id: 184, cat: "Build & Models", name: "120-Piece Wooden Kapla Architecture Planks", price: "£30–£42", stores: ["John Lewis", "Amazon UK"] },
+        { id: 185, cat: "Build & Models", name: "Dinosaur Skeleton 3D Wooden Puzzle Trio", price: "£14–£20", stores: ["The Works", "Natural History Museum Shop", "Amazon UK"] },
+        { id: 186, cat: "Build & Models", name: "Remote-Control Tower Crane Construction Set", price: "£30–£45", stores: ["Smyths Toys", "Argos", "The Entertainer"] },
+        { id: 187, cat: "Build & Models", name: "1:18 Scale Classic Red Sports Car Model", price: "£22–£34", stores: ["Smyths Toys", "The Entertainer", "Amazon UK"] },
+        { id: 188, cat: "Build & Models", name: "Solar Lighthouse & Harbour Diorama Kit", price: "£22–£32", stores: ["Amazon UK", "Hobbycraft"] },
+        { id: 189, cat: "Build & Models", name: "Cardboard Fort & Castle Den Builder Clips", price: "£20–£30", stores: ["Amazon UK", "John Lewis"] },
+        { id: 190, cat: "Build & Models", name: "Clockwork Wooden Orrery Solar System", price: "£28–£42", stores: ["Science Museum Shop", "Amazon UK"] },
+        { id: 191, cat: "Build & Models", name: "Fire Station & Rescue Helicopter Brick Set", price: "£35–£50", stores: ["LEGO Store", "Argos", "Smyths Toys"] },
+        { id: 192, cat: "Build & Models", name: "Master Architect Bridge & Tower Engineering Set", price: "£28–£40", stores: ["John Lewis", "Amazon UK"] }
       ];
+
+      /* =========================================================
+         BESPOKE ILLUSTRATED TOY VISUAL GENERATOR (192 UNIQUE CARDS)
+         ========================================================= */
+      const CAT_PALETTES = {
+        "Creative & Arts": { bg1: "#FFF1F2", bg2: "#FFE4E6", accent: "#BE123C", sub: "#FB7185", badge: "🎨" },
+        "STEM & Gadgets": { bg1: "#EFF6FF", bg2: "#DBEAFE", accent: "#1D4ED8", sub: "#60A5FA", badge: "🔬" },
+        "Active & Wheels": { bg1: "#ECFDF5", bg2: "#D1FAE5", accent: "#047857", sub: "#34D399", badge: "🚲" },
+        "Games & Puzzles": { bg1: "#FFFBEB", bg2: "#FEF3C7", accent: "#B45309", sub: "#FBBF24", badge: "🎲" },
+        "Books & Stories": { bg1: "#F5F3FF", bg2: "#EDE9FE", accent: "#6D28D9", sub: "#A78BFA", badge: "📚" },
+        "Plush & Cozy": { bg1: "#FDF2F8", bg2: "#FCE7F3", accent: "#9D174D", sub: "#F472B6", badge: "🧸" },
+        "Music & Stage": { bg1: "#EEF2FF", bg2: "#E0E7FF", accent: "#4338CA", sub: "#818CF8", badge: "🎸" },
+        "Build & Models": { bg1: "#FFF7ED", bg2: "#FFEDD5", accent: "#C2410C", sub: "#FB923C", badge: "🚂" }
+      };
+
+      function getToyGlyphAndGraphic(toy) {
+        const n = toy.name.toLowerCase();
+        if (n.includes("telescope") || n.includes("planetarium")) return { icon: "🔭", shape: "telescope" };
+        if (n.includes("train") || n.includes("railway") || n.includes("locomotive")) return { icon: "🚂", shape: "train" };
+        if (n.includes("bike") || n.includes("scooter") || n.includes("kart")) return { icon: "🚲", shape: "bike" };
+        if (n.includes("guitar") || n.includes("ukulele") || n.includes("violin")) return { icon: "🎸", shape: "music" };
+        if (n.includes("keyboard") || n.includes("piano") || n.includes("drum") || n.includes("dj")) return { icon: "🎹", shape: "music" };
+        if (n.includes("robot") || n.includes("rover") || n.includes("drone")) return { icon: "🤖", shape: "robot" };
+        if (n.includes("microscope") || n.includes("chemistry") || n.includes("crystal")) return { icon: "🔬", shape: "science" };
+        if (n.includes("easel") || n.includes("paint") || n.includes("watercolour") || n.includes("canvas")) return { icon: "🎨", shape: "art" };
+        if (n.includes("chess") || n.includes("board game") || n.includes("jigsaw") || n.includes("puzzle")) return { icon: "♟️", shape: "game" };
+        if (n.includes("book") || n.includes("atlas") || n.includes("encyclopaedia") || n.includes("tales") || n.includes("diary")) return { icon: "📖", shape: "book" };
+        if (n.includes("bear") || n.includes("rudolph") || n.includes("plush") || n.includes("husky") || n.includes("penguin") || n.includes("puppy")) return { icon: "🧸", shape: "plush" };
+        if (n.includes("castle") || n.includes("brick") || n.includes("tiles") || n.includes("treehouse")) return { icon: "🏰", shape: "castle" };
+        if (n.includes("football") || n.includes("basketball") || n.includes("cricket") || n.includes("boxing")) return { icon: "⚽", shape: "sport" };
+        if (n.includes("camera")) return { icon: "📸", shape: "science" };
+        if (n.includes("globe")) return { icon: "🌍", shape: "science" };
+        const pal = CAT_PALETTES[toy.cat] || { badge: "🎁" };
+        return { icon: pal.badge, shape: "gift" };
+      }
+
+      function buildToyIllustrationSVG(toy) {
+        const pal = CAT_PALETTES[toy.cat] || { bg1: "#FFF8E6", bg2: "#FDE68A", accent: "#8B0000", sub: "#D4AF37", badge: "🎁" };
+        const g = getToyGlyphAndGraphic(toy);
+
+        return (
+          '<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + toy.name.replace(/"/g, "&quot;") + '">' +
+            "<defs>" +
+              '<linearGradient id="bg_' + toy.id + '" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="' + pal.bg1 + '"/>' +
+                '<stop offset="100%" stop-color="' + pal.bg2 + '"/>' +
+              "</linearGradient>" +
+            "</defs>" +
+            '<rect width="260" height="140" fill="url(#bg_' + toy.id + ')"/>' +
+            '<circle cx="34" cy="26" r="22" fill="' + pal.sub + '" opacity="0.22"/>' +
+            '<circle cx="228" cy="116" r="32" fill="' + pal.accent + '" opacity="0.14"/>' +
+            '<path d="M0 116 Q 65 102 130 116 T 260 116 L 260 140 L 0 140 Z" fill="#FFFFFF" opacity="0.72"/>' +
+            '<circle cx="130" cy="66" r="44" fill="#FFFFFF" stroke="' + pal.accent + '" stroke-width="3"/>' +
+            '<circle cx="130" cy="66" r="37" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+            '<text x="130" y="81" font-size="44" text-anchor="middle">' + g.icon + "</text>" +
+            '<text x="26" y="34" font-size="14" fill="#D4AF37">✦</text>' +
+            '<text x="232" y="32" font-size="13" fill="' + pal.accent + '" opacity="0.65">❄</text>' +
+          "</svg>"
+        );
+      }
+
+      /* =========================================================
+         SECRET PARENT SHOPPING LIST & ISO A4 GENERATOR
+         ========================================================= */
+      function lookupToyShoppingInfo(wishName) {
+        const clean = (wishName || "").trim();
+        const found = TOY_LIBRARY.find((t) => t.name.toLowerCase() === clean.toLowerCase());
+        if (found) {
+          return {
+            name: found.name,
+            price: found.price,
+            stores: found.stores
+          };
+        }
+        return {
+          name: clean,
+          price: "Check UK Store",
+          stores: ["Amazon UK", "Argos", "Smyths Toys"]
+        };
+      }
+
+      function buildStoreSearchUrl(storeName, toyName) {
+        const q = encodeURIComponent(toyName);
+        const s = storeName.toLowerCase();
+        if (s.includes("argos")) return "https://www.argos.co.uk/search/" + q + "/";
+        if (s.includes("smyths")) return "https://www.smythstoys.com/uk/en-gb/search/?text=" + q;
+        if (s.includes("john lewis")) return "https://www.johnlewis.com/search?search-term=" + q;
+        if (s.includes("entertainer")) return "https://www.thetoyshop.com/search/?text=" + q;
+        if (s.includes("waterstones")) return "https://www.waterstones.com/books/search/term/" + q;
+        if (s.includes("decathlon")) return "https://www.decathlon.co.uk/search?Ntt=" + q;
+        if (s.includes("hobbycraft")) return "https://www.hobbycraft.co.uk/search/?q=" + q;
+        if (s.includes("halfords")) return "https://www.halfords.com/search?q=" + q;
+        return "https://www.amazon.co.uk/s?k=" + q;
+      }
+
+      function estimateMidPrice(priceStr) {
+        const nums = (priceStr || "").match(/\d+/g);
+        if (!nums || nums.length === 0) return 0;
+        if (nums.length === 1) return Number(nums[0]);
+        return Math.round((Number(nums[0]) + Number(nums[1])) / 2);
+      }
+
+      function renderParentShoppingList() {
+        const tbody = document.getElementById("parentShoppingTableBody");
+        const budgetBadge = document.getElementById("parentBudgetBadge");
+        if (!tbody) return;
+
+        const wishlist = safeGet(STORAGE_KEYS.wishlist, [
+          "Stargazing Refractor Telescope",
+          "North Pole Express Electric Train Set"
+        ]);
+
+        tbody.innerHTML = "";
+        let totalEst = 0;
+
+        if (wishlist.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="4" style="text-align:center; color:#6B5B53; padding:14px;">No toys on the wishlist yet. Once your child adds toys in the Toy Library, prices and UK store links appear here automatically.</td></tr>';
+          if (budgetBadge) budgetBadge.textContent = "Est. Total: £0";
+          return;
+        }
+
+        wishlist.forEach((wish, idx) => {
+          const info = lookupToyShoppingInfo(wish);
+          totalEst += estimateMidPrice(info.price);
+
+          const tr = document.createElement("tr");
+          const storeLinksHtml = info.stores
+            .map(
+              (st) =>
+                '<a class="retailer-pill" href="' +
+                buildStoreSearchUrl(st, info.name) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                st +
+                " ↗</a>"
+            )
+            .join("");
+
+          tr.innerHTML =
+            "<td><strong>" + (idx + 1) + "</strong></td>" +
+            "<td><strong>" + info.name + "</strong></td>" +
+            '<td style="white-space:nowrap; color:#164A32; font-weight:bold;">' + info.price + "</td>" +
+            "<td>" + storeLinksHtml + "</td>";
+
+          tbody.appendChild(tr);
+        });
+
+        if (budgetBadge) {
+          budgetBadge.textContent = "Est. Mid-Total: ~£" + totalEst + " (" + wishlist.length + " items)";
+        }
+      }
+
+      function drawParentShoppingListA4() {
+        const canvas = document.getElementById("parentShoppingCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        const W = 1240;
+        const H = 1754;
+        canvas.width = W;
+        canvas.height = H;
+
+        const childName = (
+          (document.getElementById("childNameInput") && document.getElementById("childNameInput").value) ||
+          "Our Child"
+        ).trim();
+
+        const wishlist = safeGet(STORAGE_KEYS.wishlist, [
+          "Stargazing Refractor Telescope",
+          "North Pole Express Electric Train Set"
+        ]);
+
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = "#164A32";
+        ctx.lineWidth = 12;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(62, 62, W - 124, H - 124);
+
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "bold 22px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("TOP SECRET • NORTH POLE PARENT FULFILLMENT SHEET", W / 2, 128);
+
+        ctx.fillStyle = "#164A32";
+        ctx.font = "bold 44px Georgia, serif";
+        ctx.fillText("SANTA'S SHOPPING & PRICE GUIDE", W / 2, 184);
+
+        ctx.fillStyle = "#241914";
+        ctx.font = "italic 26px Georgia, serif";
+        ctx.fillText("Prepared for: " + childName + "'s Christmas Wishlist", W / 2, 228);
+
+        /* Table Header */
+        const tableX = 95;
+        const tableW = W - 190;
+        let y = 268;
+
+        ctx.fillStyle = "#164A32";
+        ctx.fillRect(tableX, y, tableW, 54);
+        ctx.fillStyle = "#FFFDF7";
+        ctx.font = "bold 21px Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Done", tableX + 18, y + 34);
+        ctx.fillText("Toy / Gift Item", tableX + 98, y + 34);
+        ctx.fillText("Est. UK Price", tableX + 615, y + 34);
+        ctx.fillText("Where to Buy (UK)", tableX + 785, y + 34);
+
+        y += 54;
+        let totalEst = 0;
+
+        if (wishlist.length === 0) {
+          ctx.fillStyle = "#6B5B53";
+          ctx.font = "24px Georgia, serif";
+          ctx.fillText("No toys selected in the Toy Library yet.", tableX + 20, y + 55);
+        } else {
+          wishlist.forEach((wish, idx) => {
+            const info = lookupToyShoppingInfo(wish);
+            totalEst += estimateMidPrice(info.price);
+            const rowH = 108;
+
+            ctx.fillStyle = idx % 2 === 0 ? "#FFFFFF" : "#FAF4E6";
+            ctx.fillRect(tableX, y, tableW, rowH);
+            ctx.strokeStyle = "#D8C7A8";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(tableX, y, tableW, rowH);
+
+            /* Checkbox */
+            ctx.strokeStyle = "#164A32";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(tableX + 24, y + 36, 34, 34);
+
+            /* Toy Name (wrap up to 2 lines) */
+            ctx.fillStyle = "#241914";
+            ctx.font = "bold 21px Georgia, serif";
+            const words = info.name.split(" ");
+            let l1 = "";
+            let l2 = "";
+            words.forEach((w) => {
+              if ((l1 + " " + w).trim().length <= 34 && !l2) {
+                l1 = (l1 + " " + w).trim();
+              } else {
+                l2 = (l2 + " " + w).trim();
+              }
+            });
+            ctx.fillText((idx + 1) + ". " + l1, tableX + 98, l2 ? y + 46 : y + 60);
+            if (l2) {
+              ctx.fillText(l2, tableX + 124, y + 76);
+            }
+
+            /* Price */
+            ctx.fillStyle = "#8B0000";
+            ctx.font = "bold 21px Georgia, serif";
+            ctx.fillText(info.price, tableX + 615, y + 60);
+
+            /* Retailers */
+            ctx.fillStyle = "#164A32";
+            ctx.font = "19px Georgia, serif";
+            ctx.fillText(info.stores.join(", "), tableX + 785, y + 60);
+
+            y += rowH;
+          });
+        }
+
+        /* Summary Box */
+        const sumY = Math.max(y + 36, 1450);
+        ctx.fillStyle = "#FFF8E6";
+        ctx.fillRect(tableX, sumY, tableW, 110);
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(tableX, sumY, tableW, 110);
+
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "bold 26px Georgia, serif";
+        ctx.fillText(
+          "Total Items: " + wishlist.length + "   •   Estimated Mid-Range Budget: ~£" + totalEst,
+          tableX + 28,
+          sumY + 46
+        );
+
+        ctx.fillStyle = "#241914";
+        ctx.font = "italic 20px Georgia, serif";
+        ctx.fillText(
+          "Tip: Prices are approximate UK RRP guides; check Argos, Smyths, Amazon UK & John Lewis for seasonal offers.",
+          tableX + 28,
+          sumY + 84
+        );
+
+        ctx.fillStyle = "#6B5B53";
+        ctx.font = "18px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("North Pole Express • Parent Edition • Keep Hidden From Little Elves!", W / 2, H - 86);
+      }
 
       function initToyLibrary() {
         const grid = document.getElementById("toyGrid");
@@ -2443,12 +2911,25 @@
         const addCustomBtn = document.getElementById("addCustomToyBtn");
         const sendBtn = document.getElementById("sendWishesToLetterBtn");
         const badge = document.getElementById("toyCountBadge");
+
+        const previewBackdrop = document.getElementById("toyPreviewBackdrop");
+        const closePreviewBtn = document.getElementById("closeToyPreviewBtn");
+        const previewCatBadge = document.getElementById("toyPreviewCatBadge");
+        const previewArtBox = document.getElementById("toyPreviewArtBox");
+        const previewTitle = document.getElementById("toyPreviewTitle");
+        const previewDesc = document.getElementById("toyPreviewDesc");
+        const previewToggleBtn = document.getElementById("toyPreviewToggleWishBtn");
+
+        const dlParentBtn = document.getElementById("downloadParentListBtn");
+        const printParentBtn = document.getElementById("printParentListBtn");
+
         if (!grid) return;
 
         let wishlist = safeGet(STORAGE_KEYS.wishlist, [
           "Stargazing Refractor Telescope",
           "North Pole Express Electric Train Set"
         ]);
+        let previewToy = null;
 
         function toggleWish(name) {
           const idx = wishlist.indexOf(name);
@@ -2465,6 +2946,53 @@
           playSleighBells();
           renderWishlist();
           renderToys();
+          renderParentShoppingList();
+          if (previewToy && previewToy.name === name) {
+            updatePreviewWishButton(name);
+          }
+        }
+
+        function updatePreviewWishButton(name) {
+          if (!previewToggleBtn) return;
+          const isSel = wishlist.includes(name);
+          previewToggleBtn.classList.toggle("completed", isSel);
+          previewToggleBtn.textContent = isSel ? "✓ On My Santa Wishlist" : "+ Add to My Santa Wishlist";
+        }
+
+        function openToyPreview(toy) {
+          previewToy = toy;
+          if (previewCatBadge) previewCatBadge.textContent = toy.cat + " • Toy #" + toy.id;
+          if (previewArtBox) previewArtBox.innerHTML = buildToyIllustrationSVG(toy);
+          if (previewTitle) previewTitle.textContent = toy.name;
+          if (previewDesc) {
+            previewDesc.textContent =
+              "Handcrafted in Santa's " +
+              toy.cat +
+              " workshop bay! Tap the button below to add or remove this gift on your Santa Wishlist.";
+          }
+          updatePreviewWishButton(toy.name);
+          if (previewBackdrop) {
+            previewBackdrop.classList.add("open");
+            document.body.classList.add("modal-open");
+          }
+          playSleighBells();
+        }
+
+        function closeToyPreview() {
+          if (previewBackdrop) previewBackdrop.classList.remove("open");
+          document.body.classList.remove("modal-open");
+        }
+
+        if (closePreviewBtn) closePreviewBtn.onclick = closeToyPreview;
+        if (previewBackdrop) {
+          previewBackdrop.onclick = (e) => {
+            if (e.target === previewBackdrop) closeToyPreview();
+          };
+        }
+        if (previewToggleBtn) {
+          previewToggleBtn.onclick = () => {
+            if (previewToy) toggleWish(previewToy.name);
+          };
         }
 
         function renderWishlist() {
@@ -2510,9 +3038,18 @@
             const selected = wishlist.includes(toy.name);
             const card = document.createElement("div");
             card.className = "toy-card" + (selected ? " selected" : "");
-            card.innerHTML =
-              '<div><div class="toy-cat">#' + toy.id + " &bull; " + toy.cat + "</div>" +
-              '<div class="toy-name">' + toy.name + "</div></div>";
+
+            const visualBox = document.createElement("div");
+            visualBox.className = "toy-visual-frame";
+            visualBox.innerHTML =
+              buildToyIllustrationSVG(toy) +
+              '<span class="toy-zoom-badge">🔍 View Toy</span>';
+            visualBox.onclick = () => openToyPreview(toy);
+
+            const infoDiv = document.createElement("div");
+            infoDiv.innerHTML =
+              '<div class="toy-cat">#' + toy.id + " &bull; " + toy.cat + "</div>" +
+              '<div class="toy-name">' + toy.name + "</div>";
 
             const btn = document.createElement("button");
             btn.type = "button";
@@ -2520,6 +3057,8 @@
             btn.textContent = selected ? "✓ On My Wishlist" : "+ Add to Wishlist";
             btn.onclick = () => toggleWish(toy.name);
 
+            card.appendChild(visualBox);
+            card.appendChild(infoDiv);
             card.appendChild(btn);
             grid.appendChild(card);
           });
@@ -2549,8 +3088,33 @@
           };
         }
 
+        if (dlParentBtn) {
+          dlParentBtn.onclick = () => {
+            drawParentShoppingListA4();
+            const canvas = document.getElementById("parentShoppingCanvas");
+            const link = document.createElement("a");
+            link.download = "North_Pole_Parent_Shopping_List_A4.png";
+            link.href = canvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          };
+        }
+
+        if (printParentBtn) {
+          printParentBtn.onclick = () => {
+            drawParentShoppingListA4();
+            document.body.classList.add("print-parent-list");
+            window.print();
+            setTimeout(() => {
+              document.body.classList.remove("print-parent-list");
+            }, 500);
+          };
+        }
+
         renderWishlist();
         renderToys();
+        renderParentShoppingList();
       }
 
       /* =========================================================
@@ -2640,7 +3204,6 @@
           if (st === 2) superBonuses++;
         }
 
-        /* Parchment Background */
         const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
         bgGrad.addColorStop(0, "#FFFDF7");
         bgGrad.addColorStop(0.5, "#FDF7E7");
@@ -2648,7 +3211,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        /* Triple Festive Frame */
         ctx.strokeStyle = "#8B0000";
         ctx.lineWidth = 14;
         ctx.strokeRect(42, 42, W - 84, H - 84);
@@ -2661,7 +3223,6 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(76, 76, W - 152, H - 152);
 
-        /* Header */
         ctx.fillStyle = "#164A32";
         ctx.font = "bold 22px Georgia, serif";
         ctx.textAlign = "center";
@@ -2675,7 +3236,6 @@
         ctx.font = "italic 30px Georgia, serif";
         ctx.fillText("Awarded to: " + rawName, W / 2, 240);
 
-        /* Summary Banner */
         ctx.fillStyle = "#164A32";
         ctx.fillRect(105, 266, W - 210, 62);
         ctx.strokeStyle = "#D4AF37";
@@ -2694,9 +3254,7 @@
           306
         );
 
-        /* 5x5 Grid for Dec 1 - Dec 25 */
         const cols = 5;
-        const rows = 5;
         const gridLeft = 105;
         const gridTop = 354;
         const gap = 16;
@@ -2711,7 +3269,6 @@
           const y = gridTop + r * (cellH + gap);
           const state = starMap[String(day)] || 0;
 
-          /* Card Fill */
           if (state === 2) {
             ctx.fillStyle = "#ECFDF3";
           } else if (state === 1) {
@@ -2721,12 +3278,10 @@
           }
           ctx.fillRect(x, y, cellW, cellH);
 
-          /* Card Border */
           ctx.strokeStyle = state === 2 ? "#164A32" : state === 1 ? "#D4AF37" : "#D6C3A3";
           ctx.lineWidth = state > 0 ? 4 : 2;
           ctx.strokeRect(x, y, cellW, cellH);
 
-          /* Day Header Pill */
           ctx.fillStyle = state === 2 ? "#164A32" : "#8B0000";
           ctx.fillRect(x, y, cellW, 38);
 
@@ -2735,7 +3290,6 @@
           ctx.textAlign = "center";
           ctx.fillText("DEC " + day, x + cellW / 2, y + 26);
 
-          /* Drawn Star Graphic */
           const starCx = x + cellW / 2;
           const starCy = y + 95;
           if (state === 2) {
@@ -2747,7 +3301,6 @@
             drawStarShape(ctx, starCx, starCy, 5, 32, 14, "#F5EFE2", "#C9B89A");
           }
 
-          /* Goal Text (2 short lines) */
           ctx.fillStyle = "#241914";
           ctx.font = "bold 15px Georgia, serif";
           const goalWords = BEDTIME_GOALS[idx].split(" ");
@@ -2759,7 +3312,6 @@
             ctx.fillText(line2, x + cellW / 2, y + 175);
           }
 
-          /* Status Footer */
           ctx.fillStyle = state === 2 ? "#164A32" : state === 1 ? "#9E7B16" : "#8A7B70";
           ctx.font = "italic 14px Georgia, serif";
           ctx.fillText(
@@ -2769,7 +3321,6 @@
           );
         }
 
-        /* Footer & Official Seal */
         const footerY = 1545;
         ctx.textAlign = "left";
         ctx.fillStyle = "#164A32";
@@ -2790,7 +3341,6 @@
         ctx.font = "20px Georgia, serif";
         ctx.fillText("1 Reindeer Lane, North Pole • H0H 0H0", 110, footerY + 94);
 
-        /* Wax Seal */
         const sealX = W - 210;
         const sealY = 1585;
         ctx.fillStyle = "#8B0000";
@@ -3054,7 +3604,6 @@
         const maxTextW = W - 270;
         let y = 340;
 
-        /* Auto-scale body typography if a child selects up to 10 long toys */
         const totalChars = (childDeed + childWishes + childExtra).length;
         const isLongLetter = totalChars > 260;
         const bodyFontSize = isLongLetter ? 25 : 28;
@@ -3197,7 +3746,7 @@
 
         if (printBtn) {
           printBtn.onclick = () => {
-            document.body.classList.remove("print-star-chart");
+            document.body.classList.remove("print-star-chart", "print-parent-list");
             drawSantaLetter();
             window.print();
           };
