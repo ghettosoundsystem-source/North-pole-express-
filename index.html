@@ -355,7 +355,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .brand-title h2 {
@@ -375,7 +375,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .pill-badge {
@@ -400,6 +400,80 @@
 
     .btn-mini:active {
       transform: scale(0.97);
+    }
+
+    /* =========================================================
+       NORTH POLE DAILY AUDIO GREETINGS & WORKSHOP ELVES BAR
+       ========================================================= */
+    .elf-radio-bar {
+      background: linear-gradient(135deg, rgba(92, 6, 12, 0.95), rgba(139, 0, 0, 0.95));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .elf-radio-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .speaker-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold-dark));
+      border: 2px solid #FFFDF7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseSpeaking {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246, 220, 122, 0.7); }
+      50% { transform: scale(1.09); box-shadow: 0 0 0 8px rgba(246, 220, 122, 0); }
+    }
+
+    .speaker-avatar.speaking {
+      animation: pulseSpeaking 1s infinite;
+    }
+
+    .elf-cast-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-cast {
+      background: linear-gradient(180deg, #FFFDF7 0%, #F6E6BD 100%);
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-cast.daily-featured {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #1D1204;
+      border-color: #FFFDF7;
+    }
+
+    .btn-cast:active {
+      transform: scale(0.96);
     }
 
     /* Customer Account Setup, Family Sync & Secret Parent Shopping List Drawer */
@@ -522,6 +596,12 @@
 
     .retailer-pill:hover {
       background: var(--gold-light);
+    }
+
+    .parent-export-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
     }
 
     .nav-tabs {
@@ -650,7 +730,7 @@
     }
 
     /* =========================================================
-       FESTIVE ANIMATED ADVENT POP-UP & TOY PREVIEW MODALS
+       FESTIVE ANIMATED ADVENT POP-UP WINDOW
        ========================================================= */
     @keyframes modalBackdropFade {
       from { opacity: 0; }
@@ -872,7 +952,7 @@
       animation: floatSparkle 1.15s ease-out forwards;
     }
 
-    /* TAB 2: 192-ITEM VISUAL TOY LIBRARY */
+    /* TAB 2: 192-ITEM TOY LIBRARY (CLEAN, FAST & NO PRICES SHOWN TO KIDS) */
     .toy-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -920,8 +1000,8 @@
     .toy-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      max-height: 620px;
+      gap: 10px;
+      max-height: 540px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -929,13 +1009,13 @@
     .toy-card {
       background: #FFF;
       border: 1.5px solid #E2D2B7;
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 3px 10px rgba(36, 25, 20, 0.08);
+      box-shadow: 0 3px 10px rgba(36, 25, 20, 0.06);
     }
 
     .toy-card.selected {
@@ -943,40 +1023,8 @@
       background: #F1FAF5;
     }
 
-    .toy-visual-frame {
-      position: relative;
-      width: 100%;
-      height: 124px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(158, 123, 22, 0.35);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .toy-visual-frame svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .toy-zoom-badge {
-      position: absolute;
-      bottom: 6px;
-      right: 6px;
-      background: rgba(255, 253, 247, 0.92);
-      color: var(--ink);
-      border: 1px solid var(--gold-dark);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 0.68rem;
-      font-weight: bold;
-    }
-
     .toy-cat {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--crimson);
@@ -984,11 +1032,11 @@
     }
 
     .toy-name {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: bold;
       color: var(--ink);
-      line-height: 1.25;
-      margin-top: 2px;
+      line-height: 1.28;
+      margin-top: 3px;
     }
 
     .btn-wish-toggle {
@@ -1180,7 +1228,8 @@
         grid-template-columns: 1fr;
       }
       .account-grid,
-      .sync-flex {
+      .sync-flex,
+      .parent-export-btns {
         grid-template-columns: 1fr;
       }
     }
@@ -1260,13 +1309,13 @@
       <div class="grotto-crest">North Pole Official Pass</div>
       <h1 id="grottoHeading">North Pole Express</h1>
       <p class="grotto-subtitle">
-        Step through the Grotto Doors for your family's 24-Day Advent Calendar, 192-Item Illustrated Toy Library, Printable Bedtime Star Chart, and ISO A4 Reply Letter from Santa.
+        Step through the Grotto Doors for a new spoken daily greeting from Santa &amp; the Workshop Elves every time you open the app, plus the 24-Day Advent Calendar, 192-Item Toy Library, and ISO A4 Santa Reply Letter.
       </p>
 
       <div class="grotto-features">
-        <div class="grotto-feat">🎄 24-Day Interactive Advent</div>
-        <div class="grotto-feat">🧸 192 Illustrated Toys</div>
-        <div class="grotto-feat">⭐ Printable A4 Star Chart</div>
+        <div class="grotto-feat">🎅 Daily Santa &amp; Elf Greetings</div>
+        <div class="grotto-feat">🎄 24-Day Audio Advent</div>
+        <div class="grotto-feat">🧸 192 Workshop Toys</div>
         <div class="grotto-feat">📜 A4 Santa Reply Letter</div>
       </div>
 
@@ -1306,7 +1355,7 @@
   </div>
 
   <!-- =========================================================
-       FESTIVE ANIMATED ADVENT POP-UP WINDOW
+       FESTIVE ANIMATED ADVENT POP-UP WINDOW (WITH ELF VOICE)
        ========================================================= -->
   <div id="adventModalBackdrop" class="advent-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adventModalTitle">
     <div id="adventModalCard" class="advent-modal-card">
@@ -1314,7 +1363,7 @@
       <div id="adventSparkleLayer" class="sparkle-burst-layer" aria-hidden="true"></div>
       <button type="button" id="closeAdventModalBtn" class="advent-modal-close" aria-label="Close Advent Window">✕</button>
 
-      <div id="adventModalBadge" class="advent-modal-badge">December 1 &bull; Workshop Dispatch</div>
+      <div id="adventModalBadge" class="advent-modal-badge">December 1 &bull; Head Elf Bernard Dispatch</div>
       <div id="adventModalEmblem" class="advent-modal-emblem">🛷</div>
       <h3 id="adventModalTitle" class="advent-modal-title">The Sleigh Polishing Crew</h3>
       <p id="adventModalStory" class="advent-modal-story"></p>
@@ -1322,29 +1371,12 @@
 
       <div class="advent-modal-actions">
         <button type="button" id="replayAdventSoundBtn" class="btn-modal-chime">
-          🔔 Replay Chime
+          🗣️ Listen to Elf Dispatch
         </button>
         <button type="button" id="completeAdventQuestBtn" class="btn-modal-done">
           ⭐ Complete Quest
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       TOY VISUAL ZOOM PREVIEW MODAL (FOR CHILDREN)
-       ========================================================= -->
-  <div id="toyPreviewBackdrop" class="advent-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="toyPreviewTitle">
-    <div class="advent-modal-card" style="max-width:440px;">
-      <div class="advent-modal-ribbon" aria-hidden="true"></div>
-      <button type="button" id="closeToyPreviewBtn" class="advent-modal-close" aria-label="Close Toy Preview">✕</button>
-      <div id="toyPreviewCatBadge" class="advent-modal-badge">Workshop Department</div>
-      <div id="toyPreviewArtBox" style="width:100%; height:200px; border-radius:16px; overflow:hidden; border:2px solid var(--gold); margin-bottom:12px;"></div>
-      <h3 id="toyPreviewTitle" class="advent-modal-title" style="font-size:1.32rem;">Toy Name</h3>
-      <p id="toyPreviewDesc" class="advent-modal-story" style="font-size:0.9rem; margin-bottom:14px;"></p>
-      <button type="button" id="toyPreviewToggleWishBtn" class="btn-modal-done" style="width:100%;">
-        + Add to My Santa Wishlist
-      </button>
     </div>
   </div>
 
@@ -1355,17 +1387,40 @@
     <header class="topbar">
       <div class="brand-title">
         <h2>🚂 North Pole Express</h2>
-        <p>Official Workshop Dispatch &bull; 1 Reindeer Lane, North Pole, H0H 0H0</p>
+        <p id="workshopDateLine">Official Workshop Dispatch &bull; 1 Reindeer Lane, North Pole, H0H 0H0</p>
       </div>
       <div class="topbar-controls">
         <span id="activePassBadge" class="pill-badge">Locked</span>
         <button type="button" id="accountBtn" class="btn-mini">🔑 Parent Hub &amp; List</button>
-        <button type="button" id="bellToggleBtn" class="btn-mini">🔔 Sleigh Bells: On</button>
-        <button type="button" id="lockGrottoBtn" class="btn-mini">🔒 Lock Doors</button>
+        <button type="button" id="voiceToggleBtn" class="btn-mini">🗣️ Voices: On</button>
+        <button type="button" id="bellToggleBtn" class="btn-mini">🔔 Bells: On</button>
+        <button type="button" id="lockGrottoBtn" class="btn-mini">🔒 Lock</button>
       </div>
     </header>
 
-    <!-- PAID CUSTOMER ACCOUNT, FAMILY SYNC & SECRET PARENT SHOPPING LIST -->
+    <!-- LIVE DAILY AUDIO GREETINGS & WORKSHOP ELVES RADIO BAR -->
+    <div class="elf-radio-bar" role="region" aria-label="North Pole Live Audio Greetings">
+      <div class="elf-radio-status">
+        <div id="speakerAvatar" class="speaker-avatar" aria-hidden="true">🎅</div>
+        <div>
+          <strong id="speakerNameLabel" style="color:#F6DC7A; font-size:0.9rem;">North Pole Daily Broadcast</strong>
+          <div id="speakerSubtitleLabel" style="font-size:0.8rem; color:#FFFDF7; opacity:0.92;">
+            Preparing today's live greeting from Santa &amp; the Workshop Elves...
+          </div>
+        </div>
+      </div>
+
+      <div class="elf-cast-buttons">
+        <button type="button" id="replayDailyBroadcastBtn" class="btn-cast daily-featured">📻 Today's Greeting</button>
+        <button type="button" id="greetSantaBtn" class="btn-cast">🎅 Santa</button>
+        <button type="button" id="greetBernardBtn" class="btn-cast">🧝 Bernard</button>
+        <button type="button" id="greetTinkBtn" class="btn-cast">🧸 Tink</button>
+        <button type="button" id="greetPipBtn" class="btn-cast">🦌 Pip</button>
+        <button type="button" id="stopSpeechBtn" class="btn-cast" style="background:#8B0000; color:#FFF;">⏹️ Stop</button>
+      </div>
+    </div>
+
+    <!-- PAID CUSTOMER ACCOUNT, FAMILY SYNC & SECRET PARENT SHOPPING LIST DRAWER -->
     <div id="accountPanel" role="region" aria-label="Parent Hub, Shopping List, and Account Credentials">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
@@ -1381,7 +1436,7 @@
           <div>
             <strong style="color:#0D2E1E; font-size:0.98rem;">🛍️ Secret Parent Shopping &amp; Price Guide (Adults Only)</strong>
             <div style="font-size:0.8rem; color:#5A4B42;">
-              Auto-syncs with your child's Santa Wishlist. Includes estimated UK retail prices, direct UK store links, and an ISO A4 printable shopping checklist.
+              Auto-syncs with your child's Santa Wishlist. Includes estimated UK retail prices, direct UK store links, and downloadable A4 / CSV lists.
             </div>
           </div>
           <span id="parentBudgetBadge" class="pill-badge" style="background:#164A32; color:#F6DC7A;">
@@ -1403,12 +1458,15 @@
           </table>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="parent-export-btns">
+          <button type="button" id="downloadParentCsvBtn" class="btn-secondary" style="margin-bottom:0; background:#241914;">
+            📊 Download CSV Spreadsheet
+          </button>
           <button type="button" id="downloadParentListBtn" class="btn-secondary" style="margin-bottom:0;">
-            ⬇️ Download Parent Shopping List (A4 PNG)
+            ⬇️ Download A4 Checklist (PNG)
           </button>
           <button type="button" id="printParentListBtn" class="btn-primary" style="margin-bottom:0;">
-            🖨️ Print Parent Shopping List (A4)
+            🖨️ Print Shopping List (A4)
           </button>
         </div>
         <canvas id="parentShoppingCanvas" width="1240" height="1754" style="display:none;" aria-hidden="true"></canvas>
@@ -1455,7 +1513,7 @@
       <div class="panel-header">
         <div>
           <h3>24-Day North Pole Advent Calendar</h3>
-          <p>Tap any door from December 1 to 24 to open an animated Workshop Dispatch &amp; Kindness Quest.</p>
+          <p>Tap any door from December 1 to 24 to hear Head Elf Bernard read today's Workshop Dispatch &amp; Kindness Quest.</p>
         </div>
         <button type="button" id="resetAdventBtn" class="btn-mini" style="background:#164A32; color:#FFF;">Reset Doors</button>
       </div>
@@ -1463,12 +1521,12 @@
       <div id="adventGrid" class="advent-grid"></div>
     </section>
 
-    <!-- TAB 2: 192-ITEM VISUAL TOY LIBRARY -->
+    <!-- TAB 2: 192-ITEM TOY LIBRARY (NO PRICES SHOWN TO CHILDREN) -->
     <section id="toysTab" class="tab-panel">
       <div class="panel-header">
         <div>
-          <h3>Santa's 192-Item Illustrated Toy Library</h3>
-          <p>Tap any toy picture to inspect it up close, and pick up to 10 favourites for Santa's Letter (no prices shown to kids).</p>
+          <h3>Santa's 192-Item Toy Library</h3>
+          <p>Pick up to 10 favourites for Santa's Letter — Toymaker Tink will cheer each gift onto the workshop scroll!</p>
         </div>
         <span id="toyCountBadge" class="pill-badge" style="background:#8B0000; color:#FFF;">192 Workshop Toys</span>
       </div>
@@ -1510,7 +1568,7 @@
       <div class="panel-header">
         <div>
           <h3>December 1–25 Bedtime &amp; Kindness Star Chart</h3>
-          <p>Tap each evening to award a Golden Star ⭐ or Super Elf Bonus 🌟, then download or print your A4 Chart.</p>
+          <p>Tap each evening to award a Golden Star ⭐ or Super Elf Bonus 🌟 with spoken elf praise.</p>
         </div>
         <button type="button" id="resetStarsBtn" class="btn-mini" style="background:#8B0000; color:#FFF;">Clear Stars</button>
       </div>
@@ -1561,7 +1619,7 @@
       <div class="panel-header">
         <div>
           <h3>Official ISO A4 Reply Letter from Santa Claus</h3>
-          <p>Personalised with your child's name, hometown, Golden Stars, and Toy Wishlist — ready for A4 printing.</p>
+          <p>Hear Santa read your personalised letter aloud in his North Pole voice, or download and print in ISO A4.</p>
         </div>
       </div>
 
@@ -1600,6 +1658,10 @@
           <button type="button" id="generateLetterBtn" class="btn-primary">
             ✨ Send Up the Chimney &amp; Update A4 Letter
           </button>
+
+          <button type="button" id="readSantaLetterVoiceBtn" class="btn-secondary" style="background:#0D2E1E;">
+            🎅 Listen to Santa Read His Letter Aloud
+          </button>
         </div>
 
         <div class="a4-preview-wrap">
@@ -1630,7 +1692,8 @@
         wishlist: "npe_toy_wishlist_v2",
         stars: "npe_bedtime_stars_v2",
         letter: "npe_santa_letter_v2",
-        bells: "npe_sleigh_bells_v2"
+        bells: "npe_sleigh_bells_v2",
+        voices: "npe_spoken_voices_v1"
       };
 
       const DEV_PASSWORD = "SANTA-DEV-2026";
@@ -1649,6 +1712,481 @@
           window.localStorage.setItem(key, JSON.stringify(val));
         } catch (err) {
           /* Ignore storage errors */
+        }
+      }
+
+      /* =========================================================
+         DAILY ROTATING GREETINGS (25 DISTINCT DECEMBER SCRIPTS)
+         ========================================================= */
+      const DAILY_GREETINGS = [
+        {
+          day: 1,
+          elf: "BERNARD",
+          elfLine: "Happy December 1st! Head Elf Bernard here—we just unlocked the main workshop doors and lit the giant peppermint boiler!",
+          santaLine: "Ho! Ho! Ho! Happy December 1st, {name}! Today is the very first day of our Christmas countdown. Open Door 1 on your Advent Calendar!"
+        },
+        {
+          day: 2,
+          elf: "PIP",
+          elfLine: "December 2nd report from Stable Elf Pip! Rudolph just polished his glowing red nose so bright it lit up the whole snowy runway!",
+          santaLine: "Ho! Ho! Ho! Good day {name}! Rudolph sends a big reindeer wink to {town}, and I am watching your Golden Stars shine!"
+        },
+        {
+          day: 3,
+          elf: "TINK",
+          elfLine: "Toymaker Tink checking in on December 3rd! Mrs. Claus just pulled warm gingerbread maps out of the kitchen oven!",
+          santaLine: "Ho! Ho! Ho! Welcome back {name}! Have you been helping out at home today? Every kind deed lights up my Golden Ledger!"
+        },
+        {
+          day: 4,
+          elf: "BERNARD",
+          elfLine: "December 4th workshop update from Bernard! Our miniature steam trains are getting shiny coats of crimson and gold paint!",
+          santaLine: "Ho! Ho! Ho! Hello {name}! All aboard the North Pole Express—let's check your toy wishlist and bedtime stars!"
+        },
+        {
+          day: 5,
+          elf: "PIP",
+          elfLine: "December 5th in the reindeer stables! Dasher and Dancer just finished their crunchy carrots and warm cinnamon oats!",
+          santaLine: "Ho! Ho! Ho! Merry December 5th, {name}! The reindeer are training hard for their big flight over {town}!"
+        },
+        {
+          day: 6,
+          elf: "TINK",
+          elfLine: "Tink here on December 6th! We aligned the rooftop brass telescope with the North Star so Santa has a crystal-clear flight path!",
+          santaLine: "Ho! Ho! Ho! Greetings {name}! Look up at the night sky tonight—my sleigh bells are already tuning up for Christmas!"
+        },
+        {
+          day: 7,
+          elf: "BERNARD",
+          elfLine: "December 7th dispatch from Bernard! Ten thousand spools of scarlet ribbon and gold wax seals just arrived at the wrapping station!",
+          santaLine: "Ho! Ho! Ho! Welcome back {name}! My elves are wrapping up wonderful surprises—keep collecting those bedtime stars!"
+        },
+        {
+          day: 8,
+          elf: "PIP",
+          elfLine: "Snow-globe weather alert on December 8th from Pip! Fat, fluffy snowflakes are drifting across Evergreen Square!",
+          santaLine: "Ho! Ho! Ho! Happy December 8th, {name}! Stay warm and cosy, and remember to share a smile with your family today!"
+        },
+        {
+          day: 9,
+          elf: "TINK",
+          elfLine: "December 9th in the clockwork room! Toymaker Tink here—we are winding up brass music boxes and pocket compasses!",
+          santaLine: "Ho! Ho! Ho! Hello {name}! Every tick of the North Pole clock brings Christmas Eve closer. I am very proud of you!"
+        },
+        {
+          day: 10,
+          elf: "BERNARD",
+          elfLine: "December 10th post-office alert from Bernard! Forty thousand letters just got stamped with the official North Pole postmark!",
+          santaLine: "Ho! Ho! Ho! Welcome {name}! Have you checked your Toy Library wishes today? My elves are ready to build!"
+        },
+        {
+          day: 11,
+          elf: "PIP",
+          elfLine: "December 11th flight drill from Pip! Prancer and Vixen just nailed a silent rooftop landing on our snowy practice chimneys!",
+          santaLine: "Ho! Ho! Ho! Good day {name}! Our sleigh team is practising quiet landings so we never wake a single sleeper in {town}!"
+        },
+        {
+          day: 12,
+          elf: "TINK",
+          elfLine: "Halfway to Christmas on December 12th! Tink here—Santa just called a hot cocoa and marshmallow break for every elf!",
+          santaLine: "Ho! Ho! Ho! Happy December 12th, {name}! We are halfway through our Advent countdown—keep up your brilliant bedtime routine!"
+        },
+        {
+          day: 13,
+          elf: "BERNARD",
+          elfLine: "December 13th test-track report from Bernard! Remote-control buggies and wooden racers are zooming around Bay 7!",
+          santaLine: "Ho! Ho! Ho! Welcome aboard {name}! The toy testing benches are roaring with excitement today at the North Pole!"
+        },
+        {
+          day: 14,
+          elf: "PIP",
+          elfLine: "December 14th jingle-bell tuning from Pip! Every silver bell on Rudolph's harness now rings in perfect Christmas harmony!",
+          santaLine: "Ho! Ho! Ho! Merry December 14th, {name}! Listen closely to those sleigh bells—I see {stars} Golden Stars beside your name!"
+        },
+        {
+          day: 15,
+          elf: "BERNARD",
+          elfLine: "December 15th inspection day! Bernard here—Santa just put on his half-moon spectacles to read the Golden Star Ledger!",
+          santaLine: "Ho! Ho! Ho! Hello {name}! I have my reading glasses on and I am checking your wonderful progress on the Nice List!"
+        },
+        {
+          day: 16,
+          elf: "TINK",
+          elfLine: "December 16th down by Frosty Lagoon! Tink here—the polar bears carved a sparkling ice castle under the Northern Lights!",
+          santaLine: "Ho! Ho! Ho! Greetings {name}! The Northern Lights are dancing green and gold over the workshop tonight!"
+        },
+        {
+          day: 17,
+          elf: "BERNARD",
+          elfLine: "December 17th sewing update from Bernard! Mrs. Claus stitched a magic expansion seam into Santa's velvet toy sack!",
+          santaLine: "Ho! Ho! Ho! Welcome back {name}! My velvet sack is ready to carry every parcel safely across the midnight sky!"
+        },
+        {
+          day: 18,
+          elf: "PIP",
+          elfLine: "December 18th night-flight report from Pip! Comet and Cupid left a trail of golden stardust across the Arctic sky!",
+          santaLine: "Ho! Ho! Ho! Happy December 18th, {name}! Only one week until Christmas Day—keep shining bright!"
+        },
+        {
+          day: 19,
+          elf: "TINK",
+          elfLine: "December 19th in the bookbindery! Tink here—fresh adventure storybooks with gold-embossed covers are rolling off the press!",
+          santaLine: "Ho! Ho! Ho! Hello {name}! Make sure you enjoy a cosy bedtime story tonight—reading makes the magic grow!"
+        },
+        {
+          day: 20,
+          elf: "PIP",
+          elfLine: "December 20th speed-run alert from Pip! Donner and Blitzen just set a new Arctic record pulling a full practice sleigh!",
+          santaLine: "Ho! Ho! Ho! Merry December 20th, {name}! Donner and Blitzen are lightning-fast and ready for {town}!"
+        },
+        {
+          day: 21,
+          elf: "BERNARD",
+          elfLine: "December 21st Winter Solstice! Bernard here—we just lit golden lanterns all the way down Reindeer Lane!",
+          santaLine: "Ho! Ho! Ho! Welcome {name}! On the longest winter night, our North Pole lanterns shine extra warm for you!"
+        },
+        {
+          day: 22,
+          elf: "TINK",
+          elfLine: "December 22nd parcel-tagging alert from Tink! Every gift now wears a gold-bordered tag written in neat workshop ink!",
+          santaLine: "Ho! Ho! Ho! Hello {name}! Your official reply letter is ready on my desk—check Tab 4 to read or print it!"
+        },
+        {
+          day: 23,
+          elf: "BERNARD",
+          elfLine: "December 23rd loading countdown! Bernard here—elves are lined up from the workshop doors to load the sleigh row by row!",
+          santaLine: "Ho! Ho! Ho! Only one more sleep until Christmas Eve, {name}! Tidy your room tonight so Santa has a clear path!"
+        },
+        {
+          day: 24,
+          elf: "PIP",
+          elfLine: "IT'S CHRISTMAS EVE! Pip here—all nine reindeer are harnessed, Rudolph's nose is blazing, and the sleigh bells are ringing!",
+          santaLine: "Ho! Ho! Ho! Merry Christmas Eve, {name}! Tonight I take off for {town}! Leave a treat for Rudolph and go to sleep early!"
+        },
+        {
+          day: 25,
+          elf: "BERNARD",
+          elfLine: "MERRY CHRISTMAS DAY from Bernard, Tink, Pip, and every elf at the North Pole! Mission accomplished!",
+          santaLine: "Ho! Ho! Ho! Merry Christmas, {name}! Thank you for filling the world with kindness and joy this year!"
+        }
+      ];
+
+      /* =========================================================
+         SPOKEN VOICE ENGINE — SANTA CLAUS & WORKSHOP ELVES
+         ========================================================= */
+      let voicesEnabled = safeGet(STORAGE_KEYS.voices, true);
+      let cachedVoices = [];
+      let speechSequenceId = 0;
+      let pendingArrivalGreeting = false;
+
+      function loadSystemVoices() {
+        if (!("speechSynthesis" in window)) return;
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+
+      if ("speechSynthesis" in window) {
+        loadSystemVoices();
+        window.speechSynthesis.onvoiceschanged = loadSystemVoices;
+      }
+
+      function pickPreferredVoice(preferMale) {
+        if (!cachedVoices.length) loadSystemVoices();
+        const enVoices = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        const pool = enVoices.length ? enVoices : cachedVoices;
+        if (!pool.length) return null;
+
+        if (preferMale) {
+          const maleMatch = pool.find((v) =>
+            /daniel|george|arthur|oliver|james|male|david|thomas|guy/i.test(v.name)
+          );
+          if (maleMatch) return maleMatch;
+        } else {
+          const femaleMatch = pool.find((v) =>
+            /serena|kate|stephanie|victoria|samantha|female|hazel|libby|sonia|amy/i.test(v.name)
+          );
+          if (femaleMatch) return femaleMatch;
+        }
+        return pool[0];
+      }
+
+      function setIntercomBanner(icon, title, line, isSpeaking) {
+        const av = document.getElementById("speakerAvatar");
+        const nameEl = document.getElementById("speakerNameLabel");
+        const subEl = document.getElementById("speakerSubtitleLabel");
+        if (av) {
+          av.textContent = icon;
+          av.classList.toggle("speaking", Boolean(isSpeaking));
+        }
+        if (nameEl) nameEl.textContent = title;
+        if (subEl) subEl.textContent = line;
+      }
+
+      function stopNorthPoleVoice() {
+        speechSequenceId++;
+        pendingArrivalGreeting = false;
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (err) {
+            /* Ignore */
+          }
+        }
+        const av = document.getElementById("speakerAvatar");
+        if (av) av.classList.remove("speaking");
+      }
+
+      const CHARACTER_PROFILES = {
+        SANTA: {
+          icon: "🎅",
+          label: "Santa Claus • Main Study",
+          pitch: 0.72,
+          rate: 0.88,
+          preferMale: true
+        },
+        BERNARD: {
+          icon: "🧝",
+          label: "Head Elf Bernard • Workshop Foreman",
+          pitch: 1.32,
+          rate: 1.06,
+          preferMale: false
+        },
+        TINK: {
+          icon: "🧸",
+          label: "Toymaker Tink • Bay 1 Toy Bench",
+          pitch: 1.56,
+          rate: 1.12,
+          preferMale: false
+        },
+        PIP: {
+          icon: "🦌",
+          label: "Stable Elf Pip • Reindeer Hangar",
+          pitch: 1.66,
+          rate: 1.15,
+          preferMale: false
+        }
+      };
+
+      function speakNorthPole(characterKey, text, onComplete) {
+        const prof = CHARACTER_PROFILES[characterKey] || CHARACTER_PROFILES.SANTA;
+        setIntercomBanner(prof.icon, prof.label, '"' + text + '"', voicesEnabled);
+
+        if (!voicesEnabled || !("speechSynthesis" in window)) {
+          playSleighBells();
+          if (typeof onComplete === "function") onComplete();
+          return;
+        }
+
+        const seqId = ++speechSequenceId;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          const v = pickPreferredVoice(prof.preferMale);
+          if (v) utter.voice = v;
+          utter.pitch = prof.pitch;
+          utter.rate = prof.rate;
+          utter.volume = 1.0;
+
+          let started = false;
+          utter.onstart = () => {
+            started = true;
+            pendingArrivalGreeting = false;
+            setIntercomBanner(prof.icon, prof.label, '"' + text + '"', true);
+          };
+          utter.onend = () => {
+            if (seqId !== speechSequenceId) return;
+            setIntercomBanner(prof.icon, prof.label, '"' + text + '"', false);
+            if (typeof onComplete === "function") onComplete();
+          };
+          utter.onerror = () => {
+            if (seqId !== speechSequenceId) return;
+            setIntercomBanner(prof.icon, prof.label, '"' + text + '"', false);
+          };
+
+          window.speechSynthesis.speak(utter);
+
+          /* If browser autoplay policy blocks speech before first tap, mark for first interaction */
+          setTimeout(() => {
+            if (!started && seqId === speechSequenceId && !window.speechSynthesis.speaking) {
+              pendingArrivalGreeting = true;
+              setIntercomBanner(
+                prof.icon,
+                prof.label + " (Tap anywhere or Today's Greeting to hear)",
+                '"' + text + '"',
+                false
+              );
+            }
+          }, 420);
+        } catch (err) {
+          playSleighBells();
+        }
+      }
+
+      function getCurrentChildName() {
+        const n1 = document.getElementById("childNameInput");
+        const n2 = document.getElementById("starChartChildNameInput");
+        const val = (n1 && n1.value.trim()) || (n2 && n2.value.trim());
+        return val || "my friend";
+      }
+
+      function getCurrentTownName() {
+        const t1 = document.getElementById("childTownInput");
+        const val = t1 && t1.value.trim();
+        return val || "your hometown";
+      }
+
+      function getTodayDailyGreetingScript() {
+        const now = new Date();
+        const month = now.getMonth(); // 11 = December
+        const dateNum = now.getDate();
+        const name = getCurrentChildName();
+        const town = getCurrentTownName();
+        const starMap = safeGet(STORAGE_KEYS.stars, {});
+        const stars = Object.values(starMap).filter((v) => v > 0).length;
+
+        let entry;
+        if (month === 11 && dateNum >= 1 && dateNum <= 25) {
+          entry = DAILY_GREETINGS[dateNum - 1];
+        } else {
+          /* Outside Dec 1-25, rotate smoothly by day-of-month across the 25 scripts */
+          const idx = (dateNum - 1) % DAILY_GREETINGS.length;
+          entry = DAILY_GREETINGS[idx];
+        }
+
+        const replaceTokens = (str) =>
+          str
+            .replace(/\{name\}/g, name)
+            .replace(/\{town\}/g, town)
+            .replace(/\{stars\}/g, String(stars));
+
+        const dateLabel = now.toLocaleDateString("en-GB", {
+          weekday: "long",
+          day: "numeric",
+          month: "long"
+        });
+
+        return {
+          dateLabel,
+          elf: entry.elf,
+          elfLine: replaceTokens(entry.elfLine),
+          santaLine: replaceTokens(entry.santaLine)
+        };
+      }
+
+      function playDailyArrivalBroadcast(withChime) {
+        const script = getTodayDailyGreetingScript();
+        const dateLineEl = document.getElementById("workshopDateLine");
+        if (dateLineEl) {
+          dateLineEl.textContent =
+            "North Pole Live • " + script.dateLabel + " • 1 Reindeer Lane, H0H 0H0";
+        }
+
+        if (withChime) playSleighBells();
+
+        /* First the Elf of the Day speaks, then Santa Claus follows warmly */
+        speakNorthPole(script.elf, script.elfLine, () => {
+          setTimeout(() => {
+            speakNorthPole("SANTA", script.santaLine);
+          }, 260);
+        });
+      }
+
+      function initElfCastGreetings() {
+        const voiceBtn = document.getElementById("voiceToggleBtn");
+        const replayDailyBtn = document.getElementById("replayDailyBroadcastBtn");
+        const santaBtn = document.getElementById("greetSantaBtn");
+        const bernardBtn = document.getElementById("greetBernardBtn");
+        const tinkBtn = document.getElementById("greetTinkBtn");
+        const pipBtn = document.getElementById("greetPipBtn");
+        const stopBtn = document.getElementById("stopSpeechBtn");
+
+        /* Update header date immediately */
+        const script = getTodayDailyGreetingScript();
+        const dateLineEl = document.getElementById("workshopDateLine");
+        if (dateLineEl) {
+          dateLineEl.textContent =
+            "North Pole Live • " + script.dateLabel + " • 1 Reindeer Lane, H0H 0H0";
+        }
+
+        /* Resume arrival broadcast automatically on first tap if mobile browser blocked autoplay */
+        const resumeOnFirstTap = () => {
+          if (pendingArrivalGreeting && !document.body.classList.contains("grotto-locked")) {
+            pendingArrivalGreeting = false;
+            playDailyArrivalBroadcast(true);
+          }
+        };
+        document.addEventListener("pointerdown", resumeOnFirstTap, { passive: true });
+
+        if (voiceBtn) {
+          voiceBtn.textContent = voicesEnabled ? "🗣️ Voices: On" : "🔇 Voices: Off";
+          voiceBtn.onclick = () => {
+            voicesEnabled = !voicesEnabled;
+            safeSet(STORAGE_KEYS.voices, voicesEnabled);
+            voiceBtn.textContent = voicesEnabled ? "🗣️ Voices: On" : "🔇 Voices: Off";
+            if (!voicesEnabled) {
+              stopNorthPoleVoice();
+            } else {
+              playDailyArrivalBroadcast(true);
+            }
+          };
+        }
+
+        if (replayDailyBtn) {
+          replayDailyBtn.onclick = () => {
+            playDailyArrivalBroadcast(true);
+          };
+        }
+
+        if (santaBtn) {
+          santaBtn.onclick = () => {
+            const name = getCurrentChildName();
+            const starMap = safeGet(STORAGE_KEYS.stars, {});
+            const stars = Object.values(starMap).filter((v) => v > 0).length;
+            const starMsg =
+              stars > 0
+                ? " I can see " + stars + " bright Golden Stars beside your name on the Nice List!"
+                : " Keep collecting Golden Stars on your bedtime chart!";
+            playSleighBells();
+            speakNorthPole(
+              "SANTA",
+              "Ho! Ho! Ho! Merry Christmas " + name + "! Welcome aboard the North Pole Express!" + starMsg
+            );
+          };
+        }
+
+        if (bernardBtn) {
+          bernardBtn.onclick = () => {
+            const name = getCurrentChildName();
+            speakNorthPole(
+              "BERNARD",
+              "Jingle bells " + name + "! Head Elf Bernard reporting from the main workshop! All 192 toy benches are humming at full speed!"
+            );
+          };
+        }
+
+        if (tinkBtn) {
+          tinkBtn.onclick = () => {
+            const wishlist = safeGet(STORAGE_KEYS.wishlist, []);
+            const fav = wishlist.length
+              ? " I am polishing your " + wishlist[0] + " right now!"
+              : " Pick your favourite toys in the library so I can wrap them!";
+            speakNorthPole(
+              "TINK",
+              "Hello from Toymaker Tink! Ribbon, tinsel, and peppermint glue are ready!" + fav
+            );
+          };
+        }
+
+        if (pipBtn) {
+          pipBtn.onclick = () => {
+            speakNorthPole(
+              "PIP",
+              "Stable Elf Pip here! Rudolph's red nose is glowing super bright, and Dasher and Dancer just finished their crunchy carrots!"
+            );
+          };
+        }
+
+        if (stopBtn) {
+          stopBtn.onclick = stopNorthPoleVoice;
         }
       }
 
@@ -1928,7 +2466,7 @@
         }
       }
 
-      function unlockGrotto(role, openAccountSetup, silent) {
+      function unlockGrotto(role, openAccountSetup, isAutoResume) {
         safeSet(STORAGE_KEYS.activeRole, role);
         refreshAccountPanelUI(role);
         renderParentShoppingList();
@@ -1947,10 +2485,15 @@
             overlay.style.display = "none";
           }, 1300);
         }
-        if (!silent) playSleighBells();
+
+        /* Always deliver today's rotating Elf + Santa greeting upon opening/unlocking */
+        setTimeout(() => {
+          playDailyArrivalBroadcast(!isAutoResume);
+        }, isAutoResume ? 500 : 400);
       }
 
       function lockGrotto() {
+        stopNorthPoleVoice();
         safeSet(STORAGE_KEYS.activeRole, null);
         const overlay = document.getElementById("grottoOverlay");
         const userIn = document.getElementById("memberUserInput");
@@ -2090,11 +2633,11 @@
         }
 
         if (bellBtn) {
-          bellBtn.textContent = bellsEnabled ? "🔔 Sleigh Bells: On" : "🔕 Sleigh Bells: Off";
+          bellBtn.textContent = bellsEnabled ? "🔔 Bells: On" : "🔕 Bells: Off";
           bellBtn.addEventListener("click", () => {
             bellsEnabled = !bellsEnabled;
             safeSet(STORAGE_KEYS.bells, bellsEnabled);
-            bellBtn.textContent = bellsEnabled ? "🔔 Sleigh Bells: On" : "🔕 Sleigh Bells: Off";
+            bellBtn.textContent = bellsEnabled ? "🔔 Bells: On" : "🔕 Bells: Off";
             if (bellsEnabled) playSleighBells();
           });
         }
@@ -2212,7 +2755,7 @@
       }
 
       /* =========================================================
-         24-DAY ADVENT CALENDAR WITH ANIMATED POP-UP WINDOW & SOUND
+         24-DAY ADVENT CALENDAR WITH SPOKEN ELF DISPATCH
          ========================================================= */
       const ADVENT_DAYS = [
         { day: 1, icon: "🛷", title: "The Sleigh Polishing Crew", story: "Head Elf Bernard opened the main hangar doors at dawn. Nine teams of elves are buffing the brass runners on Santa's sleigh until they gleam like mirrors.", task: "Kindness Quest: Tidy your shoes and coat neatly without being asked." },
@@ -2279,6 +2822,7 @@
         let activeDayObj = null;
 
         function closeModal() {
+          stopNorthPoleVoice();
           if (backdrop) backdrop.classList.remove("open");
           document.body.classList.remove("modal-open");
         }
@@ -2290,9 +2834,18 @@
           completeBtn.textContent = isDone ? "✓ Quest Completed!" : "⭐ Complete Quest";
         }
 
+        function speakAdventItem(item) {
+          const speaker = item.day === 24 ? "SANTA" : "BERNARD";
+          const prefix =
+            item.day === 24
+              ? "Ho! Ho! Ho! December 24th! "
+              : "December " + item.day + " Workshop Dispatch! ";
+          speakNorthPole(speaker, prefix + item.title + ". " + item.story + " " + item.task);
+        }
+
         function openAdventModal(item) {
           activeDayObj = item;
-          if (badgeEl) badgeEl.textContent = "December " + item.day + " • Workshop Dispatch";
+          if (badgeEl) badgeEl.textContent = "December " + item.day + " • Head Elf Bernard Dispatch";
           if (emblemEl) emblemEl.textContent = item.icon;
           if (titleEl) titleEl.textContent = item.title;
           if (storyEl) storyEl.textContent = item.story;
@@ -2312,6 +2865,7 @@
           }
 
           playAdventDoorFanfare();
+          setTimeout(() => speakAdventItem(item), 350);
         }
 
         function render() {
@@ -2356,7 +2910,7 @@
         if (replayBtn) {
           replayBtn.onclick = () => {
             triggerSparkleBurst();
-            playAdventDoorFanfare();
+            if (activeDayObj) speakAdventItem(activeDayObj);
           };
         }
 
@@ -2371,6 +2925,7 @@
               completedQuests.push(d);
               triggerSparkleBurst();
               playSleighBells();
+              speakNorthPole("PIP", "Hooray! Kindness quest completed! Another star shines at the North Pole!");
             }
             safeSet(STORAGE_KEYS.adventQuests, completedQuests);
             updateCompleteButtonState(d);
@@ -2393,7 +2948,7 @@
       }
 
       /* =========================================================
-         192-ITEM VISUAL TOY LIBRARY + SECRET PARENT PRICE/RETAILER GUIDE
+         192-ITEM TOY LIBRARY + SECRET PARENT PRICE & RETAILER GUIDE
          ========================================================= */
       const TOY_LIBRARY = [
         /* 1. Creative & Arts (24) */
@@ -2606,67 +3161,7 @@
       ];
 
       /* =========================================================
-         BESPOKE ILLUSTRATED TOY VISUAL GENERATOR (192 UNIQUE CARDS)
-         ========================================================= */
-      const CAT_PALETTES = {
-        "Creative & Arts": { bg1: "#FFF1F2", bg2: "#FFE4E6", accent: "#BE123C", sub: "#FB7185", badge: "🎨" },
-        "STEM & Gadgets": { bg1: "#EFF6FF", bg2: "#DBEAFE", accent: "#1D4ED8", sub: "#60A5FA", badge: "🔬" },
-        "Active & Wheels": { bg1: "#ECFDF5", bg2: "#D1FAE5", accent: "#047857", sub: "#34D399", badge: "🚲" },
-        "Games & Puzzles": { bg1: "#FFFBEB", bg2: "#FEF3C7", accent: "#B45309", sub: "#FBBF24", badge: "🎲" },
-        "Books & Stories": { bg1: "#F5F3FF", bg2: "#EDE9FE", accent: "#6D28D9", sub: "#A78BFA", badge: "📚" },
-        "Plush & Cozy": { bg1: "#FDF2F8", bg2: "#FCE7F3", accent: "#9D174D", sub: "#F472B6", badge: "🧸" },
-        "Music & Stage": { bg1: "#EEF2FF", bg2: "#E0E7FF", accent: "#4338CA", sub: "#818CF8", badge: "🎸" },
-        "Build & Models": { bg1: "#FFF7ED", bg2: "#FFEDD5", accent: "#C2410C", sub: "#FB923C", badge: "🚂" }
-      };
-
-      function getToyGlyphAndGraphic(toy) {
-        const n = toy.name.toLowerCase();
-        if (n.includes("telescope") || n.includes("planetarium")) return { icon: "🔭", shape: "telescope" };
-        if (n.includes("train") || n.includes("railway") || n.includes("locomotive")) return { icon: "🚂", shape: "train" };
-        if (n.includes("bike") || n.includes("scooter") || n.includes("kart")) return { icon: "🚲", shape: "bike" };
-        if (n.includes("guitar") || n.includes("ukulele") || n.includes("violin")) return { icon: "🎸", shape: "music" };
-        if (n.includes("keyboard") || n.includes("piano") || n.includes("drum") || n.includes("dj")) return { icon: "🎹", shape: "music" };
-        if (n.includes("robot") || n.includes("rover") || n.includes("drone")) return { icon: "🤖", shape: "robot" };
-        if (n.includes("microscope") || n.includes("chemistry") || n.includes("crystal")) return { icon: "🔬", shape: "science" };
-        if (n.includes("easel") || n.includes("paint") || n.includes("watercolour") || n.includes("canvas")) return { icon: "🎨", shape: "art" };
-        if (n.includes("chess") || n.includes("board game") || n.includes("jigsaw") || n.includes("puzzle")) return { icon: "♟️", shape: "game" };
-        if (n.includes("book") || n.includes("atlas") || n.includes("encyclopaedia") || n.includes("tales") || n.includes("diary")) return { icon: "📖", shape: "book" };
-        if (n.includes("bear") || n.includes("rudolph") || n.includes("plush") || n.includes("husky") || n.includes("penguin") || n.includes("puppy")) return { icon: "🧸", shape: "plush" };
-        if (n.includes("castle") || n.includes("brick") || n.includes("tiles") || n.includes("treehouse")) return { icon: "🏰", shape: "castle" };
-        if (n.includes("football") || n.includes("basketball") || n.includes("cricket") || n.includes("boxing")) return { icon: "⚽", shape: "sport" };
-        if (n.includes("camera")) return { icon: "📸", shape: "science" };
-        if (n.includes("globe")) return { icon: "🌍", shape: "science" };
-        const pal = CAT_PALETTES[toy.cat] || { badge: "🎁" };
-        return { icon: pal.badge, shape: "gift" };
-      }
-
-      function buildToyIllustrationSVG(toy) {
-        const pal = CAT_PALETTES[toy.cat] || { bg1: "#FFF8E6", bg2: "#FDE68A", accent: "#8B0000", sub: "#D4AF37", badge: "🎁" };
-        const g = getToyGlyphAndGraphic(toy);
-
-        return (
-          '<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + toy.name.replace(/"/g, "&quot;") + '">' +
-            "<defs>" +
-              '<linearGradient id="bg_' + toy.id + '" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="' + pal.bg1 + '"/>' +
-                '<stop offset="100%" stop-color="' + pal.bg2 + '"/>' +
-              "</linearGradient>" +
-            "</defs>" +
-            '<rect width="260" height="140" fill="url(#bg_' + toy.id + ')"/>' +
-            '<circle cx="34" cy="26" r="22" fill="' + pal.sub + '" opacity="0.22"/>' +
-            '<circle cx="228" cy="116" r="32" fill="' + pal.accent + '" opacity="0.14"/>' +
-            '<path d="M0 116 Q 65 102 130 116 T 260 116 L 260 140 L 0 140 Z" fill="#FFFFFF" opacity="0.72"/>' +
-            '<circle cx="130" cy="66" r="44" fill="#FFFFFF" stroke="' + pal.accent + '" stroke-width="3"/>' +
-            '<circle cx="130" cy="66" r="37" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 3"/>' +
-            '<text x="130" y="81" font-size="44" text-anchor="middle">' + g.icon + "</text>" +
-            '<text x="26" y="34" font-size="14" fill="#D4AF37">✦</text>' +
-            '<text x="232" y="32" font-size="13" fill="' + pal.accent + '" opacity="0.65">❄</text>' +
-          "</svg>"
-        );
-      }
-
-      /* =========================================================
-         SECRET PARENT SHOPPING LIST & ISO A4 GENERATOR
+         SECRET PARENT SHOPPING LIST, CSV & ISO A4 GENERATOR
          ========================================================= */
       function lookupToyShoppingInfo(wishName) {
         const clean = (wishName || "").trim();
@@ -2756,6 +3251,36 @@
         }
       }
 
+      function downloadParentShoppingCSV() {
+        const wishlist = safeGet(STORAGE_KEYS.wishlist, [
+          "Stargazing Refractor Telescope",
+          "North Pole Express Electric Train Set"
+        ]);
+        const rows = [["Item #", "Toy / Gift Name", "Estimated UK Price", "Recommended UK Retailers"]];
+        let totalEst = 0;
+
+        wishlist.forEach((wish, idx) => {
+          const info = lookupToyShoppingInfo(wish);
+          totalEst += estimateMidPrice(info.price);
+          rows.push([
+            String(idx + 1),
+            '"' + info.name.replace(/"/g, '""') + '"',
+            '"' + info.price + '"',
+            '"' + info.stores.join(" / ") + '"'
+          ]);
+        });
+        rows.push(["", '"Estimated Mid-Total Budget"', '"~£' + totalEst + '"', ""]);
+
+        const csvContent = rows.map((r) => r.join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "North_Pole_Parent_Shopping_List.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
       function drawParentShoppingListA4() {
         const canvas = document.getElementById("parentShoppingCanvas");
         if (!canvas) return;
@@ -2800,7 +3325,6 @@
         ctx.font = "italic 26px Georgia, serif";
         ctx.fillText("Prepared for: " + childName + "'s Christmas Wishlist", W / 2, 228);
 
-        /* Table Header */
         const tableX = 95;
         const tableW = W - 190;
         let y = 268;
@@ -2834,12 +3358,10 @@
             ctx.lineWidth = 2;
             ctx.strokeRect(tableX, y, tableW, rowH);
 
-            /* Checkbox */
             ctx.strokeStyle = "#164A32";
             ctx.lineWidth = 3;
             ctx.strokeRect(tableX + 24, y + 36, 34, 34);
 
-            /* Toy Name (wrap up to 2 lines) */
             ctx.fillStyle = "#241914";
             ctx.font = "bold 21px Georgia, serif";
             const words = info.name.split(" ");
@@ -2857,12 +3379,10 @@
               ctx.fillText(l2, tableX + 124, y + 76);
             }
 
-            /* Price */
             ctx.fillStyle = "#8B0000";
             ctx.font = "bold 21px Georgia, serif";
             ctx.fillText(info.price, tableX + 615, y + 60);
 
-            /* Retailers */
             ctx.fillStyle = "#164A32";
             ctx.font = "19px Georgia, serif";
             ctx.fillText(info.stores.join(", "), tableX + 785, y + 60);
@@ -2871,7 +3391,6 @@
           });
         }
 
-        /* Summary Box */
         const sumY = Math.max(y + 36, 1450);
         ctx.fillStyle = "#FFF8E6";
         ctx.fillRect(tableX, sumY, tableW, 110);
@@ -2912,14 +3431,7 @@
         const sendBtn = document.getElementById("sendWishesToLetterBtn");
         const badge = document.getElementById("toyCountBadge");
 
-        const previewBackdrop = document.getElementById("toyPreviewBackdrop");
-        const closePreviewBtn = document.getElementById("closeToyPreviewBtn");
-        const previewCatBadge = document.getElementById("toyPreviewCatBadge");
-        const previewArtBox = document.getElementById("toyPreviewArtBox");
-        const previewTitle = document.getElementById("toyPreviewTitle");
-        const previewDesc = document.getElementById("toyPreviewDesc");
-        const previewToggleBtn = document.getElementById("toyPreviewToggleWishBtn");
-
+        const dlParentCsvBtn = document.getElementById("downloadParentCsvBtn");
         const dlParentBtn = document.getElementById("downloadParentListBtn");
         const printParentBtn = document.getElementById("printParentListBtn");
 
@@ -2929,70 +3441,26 @@
           "Stargazing Refractor Telescope",
           "North Pole Express Electric Train Set"
         ]);
-        let previewToy = null;
 
         function toggleWish(name) {
           const idx = wishlist.indexOf(name);
           if (idx >= 0) {
             wishlist.splice(idx, 1);
+            playSleighBells();
           } else {
             if (wishlist.length >= 10) {
+              speakNorthPole("BERNARD", "Santa's golden scroll holds up to 10 top wishes! Tap one to swap.");
               alert("Santa's golden scroll holds up to 10 top wishes! Tap a chip to swap one.");
               return;
             }
             wishlist.push(name);
+            playSleighBells();
+            speakNorthPole("TINK", "Added " + name + " to Santa's workshop scroll!");
           }
           safeSet(STORAGE_KEYS.wishlist, wishlist);
-          playSleighBells();
           renderWishlist();
           renderToys();
           renderParentShoppingList();
-          if (previewToy && previewToy.name === name) {
-            updatePreviewWishButton(name);
-          }
-        }
-
-        function updatePreviewWishButton(name) {
-          if (!previewToggleBtn) return;
-          const isSel = wishlist.includes(name);
-          previewToggleBtn.classList.toggle("completed", isSel);
-          previewToggleBtn.textContent = isSel ? "✓ On My Santa Wishlist" : "+ Add to My Santa Wishlist";
-        }
-
-        function openToyPreview(toy) {
-          previewToy = toy;
-          if (previewCatBadge) previewCatBadge.textContent = toy.cat + " • Toy #" + toy.id;
-          if (previewArtBox) previewArtBox.innerHTML = buildToyIllustrationSVG(toy);
-          if (previewTitle) previewTitle.textContent = toy.name;
-          if (previewDesc) {
-            previewDesc.textContent =
-              "Handcrafted in Santa's " +
-              toy.cat +
-              " workshop bay! Tap the button below to add or remove this gift on your Santa Wishlist.";
-          }
-          updatePreviewWishButton(toy.name);
-          if (previewBackdrop) {
-            previewBackdrop.classList.add("open");
-            document.body.classList.add("modal-open");
-          }
-          playSleighBells();
-        }
-
-        function closeToyPreview() {
-          if (previewBackdrop) previewBackdrop.classList.remove("open");
-          document.body.classList.remove("modal-open");
-        }
-
-        if (closePreviewBtn) closePreviewBtn.onclick = closeToyPreview;
-        if (previewBackdrop) {
-          previewBackdrop.onclick = (e) => {
-            if (e.target === previewBackdrop) closeToyPreview();
-          };
-        }
-        if (previewToggleBtn) {
-          previewToggleBtn.onclick = () => {
-            if (previewToy) toggleWish(previewToy.name);
-          };
         }
 
         function renderWishlist() {
@@ -3039,13 +3507,6 @@
             const card = document.createElement("div");
             card.className = "toy-card" + (selected ? " selected" : "");
 
-            const visualBox = document.createElement("div");
-            visualBox.className = "toy-visual-frame";
-            visualBox.innerHTML =
-              buildToyIllustrationSVG(toy) +
-              '<span class="toy-zoom-badge">🔍 View Toy</span>';
-            visualBox.onclick = () => openToyPreview(toy);
-
             const infoDiv = document.createElement("div");
             infoDiv.innerHTML =
               '<div class="toy-cat">#' + toy.id + " &bull; " + toy.cat + "</div>" +
@@ -3057,7 +3518,6 @@
             btn.textContent = selected ? "✓ On My Wishlist" : "+ Add to Wishlist";
             btn.onclick = () => toggleWish(toy.name);
 
-            card.appendChild(visualBox);
             card.appendChild(infoDiv);
             card.appendChild(btn);
             grid.appendChild(card);
@@ -3085,7 +3545,12 @@
             const letterTabBtn = document.querySelector('.tab-btn[data-tab="letterTab"]');
             if (letterTabBtn) letterTabBtn.click();
             drawSantaLetter();
+            speakNorthPole("SANTA", "Ho! Ho! Ho! Your wishlist has arrived straight on my desk!");
           };
+        }
+
+        if (dlParentCsvBtn) {
+          dlParentCsvBtn.onclick = downloadParentShoppingCSV;
         }
 
         if (dlParentBtn) {
@@ -3315,51 +3780,45 @@
           ctx.fillStyle = state === 2 ? "#164A32" : state === 1 ? "#9E7B16" : "#8A7B70";
           ctx.font = "italic 14px Georgia, serif";
           ctx.fillText(
-            state === 2 ? "Super Elf Bonus!" : state === 1 ? "Golden Star" : "Awaiting Star",
+            state === 2 ? "Super Elf Bonus!" : state === 1 ? "Golden Star" : "Tap to award",
             x + cellW / 2,
             y + 198
           );
         }
 
-        const footerY = 1545;
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#164A32";
-        ctx.font = "italic 25px Georgia, serif";
-        const verdict =
-          earnedDays >= 20
-            ? "Official Honour Roll: Head Elf Gold-Star Certificate!"
-            : earnedDays >= 10
-            ? "Shining Brightly on Santa's Nice List!"
-            : "Keep collecting Golden Stars all the way to Christmas Eve!";
-        ctx.fillText(verdict, 110, footerY);
-
-        ctx.fillStyle = "#8B0000";
-        ctx.font = "italic bold 40px Georgia, serif";
-        ctx.fillText("Signed: Santa Claus & Bernard", 110, footerY + 56);
-
-        ctx.fillStyle = "#6B5B53";
-        ctx.font = "20px Georgia, serif";
-        ctx.fillText("1 Reindeer Lane, North Pole • H0H 0H0", 110, footerY + 94);
-
-        const sealX = W - 210;
-        const sealY = 1585;
-        ctx.fillStyle = "#8B0000";
-        ctx.beginPath();
-        ctx.arc(sealX, sealY, 74, 0, Math.PI * 2);
-        ctx.fill();
-
+        const footY = 1525;
         ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.arc(sealX, sealY, 62, 0, Math.PI * 2);
+        ctx.moveTo(105, footY);
+        ctx.lineTo(W - 105, footY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "italic 34px Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Signed: Santa Claus & Head Elf Bernard", 115, footY + 62);
+
+        ctx.fillStyle = "#164A32";
+        ctx.font = "20px Georgia, serif";
+        ctx.fillText("1 Reindeer Lane, North Pole, H0H 0H0 • Official Family Keepsake", 115, footY + 102);
+
+        /* Official Wax Seal */
+        const sealX = W - 185;
+        const sealY = footY + 68;
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 54, 0, Math.PI * 2);
+        ctx.fillStyle = "#8B0000";
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#D4AF37";
         ctx.stroke();
 
         ctx.fillStyle = "#F6DC7A";
+        ctx.font = "bold 15px Georgia, serif";
         ctx.textAlign = "center";
-        ctx.font = "bold 18px Georgia, serif";
-        ctx.fillText("NORTH POLE", sealX, sealY - 10);
-        ctx.fillText("STAR", sealX, sealY + 13);
-        ctx.fillText("AWARD", sealX, sealY + 35);
+        ctx.fillText("NORTH POLE", sealX, sealY - 6);
+        ctx.fillText("VERIFIED", sealX, sealY + 14);
       }
 
       function initBehaviourChart() {
@@ -3368,53 +3827,46 @@
         const meterEl = document.getElementById("spiritMeterText");
         const resetBtn = document.getElementById("resetStarsBtn");
         const syncBtn = document.getElementById("syncStarsToLetterBtn");
-        const chartNameInput = document.getElementById("starChartChildNameInput");
-        const dlStarBtn = document.getElementById("downloadStarA4Btn");
-        const printStarBtn = document.getElementById("printStarA4Btn");
+        const chartNameIn = document.getElementById("starChartChildNameInput");
+        const dlBtn = document.getElementById("downloadStarA4Btn");
+        const printBtn = document.getElementById("printStarA4Btn");
         if (!grid) return;
-
-        const savedLetter = safeGet(STORAGE_KEYS.letter, null);
-        if (chartNameInput && savedLetter && savedLetter.childName && !chartNameInput.value) {
-          chartNameInput.value = savedLetter.childName;
-        }
-
-        if (chartNameInput) {
-          chartNameInput.oninput = () => {
-            const letterNameIn = document.getElementById("childNameInput");
-            if (letterNameIn && !letterNameIn.value.trim()) {
-              letterNameIn.value = chartNameInput.value;
-            }
-            drawStarChartA4();
-          };
-        }
 
         let starMap = safeGet(STORAGE_KEYS.stars, { "1": 1, "2": 1, "3": 2, "4": 1, "5": 1 });
 
         function render() {
           grid.innerHTML = "";
           let earnedDays = 0;
+          let superCount = 0;
 
-          for (let d = 1; d <= 25; d++) {
-            const state = starMap[String(d)] || 0;
+          for (let day = 1; day <= 25; day++) {
+            const state = starMap[String(day)] || 0;
             if (state > 0) earnedDays++;
+            if (state === 2) superCount++;
 
-            const card = document.createElement("button");
-            card.type = "button";
-            card.className = "star-day" + (state === 1 ? " earned" : state === 2 ? " super" : "");
+            const card = document.createElement("div");
+            card.className =
+              "star-day" + (state === 1 ? " earned" : state === 2 ? " super" : "");
             const icon = state === 2 ? "🌟" : state === 1 ? "⭐" : "☆";
-            const label = state === 2 ? "Super Elf!" : state === 1 ? "Golden Star" : "Tap for Star";
+            const label =
+              state === 2 ? "Super Elf Bonus!" : state === 1 ? "Golden Star" : "Tap to Award";
 
             card.innerHTML =
-              '<div style="font-weight:bold; color:#8B0000; font-size:0.9rem;">Dec ' + d + "</div>" +
+              '<div style="font-weight:bold; color:#8B0000; font-size:0.86rem;">Dec ' + day + "</div>" +
               '<div class="star-icon">' + icon + "</div>" +
-              '<div style="font-size:0.76rem; color:#241914; font-weight:bold;">' + BEDTIME_GOALS[d - 1] + "</div>" +
-              '<div style="font-size:0.72rem; color:#6B5B53; margin-top:3px;">' + label + "</div>";
+              '<div style="font-size:0.75rem; font-weight:bold; color:#241914;">' + BEDTIME_GOALS[day - 1] + "</div>" +
+              '<div style="font-size:0.72rem; color:#164A32; margin-top:4px;">' + label + "</div>";
 
             card.onclick = () => {
-              const next = (state + 1) % 3;
-              starMap[String(d)] = next;
+              const next = ((starMap[String(day)] || 0) + 1) % 3;
+              starMap[String(day)] = next;
               safeSet(STORAGE_KEYS.stars, starMap);
-              if (next > 0) playSleighBells();
+              playSleighBells();
+              if (next === 1) {
+                speakNorthPole("TINK", "Golden Star awarded for December " + day + "! Brilliant bedtime effort!");
+              } else if (next === 2) {
+                speakNorthPole("BERNARD", "Super Elf Bonus star! Santa is cheering in the workshop!");
+              }
               render();
             };
 
@@ -3423,16 +3875,25 @@
 
           if (countEl) countEl.textContent = String(earnedDays);
           if (meterEl) {
-            if (earnedDays >= 20) {
-              meterEl.textContent = "North Pole Spirit Status: Official Gold-Star Head Elf Honour Roll!";
-            } else if (earnedDays >= 10) {
-              meterEl.textContent = "North Pole Spirit Status: Shining Bright on Santa's Nice List!";
-            } else {
-              meterEl.textContent = "North Pole Spirit Status: Building Golden Stars for Christmas Eve!";
-            }
+            let status = "Warming up the Sleigh Bells!";
+            if (earnedDays >= 20) status = "ULTRA NICE LIST — Rudolph's Nose at Maximum Glow!";
+            else if (earnedDays >= 12) status = "OFFICIAL NICE LIST — Sleigh Navigators Thrilled!";
+            else if (earnedDays >= 5) status = "GREAT START — Workshop Elves Are Cheering!";
+            meterEl.textContent =
+              "North Pole Spirit Status: " + status + " (" + superCount + " Super Bonuses)";
           }
 
           drawStarChartA4();
+        }
+
+        if (chartNameIn) {
+          chartNameIn.oninput = () => {
+            const letterName = document.getElementById("childNameInput");
+            if (letterName && !letterName.value.trim()) {
+              letterName.value = chartNameIn.value;
+            }
+            drawStarChartA4();
+          };
         }
 
         if (resetBtn) {
@@ -3448,18 +3909,16 @@
             const letterTabBtn = document.querySelector('.tab-btn[data-tab="letterTab"]');
             if (letterTabBtn) letterTabBtn.click();
             drawSantaLetter();
+            speakNorthPole("SANTA", "Ho! Ho! Ho! I have added your Golden Stars right into my letter!");
           };
         }
 
-        if (dlStarBtn) {
-          dlStarBtn.onclick = () => {
+        if (dlBtn) {
+          dlBtn.onclick = () => {
             drawStarChartA4();
             const canvas = document.getElementById("starChartCanvas");
-            const name = ((chartNameInput && chartNameInput.value) || "North_Pole")
-              .trim()
-              .replace(/\s+/g, "_");
             const link = document.createElement("a");
-            link.download = "North_Pole_Express_Star_Chart_" + name + "_A4.png";
+            link.download = "North_Pole_Golden_Star_Chart_A4.png";
             link.href = canvas.toDataURL("image/png");
             document.body.appendChild(link);
             link.click();
@@ -3467,8 +3926,8 @@
           };
         }
 
-        if (printStarBtn) {
-          printStarBtn.onclick = () => {
+        if (printBtn) {
+          printBtn.onclick = () => {
             drawStarChartA4();
             document.body.classList.add("print-star-chart");
             window.print();
@@ -3481,28 +3940,83 @@
         render();
       }
 
-      /* ISO A4 PORTRAIT SANTA REPLY LETTER CANVAS GENERATOR */
+      /* =========================================================
+         ISO A4 PORTRAIT SANTA REPLY LETTER (1240 x 1754 PX)
+         ========================================================= */
       function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
         const words = text.split(/\s+/);
         let line = "";
-        let currY = y;
+        let curY = y;
 
         for (let n = 0; n < words.length; n++) {
           const testLine = line + words[n] + " ";
           const metrics = ctx.measureText(testLine);
           if (metrics.width > maxWidth && n > 0) {
-            ctx.fillText(line.trim(), x, currY);
+            ctx.fillText(line.trim(), x, curY);
             line = words[n] + " ";
-            currY += lineHeight;
+            curY += lineHeight;
           } else {
             line = testLine;
           }
         }
         if (line.trim()) {
-          ctx.fillText(line.trim(), x, currY);
-          currY += lineHeight;
+          ctx.fillText(line.trim(), x, curY);
+          curY += lineHeight;
         }
-        return currY;
+        return curY;
+      }
+
+      function buildSantaLetterData() {
+        const name = (document.getElementById("childNameInput").value || "My Dear Friend").trim();
+        const age = (document.getElementById("childAgeInput").value || "").trim();
+        const town = (document.getElementById("childTownInput").value || "your hometown").trim();
+        const deed = (
+          document.getElementById("childDeedInput").value ||
+          "being kind, helpful, and cheerful all year long"
+        ).trim();
+        const wishes = (
+          document.getElementById("childWishesInput").value ||
+          "a special festive surprise from the North Pole Workshop"
+        ).trim();
+        const extra = (
+          document.getElementById("childExtraInput").value ||
+          "leaving a crunchy carrot for Rudolph on Christmas Eve"
+        ).trim();
+
+        const starMap = safeGet(STORAGE_KEYS.stars, {});
+        const totalStars = Object.values(starMap).filter((v) => v > 0).length;
+
+        const agePhrase = age ? "now that you are " + age + " years old, " : "";
+        const starSentence =
+          totalStars > 0
+            ? "Head Elf Bernard also showed me your December Bedtime Chart, where you have already earned " +
+              totalStars +
+              " shining Golden Stars!"
+            : "Head Elf Bernard has placed your name right at the top of my Golden Nice List Ledger!";
+
+        const paragraphs = [
+          "Ho! Ho! Ho! Merry Christmas, " + name + "!",
+          "Greetings from snowy 1 Reindeer Lane here at the North Pole! Mrs. Claus and I were warming our hands by the peppermint fire when your special message arrived straight up the chimney from " +
+            town +
+            ".",
+          "I was delighted to hear from my scout elves that, " +
+            agePhrase +
+            "you have been " +
+            deed +
+            ". " +
+            starSentence,
+          "In Workshop Bay 1, Toymaker Tink has carefully noted your Christmas wishes—especially " +
+            wishes +
+            "—and our elves are polishing every ribbon and gear with extra festive magic.",
+          "Rudolph, Dasher, Dancer, and the whole reindeer team are already charting the star-path over " +
+            town +
+            " for Christmas Eve, and they will be thrilled about " +
+            extra +
+            ".",
+          "Remember to go to sleep nice and early on Christmas Eve so our sleigh bells can land softly on your rooftop!"
+        ];
+
+        return { name, age, town, deed, wishes, extra, paragraphs };
       }
 
       function drawSantaLetter() {
@@ -3515,32 +4029,31 @@
         canvas.width = W;
         canvas.height = H;
 
-        const childName = (document.getElementById("childNameInput").value || "Friend").trim();
-        const childAge = (document.getElementById("childAgeInput").value || "7").trim();
-        const childTown = (document.getElementById("childTownInput").value || "your hometown").trim();
-        const childDeed = (document.getElementById("childDeedInput").value || "being kind, helpful, and cheerful").trim();
-        const childWishes = (document.getElementById("childWishesInput").value || "a special surprise from the workshop").trim();
-        const childExtra = (document.getElementById("childExtraInput").value || "").trim();
-
-        const starMap = safeGet(STORAGE_KEYS.stars, {});
-        const starTotal = Object.values(starMap).filter((v) => v > 0).length;
-
+        const data = buildSantaLetterData();
         safeSet(STORAGE_KEYS.letter, {
-          childName,
-          childAge,
-          childTown,
-          childDeed,
-          childWishes,
-          childExtra
+          name: document.getElementById("childNameInput").value,
+          age: document.getElementById("childAgeInput").value,
+          town: document.getElementById("childTownInput").value,
+          deed: document.getElementById("childDeedInput").value,
+          wishes: document.getElementById("childWishesInput").value,
+          extra: document.getElementById("childExtraInput").value
         });
 
+        const chartNameInput = document.getElementById("starChartChildNameInput");
+        if (chartNameInput && document.getElementById("childNameInput").value.trim()) {
+          chartNameInput.value = document.getElementById("childNameInput").value.trim();
+          drawStarChartA4();
+        }
+
+        /* Parchment Background */
         const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
         bgGrad.addColorStop(0, "#FFFDF7");
-        bgGrad.addColorStop(0.5, "#FDF7E7");
-        bgGrad.addColorStop(1, "#F8EDD4");
+        bgGrad.addColorStop(0.5, "#FDF6E6");
+        bgGrad.addColorStop(1, "#F6E8CA");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
+        /* Ornamental Borders */
         ctx.strokeStyle = "#8B0000";
         ctx.lineWidth = 14;
         ctx.strokeRect(44, 44, W - 88, H - 88);
@@ -3551,153 +4064,121 @@
 
         ctx.strokeStyle = "#164A32";
         ctx.lineWidth = 2;
-        ctx.strokeRect(78, 78, W - 156, H - 156);
+        ctx.strokeRect(80, 80, W - 160, H - 160);
 
-        const corners = [
-          [78, 78],
-          [W - 78, 78],
-          [78, H - 78],
-          [W - 78, H - 78]
-        ];
-        corners.forEach(([cx, cy]) => {
-          ctx.fillStyle = "#164A32";
-          ctx.beginPath();
-          ctx.arc(cx, cy, 22, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#D4AF37";
-          ctx.beginPath();
-          ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
+        /* Header Banner */
         ctx.fillStyle = "#8B0000";
-        ctx.font = "bold 46px Georgia, serif";
+        ctx.font = "bold 22px Georgia, serif";
         ctx.textAlign = "center";
-        ctx.fillText("FROM THE DESK OF SANTA CLAUS", W / 2, 165);
+        ctx.fillText("OFFICIAL ARCTIC CIRCLE ROYAL DISPATCH", W / 2, 142);
 
         ctx.fillStyle = "#164A32";
-        ctx.font = "bold 24px Georgia, serif";
-        ctx.fillText("1 Reindeer Lane, North Pole, Arctic Circle, H0H 0H0", W / 2, 208);
-
-        ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(160, 238);
-        ctx.lineTo(W - 160, 238);
-        ctx.stroke();
-
-        ctx.save();
-        ctx.strokeStyle = "#8B0000";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(W - 330, 265, 200, 96);
-        ctx.fillStyle = "#8B0000";
-        ctx.font = "bold 18px Georgia, serif";
-        ctx.textAlign = "center";
-        ctx.fillText("OFFICIAL AIR MAIL", W - 230, 298);
-        ctx.font = "16px Georgia, serif";
-        ctx.fillText("SLEIGH DISPATCH", W - 230, 322);
-        ctx.fillText("NICE LIST VERIFIED", W - 230, 346);
-        ctx.restore();
-
-        ctx.textAlign = "left";
-        const leftX = 135;
-        const maxTextW = W - 270;
-        let y = 340;
-
-        const totalChars = (childDeed + childWishes + childExtra).length;
-        const isLongLetter = totalChars > 260;
-        const bodyFontSize = isLongLetter ? 25 : 28;
-        const lineH = isLongLetter ? 38 : 44;
-        const paraGap = isLongLetter ? 20 : 26;
-
-        ctx.fillStyle = "#8B0000";
-        ctx.font = "bold 36px Georgia, serif";
-        ctx.fillText("Dear " + childName + ",", leftX, y);
-        y += isLongLetter ? 56 : 66;
-
-        ctx.fillStyle = "#241914";
-        ctx.font = bodyFontSize + "px Georgia, serif";
-
-        const p1 =
-          "Ho! Ho! Ho! Greetings from the snowy North Pole! Rudolph, Bernard the Head Elf, and I have just finished checking the Great Golden Ledger, and we were delighted to see your name shining brightly all the way from " +
-          childTown +
-          ". Being " +
-          childAge +
-          " years old is a wonderful adventure, and we have been cheering you on all year long.";
-        y = wrapCanvasText(ctx, p1, leftX, y, maxTextW, lineH) + paraGap;
-
-        const starSentence =
-          starTotal > 0
-            ? "Our workshop star-spotters also counted " +
-              starTotal +
-              " Golden Bedtime Stars on your December chart—what a brilliant achievement! "
-            : "";
-
-        const p2 =
-          starSentence +
-          "Word reached Reindeer Lane about how proud everyone is of you for " +
-          childDeed +
-          ". Kindness, effort, and a cheerful heart are the very things that keep our Christmas magic flying high across the winter sky.";
-        y = wrapCanvasText(ctx, p2, leftX, y, maxTextW, lineH) + paraGap;
-
-        const p3 =
-          "I also read your Christmas letter very carefully and shared your wishes (" +
-          childWishes +
-          ") with the master toymakers in Workshop Bay 1. The elves are busy polishing, wrapping, and tying scarlet ribbons so everything is ready for Christmas Eve.";
-        y = wrapCanvasText(ctx, p3, leftX, y, maxTextW, lineH) + paraGap;
-
-        const extraLine = childExtra ? " Don't forget " + childExtra + " before you head to sleep!" : "";
-        const p4 =
-          "Remember to get plenty of rest on Christmas Eve, keep up your wonderful spirit, and leave out a crunchy carrot for Rudolph and his team." +
-          extraLine;
-        y = wrapCanvasText(ctx, p4, leftX, y, maxTextW, lineH) + (isLongLetter ? 34 : 46);
-
-        ctx.fillStyle = "#164A32";
-        ctx.font = "italic 30px Georgia, serif";
-        ctx.fillText("With warmest Christmas wishes and sleigh-bell cheer,", leftX, y);
-        y += 62;
-
-        ctx.fillStyle = "#8B0000";
-        ctx.font = "italic bold 52px Georgia, serif";
-        ctx.fillText("Santa Claus", leftX, y);
+        ctx.font = "bold 48px Georgia, serif";
+        ctx.fillText("FROM THE DESK OF SANTA CLAUS", W / 2, 204);
 
         ctx.fillStyle = "#6B5B53";
-        ctx.font = "22px Georgia, serif";
-        ctx.fillText("Countersigned by Bernard, Chief Workshop Elf", leftX, y + 40);
+        ctx.font = "italic 22px Georgia, serif";
+        ctx.fillText("1 Reindeer Lane • North Pole • H0H 0H0 • Nice List Verified", W / 2, 244);
 
-        const sealX = W - 245;
-        const sealY = H - 230;
-        ctx.fillStyle = "#8B0000";
-        ctx.beginPath();
-        ctx.arc(sealX, sealY, 84, 0, Math.PI * 2);
-        ctx.fill();
-
+        /* Gold Divider */
         ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.arc(sealX, sealY, 70, 0, Math.PI * 2);
+        ctx.moveTo(140, 274);
+        ctx.lineTo(W - 140, 274);
+        ctx.stroke();
+
+        /* Postmark Stamp */
+        ctx.save();
+        ctx.translate(W - 210, 355);
+        ctx.rotate(-0.14);
+        ctx.strokeStyle = "#8B0000";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(-95, -42, 190, 84);
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "bold 17px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NORTH POLE", 0, -12);
+        ctx.font = "15px Georgia, serif";
+        ctx.fillText("EXPRESS POST", 0, 10);
+        ctx.fillText("DEC • 2026", 0, 30);
+        ctx.restore();
+
+        /* Salutation */
+        let curY = 365;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "bold 36px Georgia, serif";
+        ctx.fillText("Dearest " + data.name + ",", 125, curY);
+        curY += 64;
+
+        /* Body Paragraphs */
+        ctx.fillStyle = "#241914";
+        ctx.font = "27px Georgia, serif";
+        const maxTextW = W - 250;
+        const lineH = 44;
+
+        for (let i = 0; i < data.paragraphs.length; i++) {
+          curY = wrapCanvasText(ctx, data.paragraphs[i], 125, curY, maxTextW, lineH);
+          curY += 22;
+        }
+
+        /* Sign-off & Wax Seal */
+        const signY = Math.max(curY + 24, 1435);
+        ctx.fillStyle = "#164A32";
+        ctx.font = "italic 30px Georgia, serif";
+        ctx.fillText("With warmest Christmas magic & sleigh-bell wishes,", 125, signY);
+
+        ctx.fillStyle = "#8B0000";
+        ctx.font = "bold italic 46px Georgia, serif";
+        ctx.fillText("Santa Claus", 125, signY + 66);
+
+        ctx.fillStyle = "#6B5B53";
+        ctx.font = "20px Georgia, serif";
+        ctx.fillText("Countersigned: Head Elf Bernard & Rudolph", 125, signY + 106);
+
+        /* Wax Seal */
+        const sealX = W - 210;
+        const sealY = signY + 52;
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 66, 0, Math.PI * 2);
+        ctx.fillStyle = "#8B0000";
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#D4AF37";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 52, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#F6DC7A";
         ctx.stroke();
 
         ctx.fillStyle = "#F6DC7A";
+        ctx.font = "bold 17px Georgia, serif";
         ctx.textAlign = "center";
-        ctx.font = "bold 20px Georgia, serif";
-        ctx.fillText("NORTH POLE", sealX, sealY - 12);
-        ctx.fillText("OFFICIAL", sealX, sealY + 14);
-        ctx.fillText("SEAL", sealX, sealY + 38);
+        ctx.fillText("OFFICIAL", sealX, sealY - 12);
+        ctx.fillText("SANTA SEAL", sealX, sealY + 10);
+        ctx.fillText("H0H 0H0", sealX, sealY + 32);
       }
 
       function initSantaLetter() {
         const saved = safeGet(STORAGE_KEYS.letter, null);
         if (saved) {
-          if (saved.childName) document.getElementById("childNameInput").value = saved.childName;
-          if (saved.childAge) document.getElementById("childAgeInput").value = saved.childAge;
-          if (saved.childTown) document.getElementById("childTownInput").value = saved.childTown;
-          if (saved.childDeed) document.getElementById("childDeedInput").value = saved.childDeed;
-          if (saved.childWishes) document.getElementById("childWishesInput").value = saved.childWishes;
-          if (saved.childExtra !== undefined) document.getElementById("childExtraInput").value = saved.childExtra;
+          if (saved.name) document.getElementById("childNameInput").value = saved.name;
+          if (saved.age) document.getElementById("childAgeInput").value = saved.age;
+          if (saved.town) document.getElementById("childTownInput").value = saved.town;
+          if (saved.deed) document.getElementById("childDeedInput").value = saved.deed;
+          if (saved.wishes) document.getElementById("childWishesInput").value = saved.wishes;
+          if (saved.extra) document.getElementById("childExtraInput").value = saved.extra;
         }
 
-        const letterFieldIds = [
+        const genBtn = document.getElementById("generateLetterBtn");
+        const readVoiceBtn = document.getElementById("readSantaLetterVoiceBtn");
+        const dlBtn = document.getElementById("downloadA4Btn");
+        const printBtn = document.getElementById("printA4Btn");
+
+        const inputs = [
           "childNameInput",
           "childAgeInput",
           "childTownInput",
@@ -3705,28 +4186,27 @@
           "childWishesInput",
           "childExtraInput"
         ];
-        letterFieldIds.forEach((id) => {
+        inputs.forEach((id) => {
           const el = document.getElementById(id);
           if (el) {
-            el.oninput = () => {
-              if (id === "childNameInput") {
-                const starNameIn = document.getElementById("starChartChildNameInput");
-                if (starNameIn) starNameIn.value = el.value;
-                drawStarChartA4();
-              }
-              drawSantaLetter();
-            };
+            el.addEventListener("input", drawSantaLetter);
           }
         });
-
-        const genBtn = document.getElementById("generateLetterBtn");
-        const dlBtn = document.getElementById("downloadA4Btn");
-        const printBtn = document.getElementById("printA4Btn");
 
         if (genBtn) {
           genBtn.onclick = () => {
             drawSantaLetter();
             playSleighBells();
+            const d = buildSantaLetterData();
+            speakNorthPole("SANTA", d.paragraphs.join(" "));
+          };
+        }
+
+        if (readVoiceBtn) {
+          readVoiceBtn.onclick = () => {
+            drawSantaLetter();
+            const d = buildSantaLetterData();
+            speakNorthPole("SANTA", d.paragraphs.join(" "));
           };
         }
 
@@ -3734,9 +4214,8 @@
           dlBtn.onclick = () => {
             drawSantaLetter();
             const canvas = document.getElementById("santaLetterCanvas");
-            const name = (document.getElementById("childNameInput").value || "Santa").trim().replace(/\s+/g, "_");
             const link = document.createElement("a");
-            link.download = "North_Pole_Express_Santa_Letter_" + name + "_A4.png";
+            link.download = "Official_Santa_Reply_Letter_A4.png";
             link.href = canvas.toDataURL("image/png");
             document.body.appendChild(link);
             link.click();
@@ -3746,8 +4225,9 @@
 
         if (printBtn) {
           printBtn.onclick = () => {
-            document.body.classList.remove("print-star-chart", "print-parent-list");
             drawSantaLetter();
+            document.body.classList.remove("print-star-chart");
+            document.body.classList.remove("print-parent-list");
             window.print();
           };
         }
@@ -3755,30 +4235,21 @@
         drawSantaLetter();
       }
 
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden") {
-          drawSantaLetter();
-          drawStarChartA4();
-        }
-      });
-
-      function initApp() {
+      /* =========================================================
+         BOOTSTRAP APPLICATION
+         ========================================================= */
+      document.addEventListener("DOMContentLoaded", () => {
         registerInlineManifest();
         initSnowfall();
         initGrottoControls();
-        checkInitialAccess();
+        initElfCastGreetings();
         initTabs();
         initAdvent();
         initToyLibrary();
         initBehaviourChart();
         initSantaLetter();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initApp);
-      } else {
-        initApp();
-      }
+        checkInitialAccess();
+      });
     })();
   </script>
 </body>
