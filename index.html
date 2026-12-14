@@ -1081,32 +1081,32 @@
         <div>
           <div class="form-group">
             <label for="childNameInput">Child's First Name</label>
-            <input type="text" id="childNameInput" value="George" placeholder="Enter child's name" />
+            <input type="text" id="childNameInput" placeholder="e.g. Leo or Isla" />
           </div>
 
           <div class="form-group">
             <label for="childAgeInput">Child's Age</label>
-            <input type="number" id="childAgeInput" value="10" min="1" max="17" />
+            <input type="number" id="childAgeInput" placeholder="e.g. 7" min="1" max="17" />
           </div>
 
           <div class="form-group">
             <label for="childTownInput">Hometown / City</label>
-            <input type="text" id="childTownInput" value="Cambridge" placeholder="e.g. Cambridge" />
+            <input type="text" id="childTownInput" placeholder="e.g. London, Manchester, or Edinburgh" />
           </div>
 
           <div class="form-group">
             <label for="childDeedInput">Something Proud / Kind Done This Year</label>
-            <input type="text" id="childDeedInput" value="working hard at school, helping at home, and practising boxing" placeholder="e.g. helping family and working hard at school" />
+            <input type="text" id="childDeedInput" placeholder="e.g. helping at home and working hard at school" />
           </div>
 
           <div class="form-group">
             <label for="childWishesInput">Top Christmas Wishes (Auto-fills from Toy Library)</label>
-            <textarea id="childWishesInput" rows="3" placeholder="e.g. Wooden Train Set, Stargazing Telescope">Stargazing Refractor Telescope, North Pole Express Electric Train Set</textarea>
+            <textarea id="childWishesInput" rows="3" placeholder="e.g. Stargazing Refractor Telescope, North Pole Express Electric Train Set"></textarea>
           </div>
 
           <div class="form-group">
             <label for="childExtraInput">Optional Family / Pet Mention</label>
-            <input type="text" id="childExtraInput" value="giving Blu an extra festive treat" placeholder="e.g. leaving carrots for Rudolph and treats for our dog" />
+            <input type="text" id="childExtraInput" placeholder="e.g. leaving carrots for Rudolph and treats for our family pet" />
           </div>
 
           <button type="button" id="generateLetterBtn" class="btn-primary">
@@ -2068,9 +2068,9 @@
         canvas.height = H;
 
         const childName = (document.getElementById("childNameInput").value || "Friend").trim();
-        const childAge = (document.getElementById("childAgeInput").value || "8").trim();
-        const childTown = (document.getElementById("childTownInput").value || "England").trim();
-        const childDeed = (document.getElementById("childDeedInput").value || "being kind and helpful").trim();
+        const childAge = (document.getElementById("childAgeInput").value || "7").trim();
+        const childTown = (document.getElementById("childTownInput").value || "your hometown").trim();
+        const childDeed = (document.getElementById("childDeedInput").value || "being kind, helpful, and cheerful").trim();
         const childWishes = (document.getElementById("childWishesInput").value || "a special surprise from the workshop").trim();
         const childExtra = (document.getElementById("childExtraInput").value || "").trim();
 
@@ -2156,14 +2156,20 @@
         const maxTextW = W - 270;
         let y = 340;
 
+        /* Auto-scale body typography if a child selects up to 10 long toys */
+        const totalChars = (childDeed + childWishes + childExtra).length;
+        const isLongLetter = totalChars > 260;
+        const bodyFontSize = isLongLetter ? 25 : 28;
+        const lineH = isLongLetter ? 38 : 44;
+        const paraGap = isLongLetter ? 20 : 26;
+
         ctx.fillStyle = "#8B0000";
         ctx.font = "bold 36px Georgia, serif";
         ctx.fillText("Dear " + childName + ",", leftX, y);
-        y += 66;
+        y += isLongLetter ? 56 : 66;
 
         ctx.fillStyle = "#241914";
-        ctx.font = "28px Georgia, serif";
-        const lineH = 44;
+        ctx.font = bodyFontSize + "px Georgia, serif";
 
         const p1 =
           "Ho! Ho! Ho! Greetings from the snowy North Pole! Rudolph, Bernard the Head Elf, and I have just finished checking the Great Golden Ledger, and we were delighted to see your name shining brightly all the way from " +
@@ -2171,7 +2177,7 @@
           ". Being " +
           childAge +
           " years old is a wonderful adventure, and we have been cheering you on all year long.";
-        y = wrapCanvasText(ctx, p1, leftX, y, maxTextW, lineH) + 26;
+        y = wrapCanvasText(ctx, p1, leftX, y, maxTextW, lineH) + paraGap;
 
         const starSentence =
           starTotal > 0
@@ -2185,24 +2191,24 @@
           "Word reached Reindeer Lane about how proud everyone is of you for " +
           childDeed +
           ". Kindness, effort, and a cheerful heart are the very things that keep our Christmas magic flying high across the winter sky.";
-        y = wrapCanvasText(ctx, p2, leftX, y, maxTextW, lineH) + 26;
+        y = wrapCanvasText(ctx, p2, leftX, y, maxTextW, lineH) + paraGap;
 
         const p3 =
           "I also read your Christmas letter very carefully and shared your wishes (" +
           childWishes +
           ") with the master toymakers in Workshop Bay 1. The elves are busy polishing, wrapping, and tying scarlet ribbons so everything is ready for Christmas Eve.";
-        y = wrapCanvasText(ctx, p3, leftX, y, maxTextW, lineH) + 26;
+        y = wrapCanvasText(ctx, p3, leftX, y, maxTextW, lineH) + paraGap;
 
         const extraLine = childExtra ? " Don't forget " + childExtra + " before you head to sleep!" : "";
         const p4 =
           "Remember to get plenty of rest on Christmas Eve, keep up your wonderful spirit, and leave out a crunchy carrot for Rudolph and his team." +
           extraLine;
-        y = wrapCanvasText(ctx, p4, leftX, y, maxTextW, lineH) + 46;
+        y = wrapCanvasText(ctx, p4, leftX, y, maxTextW, lineH) + (isLongLetter ? 34 : 46);
 
         ctx.fillStyle = "#164A32";
         ctx.font = "italic 30px Georgia, serif";
         ctx.fillText("With warmest Christmas wishes and sleigh-bell cheer,", leftX, y);
-        y += 66;
+        y += 62;
 
         ctx.fillStyle = "#8B0000";
         ctx.font = "italic bold 52px Georgia, serif";
